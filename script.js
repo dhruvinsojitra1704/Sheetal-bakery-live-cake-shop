@@ -3493,6 +3493,7 @@ document.addEventListener("click", function (event) {
         phoneButton.setAttribute("aria-expanded", "false");
     }
 });
-function openCakeStudio() {
-    window.location.href = "cake%20studio.html";
-}
+
+document.getElementById('cakeStudioBtn').addEventListener('click', function () {
+  window.location.href = 'custom-cake.html';
+});
