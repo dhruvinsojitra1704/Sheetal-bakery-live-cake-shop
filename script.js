@@ -3498,8 +3498,7 @@ document.getElementById('cakeStudioBtn').addEventListener('click', function () {
   window.location.href = 'custom-cake.html';
 });
 
-<script>
 document.getElementById('adminBtn').addEventListener('click', function () {
   window.location.href = 'admin.html';
 });
-</script>
+
