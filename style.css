@@ -8665,3 +8665,22 @@ body {
         padding: 17px;
     }
 }
+
+.cake-studio-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cake-studio-icon {
+    font-size: 21px;
+}
+
+.cake-studio-link:hover {
+    color: #d97757;
+    transform: translateY(-2px);
+}
+
