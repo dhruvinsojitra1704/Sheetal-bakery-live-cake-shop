@@ -1,174 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#5b3025">
-    <title>Shop Admin | SHEETAL BAKERY</title>
-    <link rel="stylesheet" href="admin.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin - Sheetal Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#8b4a1f;--brown2:#6f3a16;--cream:#fdf6f0;--card:#fff;--ink:#2b1a10;--mute:#7d6454;--line:#ead9cc;--gold:#ffc83d;--ok:#2e7d32;--bad:#c62828}
+*{box-sizing:border-box;margin:0}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.topbar{position:sticky;top:0;z-index:10;background:var(--brown);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.topbar h1{font-size:17px;flex:1}
+.topbar small{display:block;font-weight:400;opacity:.8;font-size:11px}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+
+.btn{border:0;border-radius:22px;padding:9px 18px;font-weight:600;cursor:pointer;background:var(--brown);color:#fff;text-decoration:none;display:inline-block}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn.o{background:transparent;border:2px solid var(--brown);color:var(--brown)}
+.btn.w{background:#fff;color:var(--brown)}
+.btn.red{background:var(--bad)}
+.btn:active{transform:scale(.96)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:22px;color:var(--brown)}
+.stat span{font-size:12px;color:var(--mute)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+.tab{border:1.5px solid var(--brown);background:transparent;color:var(--brown);border-radius:20px;padding:6px 16px;white-space:nowrap;cursor:pointer;font-weight:600}
+.tab.on{background:var(--brown);color:#fff}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th{background:#f7ece3;text-align:left}
+td,th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{color:var(--mute)}
+
+.pill{display:inline-block;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:600;background:#eee}
+.pill.New{background:#fff3cd;color:#7a5a00}
+.pill.Confirmed,.pill.Preparing{background:#dbeafe;color:#1e40af}
+.pill.Out{background:#ede9fe;color:#5b21b6}
+.pill.Delivered{background:#dcfce7;color:#166534}
+.pill.Cancelled{background:#fee2e2;color:#991b1b}
+
+.pimg{width:44px;height:44px;border-radius:10px;background:#f7ece3 center/cover;display:grid;place-items:center;font-size:24px}
+.msg{border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.msg.err{background:#fee2e2;color:#991b1b}
+.msg.ok{background:#dcfce7;color:#166534}
+.login{max-width:360px;margin:12vh auto 0}
+.login h2{color:var(--brown);margin-bottom:6px}
+.hint{color:var(--mute);font-size:12px;margin-top:10px}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:24px;z-index:99;display:none;max-width:90vw}
+.toast.on{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body>
-    <main class="admin-shell">
-        <header class="admin-header">
-            <a class="brand" href="index.html" aria-label="Back to shop">
-                <span class="brand-icon" aria-hidden="true">🎂</span>
-                <span>
-                    <strong>SHEETAL BAKERY</strong>
-                    <small>SHOP ADMIN</small>
-                </span>
-            </a>
-            <a class="shop-link" href="index.html">View shop</a>
-        </header>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<script>
+/* Sheetal Bakery - Admin Panel
+   Data keys (localStorage): sb_prod, sb_orders, sb_custom, sb_set */
+(function () {
+  'use strict';
 
-        <section id="setupNotice" class="notice" hidden>
-            <h1>Finish Supabase setup</h1>
-            <p>Add your Supabase project URL, publishable key and owner email to <code>supabase-config.js</code>, then run <code>supabase-setup.sql</code> in the Supabase SQL Editor. Follow <a href="SUPABASE_SETUP.md">the setup guide</a>.</p>
-        </section>
+  /* ---------- helpers ---------- */
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rs = n => '₹' + (Number(n) || 0);
+  const ld = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast('Storage full / not available'); return false; } };
+  function toast(m) { const e = $('#toast'); e.textContent = m; e.className = 'toast on'; clearTimeout(toast.t); toast.t = setTimeout(() => e.className = 'toast', 2400); }
 
-        <section id="loginPanel" class="panel auth-panel" hidden>
-            <div class="eyebrow">PRIVATE SHOP MANAGEMENT</div>
-            <h1>Sign in to manage products</h1>
-            <p>Only the configured, verified shop owner account can manage this shop. Public registration is disabled.</p>
-            <form id="loginForm">
-                <label for="adminEmailInput">Admin email</label>
-                <input id="adminEmailInput" type="email" autocomplete="username" required>
-                <label for="adminPasswordInput">Password</label>
-                <input id="adminPasswordInput" type="password" autocomplete="current-password" required>
-                <button class="primary-button" type="submit">Sign in securely</button>
-            </form>
-            <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
-        </section>
+  /* ---------- config ---------- */
+  const CATS = {
+    cakes:   { n: 'Cakes',       e: '🎂', sz: ['½ kg', '1 kg', '2 kg'] },
+    bakery:  { n: 'Bakery',      e: '🍞', sz: ['1 pc', '250 g', '500 g'] },
+    snacks:  { n: 'Snacks',      e: '🥨', sz: ['100 g', '250 g', '500 g', '1 kg'] },
+    drinks:  { n: 'Cold Drinks', e: '🥤', sz: ['250 ml', '500 ml', '1 L', '2 L'] },
+    dry:     { n: 'Dry Fruits',  e: '🥜', sz: ['100 g', '250 g', '500 g', '1 kg'] },
+    choc:    { n: 'Chocolate',   e: '🍫', sz: ['1 pc', 'Pack'] },
+    grocery: { n: 'Grocery',     e: '🛒', sz: [] }
+  };
+  const ST = ['New', 'Confirmed', 'Preparing', 'Out for Delivery', 'Delivered', 'Cancelled'];
+  const WA = '917874131575';
 
-        <section id="dashboard" hidden>
-            <div class="dashboard-heading">
-                <div>
-                    <div class="eyebrow">PRIVATE OWNER DASHBOARD</div>
-                    <h1>Shop management</h1>
-                    <p>Manage products, customer requests and public shop information.</p>
-                </div>
-                <button id="signOutButton" class="secondary-button" type="button">Sign out</button>
-            </div>
+  /* ---------- state ---------- */
+  let P = ld('sb_prod', []), O = ld('sb_orders', []), C = ld('sb_custom', []);
+  let S = ld('sb_set', { pin: '1234', hours: '', fee: '', min: '', fssai: '', upi: '' });
+  let authed = sessionStorage.getItem('sb_admin') === '1';
+  let tab = 'orders', edit = null, filter = 'All';
 
-            <nav class="admin-nav" aria-label="Admin sections">
-                <button type="button" class="admin-nav-button active" data-admin-view="products">Products &amp; prices</button>
-                <button type="button" class="admin-nav-button" data-admin-view="orders">Orders <span id="ordersBadge" class="count-badge">0</span></button>
-                <button type="button" class="admin-nav-button" data-admin-view="requests">Custom cake requests <span id="requestsBadge" class="count-badge">0</span></button>
-                <button type="button" class="admin-nav-button" data-admin-view="website">Website content</button>
-            </nav>
+  const reload = () => { P = ld('sb_prod', P); O = ld('sb_orders', O); C = ld('sb_custom', C); S = ld('sb_set', S); };
 
-            <section id="productsView" class="admin-view">
-            <div class="dashboard-grid">
-                <section class="panel editor-panel">
-                    <h2 id="editorTitle">Add a product</h2>
-                    <form id="productForm">
-                        <label for="productName">Product name</label>
-                        <input id="productName" name="name" maxlength="80" required>
+  /* ---------- login ---------- */
+  function loginView() {
+    $('#app').innerHTML = `<div class="wrap"><div class="panel login">
+      <h2>Admin Login</h2><small>Sheetal Bakery &amp; Live Cake Shop</small>
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="login">Login</button><a class="btn o" href="index.html">Back to site</a></div>
+      <div id="lerr"></div>
+      <p class="hint">Default PIN 1234 - Settings ma jaine badli do.</p></div></div>`;
+    const go = () => {
+      if ($('#pin').value === String(S.pin)) { authed = true; sessionStorage.setItem('sb_admin', '1'); render(); }
+      else $('#lerr').innerHTML = '<div class="msg err">Wrong PIN</div>';
+    };
+    $('#login').onclick = go;
+    $('#pin').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
 
-                        <label for="productCategory">Category</label>
-                        <select id="productCategory" name="category" required>
-                            <option value="Cakes">Cakes</option>
-                            <option value="Bakery">Bakery</option>
-                            <option value="Snacks">Snacks</option>
-                            <option value="Cold Drinks">Cold Drinks</option>
-                            <option value="Grocery">Grocery</option>
-                            <option value="Dry Fruits">Dry Fruits</option>
-                            <option value="Chocolates">Chocolates</option>
-                        </select>
+  /* ---------- main render ---------- */
+  function render() {
+    if (!authed) return loginView();
+    reload();
+    const today = new Date().toLocaleDateString();
+    const td = O.filter(o => new Date(o.at).toLocaleDateString() === today);
+    const sum = td.reduce((a, o) => a + (o.total || 0), 0);
+    const nw = O.filter(o => o.status === 'New').length + C.filter(o => o.status === 'New').length;
 
-                        <label for="productPrice">Price (₹)</label>
-                        <input id="productPrice" name="price" type="number" min="1" step="1" inputmode="numeric" required>
+    let h = `<div class="topbar"><h1>Sheetal Bakery Admin<small>Orders &amp; products</small></h1>
+      <a class="btn sm w" href="index.html">Site</a><button class="btn sm o" style="color:#fff;border-color:#fff" id="alo">Logout</button></div>
+      <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>${td.length}</b><span>Today's orders</span></div>
+        <div class="stat"><b>${rs(sum)}</b><span>Today's sale</span></div>
+        <div class="stat"><b>${nw}</b><span>New (pending)</span></div>
+        <div class="stat"><b>${O.length + C.length}</b><span>Total orders</span></div>
+      </div>
+      <div class="tabs">${[['orders', 'Orders'], ['custom', 'Custom Cakes'], ['products', 'Products'], ['settings', 'Settings']]
+        .map(x => `<button class="tab ${tab === x[0] ? 'on' : ''}" data-tab="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 
-                        <label for="productDescription">Description</label>
-                        <textarea id="productDescription" name="description" maxlength="300" rows="3"></textarea>
+    if (tab === 'orders') h += ordersView();
+    if (tab === 'custom') h += customView();
+    if (tab === 'products') h += edit ? productForm() : productsView();
+    if (tab === 'settings') h += settingsView();
+    h += '</div>';
+    $('#app').innerHTML = h;
+  }
 
-                        <label for="productImage">Product photo</label>
-                        <input id="productImage" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-                        <small class="field-help">Choose a clear photo. Maximum size: 5 MB. Leave empty to keep the current photo.</small>
-                        <img id="imagePreview" class="image-preview" alt="Selected product photo preview" hidden>
+  /* ---------- orders ---------- */
+  const stSel = (k, i, v) => `<select data-st="${k}${i}">${ST.map(s => `<option ${s === v ? 'selected' : ''}>${s}</option>`).join('')}</select>`;
+  const pill = s => `<span class="pill ${esc(String(s).split(' ')[0])}">${esc(s)}</span>`;
+  const waLink = (phone, text) => `https://wa.me/91${String(phone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(text)}`;
 
-                        <div class="form-actions">
-                            <button id="saveProductButton" class="primary-button" type="submit">Save product</button>
-                            <button id="cancelEditButton" class="secondary-button" type="button" hidden>Cancel edit</button>
-                        </div>
-                    </form>
-                    <p id="productStatus" class="status" role="status" aria-live="polite"></p>
-                </section>
+  function ordersView() {
+    const list = O.map((o, i) => ({ o, i })).filter(x => filter === 'All' || x.o.status === filter);
+    const f = `<div class="tabs">${['All'].concat(ST).map(s => `<button class="tab ${filter === s ? 'on' : ''}" data-f="${s}">${s}</button>`).join('')}</div>`;
+    if (!list.length) return f + '<div class="panel empty">No orders.</div>';
+    return f + `<div class="tbl"><table><tr><th>ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>${list.map(({ o, i }) => {
+      const items = (o.items || []).map(it => `${esc(it.name)}${it.size ? ' (' + esc(it.size) + ')' : ''} x${it.qty}`).join('<br>');
+      return `<tr><td>${esc(o.id)}<br><small>${esc(o.at)}</small></td>
+        <td>${esc(o.name)}<br><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br><small>${esc(o.mode)} ${esc(o.addr)} ${esc(o.pin)}</small></td>
+        <td><small>${items}</small></td>
+        <td><b>${rs(o.total)}</b><br><small>${esc(o.pay)}</small></td>
+        <td>${pill(o.status)}<br>${stSel('o', i, o.status)}<br>
+          <a href="${waLink(o.phone, 'Sheetal Bakery: your order ' + o.id + ' is ' + o.status)}" target="_blank" rel="noopener">WhatsApp</a>
+          · <a href="#" data-delo="${i}" style="color:var(--bad)">Delete</a></td></tr>`;
+    }).join('')}</table></div>`;
+  }
 
-                <section class="panel catalog-panel">
-                    <div class="catalog-heading">
-                        <h2>Shop products</h2>
-                        <span id="productCount" class="count-badge">0</span>
-                    </div>
-                    <p id="emptyCatalog" class="empty-state" hidden>No online products yet. Publish the starter catalog to begin, or add your first product.</p>
-                    <button id="seedCatalogButton" class="secondary-button seed-button" type="button" hidden>Publish starter catalog</button>
-                    <div id="productList" class="product-list"></div>
-                </section>
-            </div>
-            </section>
+  function customView() {
+    if (!C.length) return '<div class="panel empty">No custom cake orders.</div>';
+    return `<div class="tbl"><table><tr><th>ID</th><th>Customer</th><th>Cake</th><th>Status</th></tr>${C.map((o, i) => `<tr>
+      <td>${esc(o.id)}<br><small>${esc(o.at)}</small></td>
+      <td>${esc(o.name)}<br><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></td>
+      <td>${esc(o.flavour)} ${esc(o.weight)}<br>${esc(o.date)}<br><small>${esc(o.msg)}</small></td>
+      <td>${pill(o.status)}<br>${stSel('c', i, o.status)}<br>
+        <a href="${waLink(o.phone, 'Sheetal Bakery: your custom cake ' + o.id + ' is ' + o.status)}" target="_blank" rel="noopener">WhatsApp</a>
+        · <a href="#" data-delc="${i}" style="color:var(--bad)">Delete</a></td></tr>`).join('')}</table></div>`;
+  }
 
-            <section id="ordersView" class="admin-view panel management-panel" hidden>
-                <div class="catalog-heading">
-                    <div>
-                        <div class="eyebrow">CUSTOMER ORDERS</div>
-                        <h2>Incoming orders</h2>
-                    </div>
-                    <span id="ordersCount" class="count-badge">0</span>
-                </div>
-                <p class="field-help">Orders submitted from the shop appear here. Update each order as you contact and fulfil it.</p>
-                <p id="ordersStatus" class="status" role="status" aria-live="polite"></p>
-                <div id="ordersList" class="record-list"></div>
-            </section>
+  /* ---------- products ---------- */
+  function productsView() {
+    const rows = P.map(p => {
+      const c = CATS[p.cat] || CATS.grocery;
+      const prices = Object.keys(p.sz || {}).map(k => esc(k) + ' ' + rs(p.sz[k])).join(', ') || 'no price';
+      return `<tr><td><div class="pimg" ${p.img ? `style="background-image:url('${esc(p.img)}')"` : ''}>${p.img ? '' : esc(p.e || c.e)}</div></td>
+        <td><b>${esc(p.name)}</b><br><small>${esc(c.n)}</small></td><td><small>${prices}</small></td>
+        <td><button class="tab" data-av="${esc(p.id)}">${p.avail ? 'Available' : 'Unavailable'}</button>
+        <button class="tab" data-ed="${esc(p.id)}">Edit</button>
+        <button class="tab" data-del="${esc(p.id)}">Delete</button></td></tr>`;
+    }).join('');
+    return `<button class="btn sm" data-new="1" style="margin-bottom:10px">+ Add product</button>
+      ${P.length ? `<div class="tbl"><table>${rows}</table></div>` : '<div class="panel empty">No products yet. Upar "Add product" dabavo.</div>'}`;
+  }
 
-            <section id="requestsView" class="admin-view panel management-panel" hidden>
-                <div class="catalog-heading">
-                    <div>
-                        <div class="eyebrow">MADE TO ORDER</div>
-                        <h2>Custom cake requests</h2>
-                    </div>
-                    <span id="requestsCount" class="count-badge">0</span>
-                </div>
-                <p id="requestsStatus" class="status" role="status" aria-live="polite"></p>
-                <div id="requestsList" class="record-list"></div>
-            </section>
+  function productForm() {
+    const p = edit, c = CATS[p.cat] || CATS.grocery;
+    return `<div class="panel"><h3 style="margin-bottom:6px">${p.isNew ? 'Add' : 'Edit'} product</h3>
+      <label>Name</label><input id="f1" value="${esc(p.name)}">
+      <div class="row"><div><label>Category</label><select id="f2">${Object.keys(CATS).map(k => `<option value="${k}" ${k === p.cat ? 'selected' : ''}>${CATS[k].n}</option>`).join('')}</select></div>
+      <div><label>Emoji</label><input id="f3" value="${esc(p.e || '')}"></div></div>
+      <label>Prices by size (khali rakho to nahi vechay)</label>
+      <div class="row">${(c.sz.length ? c.sz : ['Price']).map(s => `<div><small>${esc(s)}</small><input data-fs="${esc(s)}" type="number" min="0" value="${p.sz && p.sz[s] ? p.sz[s] : ''}"></div>`).join('')}</div>
+      <label>Photo</label><input id="f4" type="file" accept="image/*">
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="f5" style="width:auto" ${p.avail ? 'checked' : ''}> Available</label>
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn sm" id="fsave">Save product</button><button class="btn sm o" id="fcan">Cancel</button></div></div>`;
+  }
 
-            <section id="websiteView" class="admin-view panel management-panel" hidden>
-                <div class="eyebrow">PUBLIC SHOP DETAILS</div>
-                <h2>Website content</h2>
-                <p class="field-help">Saved details appear on the public shop after the page refreshes.</p>
-                <form id="websiteForm" class="website-form">
-                    <label for="bannerTitle">Homepage banner title</label>
-                    <input id="bannerTitle" maxlength="100" required>
-                    <label for="bannerDescription">Homepage banner description</label>
-                    <textarea id="bannerDescription" maxlength="300" rows="3" required></textarea>
-                    <label for="shopHours">Shop timings</label>
-                    <input id="shopHours" maxlength="120" placeholder="Daily, 9:00 AM - 10:00 PM">
-                    <label for="shopLocation">Shop location</label>
-                    <input id="shopLocation" maxlength="120">
-                    <div class="form-row">
-                        <div>
-                            <label for="shopPhone">Primary contact number</label>
-                            <input id="shopPhone" type="tel" maxlength="15">
-                        </div>
-                        <div>
-                            <label for="alternatePhone">Alternate contact number</label>
-                            <input id="alternatePhone" type="tel" maxlength="15">
-                        </div>
-                    </div>
-                    <label for="featuredProducts">Featured cake names</label>
-                    <input id="featuredProducts" maxlength="300" placeholder="Chocolate Cake, Black Forest Cake">
-                    <small class="field-help">Enter product names separated by commas.</small>
-                    <label for="reviewUrl">Customer review link</label>
-                    <input id="reviewUrl" type="url" maxlength="500" placeholder="https://...">
-                    <label for="cataloguePdf">Replace cake catalogue PDF</label>
-                    <input id="cataloguePdf" type="file" accept="application/pdf,.pdf">
-                    <small id="catalogueCurrent" class="field-help"></small>
-                    <button id="saveWebsiteButton" class="primary-button" type="submit">Save website content</button>
-                </form>
-                <p id="websiteStatus" class="status" role="status" aria-live="polite"></p>
-            </section>
-        </section>
-    </main>
-    <script src="products-defaults.js"></script>
-    <script type="module" src="admin.js"></script>
+  function shrink(file, cb) {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 360 / im.width), c = document.createElement('canvas');
+        c.width = im.width * k; c.height = im.height * k;
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', .7));
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- settings ---------- */
+  function settingsView() {
+    return `<div class="panel"><div class="row">
+      <div><label>Shop hours</label><input id="s1" value="${esc(S.hours)}"></div>
+      <div><label>FSSAI</label><input id="s2" value="${esc(S.fssai)}"></div>
+      <div><label>Delivery charge</label><input id="s3" value="${esc(S.fee)}"></div>
+      <div><label>Minimum order</label><input id="s4" value="${esc(S.min)}"></div>
+      <div><label>UPI ID</label><input id="s5" value="${esc(S.upi)}"></div>
+      <div><label>Admin PIN</label><input id="s6" value="${esc(S.pin)}"></div></div>
+      <button class="btn sm" style="margin-top:12px" id="ssave">Save</button></div>
+      <div class="panel"><b>Backup</b>
+        <p class="hint">Data aa browser ma save thay che. Backup lai ne bija phone/computer ma restore kari shako.</p>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm" id="exp">Download backup</button>
+          <button class="btn sm o" id="impb">Restore backup</button>
+          <input type="file" id="imp" accept="application/json" style="display:none"></div></div>`;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', e => {
+    const d = e.target.closest('button,a[data-delo],a[data-delc]');
+    if (!d) return;
+    const ds = d.dataset;
+    if (d.id === 'alo') { authed = false; sessionStorage.removeItem('sb_admin'); return render(); }
+    if (ds.tab) { tab = ds.tab; edit = null; return render(); }
+    if (ds.f) { filter = ds.f; return render(); }
+    if (ds.delo !== undefined) { e.preventDefault(); if (confirm('Delete this order?')) { O.splice(+ds.delo, 1); sv('sb_orders', O); render(); } return; }
+    if (ds.delc !== undefined) { e.preventDefault(); if (confirm('Delete this order?')) { C.splice(+ds.delc, 1); sv('sb_custom', C); render(); } return; }
+    if (ds.new) { edit = { id: 'p' + Date.now(), name: '', cat: 'cakes', e: '', img: '', sz: {}, avail: true, isNew: 1 }; return render(); }
+    if (ds.ed) { edit = JSON.parse(JSON.stringify(P.find(x => x.id === ds.ed))); return render(); }
+    if (ds.av) { const p = P.find(x => x.id === ds.av); p.avail = !p.avail; sv('sb_prod', P); return render(); }
+    if (ds.del) { if (confirm('Delete this product?')) { P = P.filter(x => x.id !== ds.del); sv('sb_prod', P); render(); } return; }
+    if (d.id === 'fcan') { edit = null; return render(); }
+    if (d.id === 'fsave') {
+      const p = edit;
+      p.name = $('#f1').value.trim(); p.cat = $('#f2').value; p.e = $('#f3').value; p.avail = $('#f5').checked;
+      if (!p.name) return toast('Name lakho');
+      const ns = {};
+      document.querySelectorAll('[data-fs]').forEach(i => { if (+i.value > 0) ns[i.dataset.fs] = +i.value; });
+      p.sz = ns;
+      const fin = () => {
+        delete p.isNew;
+        const i = P.findIndex(x => x.id === p.id);
+        if (i < 0) P.push(p); else P[i] = p;
+        sv('sb_prod', P); edit = null; render(); toast('Saved');
+      };
+      const f = $('#f4').files[0];
+      return f ? shrink(f, u => { p.img = u; fin(); }) : fin();
+    }
+    if (d.id === 'ssave') {
+      S = { hours: $('#s1').value, fssai: $('#s2').value, fee: $('#s3').value, min: $('#s4').value, upi: $('#s5').value, pin: $('#s6').value || '1234' };
+      sv('sb_set', S); return toast('Saved');
+    }
+    if (d.id === 'exp') {
+      const blob = new Blob([JSON.stringify({ sb_prod: P, sb_orders: O, sb_custom: C, sb_set: S }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'sheetal-bakery-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return;
+    }
+    if (d.id === 'impb') return $('#imp').click();
+  });
+
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'f2' && edit) { edit.name = $('#f1').value; edit.e = $('#f3').value; edit.cat = t.value; edit.sz = {}; return render(); }
+    if (t.dataset && t.dataset.st) {
+      const k = t.dataset.st[0], i = +t.dataset.st.slice(1), arr = k === 'o' ? O : C;
+      arr[i].status = t.value; sv(k === 'o' ? 'sb_orders' : 'sb_custom', arr); render(); toast('Status updated');
+    }
+    if (t.id === 'imp' && t.files[0]) {
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (!Array.isArray(d.sb_prod) || !Array.isArray(d.sb_orders)) throw 0;
+          if (!confirm('Aa backup thi atyar no data replace thase. Continue?')) return;
+          sv('sb_prod', d.sb_prod); sv('sb_orders', d.sb_orders); sv('sb_custom', d.sb_custom || []); sv('sb_set', d.sb_set || S);
+          render(); toast('Restored');
+        } catch (x) { toast('Invalid backup file'); }
+      };
+      r.readAsText(t.files[0]);
+    }
+  });
+
+  window.addEventListener('storage', () => { if (authed && !edit) render(); });
+  render();
+})();
+
+</script>
 </body>
 </html>
