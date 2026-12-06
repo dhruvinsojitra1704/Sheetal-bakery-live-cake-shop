@@ -8666,21 +8666,29 @@ body {
     }
 }
 
-.cake-studio-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    text-decoration: none;
-    white-space: nowrap;
+.cake-studio-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8b4a1f, #b5651d);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(139, 74, 31, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: csPulse 2s infinite;
 }
+.cake-studio-btn:active { transform: scale(0.94); }
+.cake-studio-btn .cs-emoji { font-size: 20px; }
 
-.cake-studio-icon {
-    font-size: 21px;
+@keyframes csPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(181, 101, 29, 0.5); }
+  70%  { box-shadow: 0 0 0 10px rgba(181, 101, 29, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(181, 101, 29, 0); }
 }
-
-.cake-studio-link:hover {
-    color: #d97757;
-    transform: translateY(-2px);
-}
-
