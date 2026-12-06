@@ -3499,6 +3499,6 @@ document.getElementById('cakeStudioBtn').addEventListener('click', function () {
 });
 
 document.getElementById('adminBtn').addEventListener('click', function () {
-  window.location.href = 'admin.html';
+  window.location.href = 'admin(3).html';
 });
 
