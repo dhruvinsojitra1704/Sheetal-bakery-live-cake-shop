@@ -100,7 +100,7 @@ td small{color:var(--mute)}
 
   /* ---------- state ---------- */
   let P = ld('sb_prod', []), O = ld('sb_orders', []), C = ld('sb_custom', []);
-  let S = ld('sb_set', { pin: '1234', hours: '', fee: '', min: '', fssai: '', upi: '' });
+  let S = ld('sb_set', { pin: '8929', hours: '', fee: '', min: '', fssai: '', upi: '' });
   let authed = sessionStorage.getItem('sb_admin') === '1';
   let tab = 'orders', edit = null, filter = 'All';
 
@@ -114,7 +114,7 @@ td small{color:var(--mute)}
       <input id="pin" type="password" inputmode="numeric" autocomplete="current-password">
       <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="login">Login</button><a class="btn o" href="index.html">Back to site</a></div>
       <div id="lerr"></div>
-      <p class="hint">Default PIN 1234 - Settings ma jaine badli do.</p></div></div>`;
+      <p class="hint">ENTER CORRECT PIN</p></div></div>`;
     const go = () => {
       if ($('#pin').value === String(S.pin)) { authed = true; sessionStorage.setItem('sb_admin', '1'); render(); }
       else $('#lerr').innerHTML = '<div class="msg err">Wrong PIN</div>';
