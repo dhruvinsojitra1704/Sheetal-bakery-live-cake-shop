@@ -8692,3 +8692,20 @@ body {
   70%  { box-shadow: 0 0 0 10px rgba(181, 101, 29, 0); }
   100% { box-shadow: 0 0 0 0 rgba(181, 101, 29, 0); }
 }
+
+.app-bottom-nav{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:0;
+}
+.app-bottom-nav .app-nav-item{
+  min-width:0;
+  padding-left:2px;
+  padding-right:2px;
+}
+.app-bottom-nav .app-nav-item span:last-child{
+  font-size:10.5px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
