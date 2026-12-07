@@ -47,14 +47,6 @@
 
     <script src="products-defaults.js"></script>
     <script>
-        window.setSheetalStoreProducts = function (products) {
-            if (typeof window.setSheetalWishlistProducts === "function") {
-                window.setSheetalWishlistProducts(products);
-            }
-        };
-    </script>
-    <script type="module" src="supabase-store.js"></script>
-    <script>
         const wishlistKey = "sheetalBakeryWishlist";
         let wishlistProducts = window.SHEETAL_DEFAULT_PRODUCTS || [];
 

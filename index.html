@@ -42,7 +42,7 @@
 
         <div class="premium-header-actions">
             <button id="cakeStudioBtn" class="cake-studio-btn" aria-label="Cake Studio">
-  <span class="cs-emoji">🎂📷</span>
+  <span class="cs-emoji">🎂</span>
   <span class="cs-text">Cake<br>Studio</span>
 </button>
             <button class="premium-icon-btn premium-phone" type="button" onclick="toggleMobilePhoneMenu()" aria-label="Call Sheetal Bakery" aria-expanded="false">
@@ -127,12 +127,13 @@
         aria-label="Close Menu">
         <i class="fa-solid fa-xmark"></i>
     </button>
-    
+
+ 
+   
 
 
 
 </nav>
-
 
 <div class="top-contact">
     <button
@@ -241,7 +242,6 @@
 
     <a href="Cake%20Manual%201.pdf"
        class="nav-btn"
-       data-catalog-link
        type="application/pdf"
        aria-label="Open cake catalog PDF">
         <span class="nav-icon">🍰</span>
@@ -523,11 +523,6 @@
 
 
         </div>
-
-        <section id="featuredCakesPanel" class="featured-cakes-panel" hidden>
-            <h3>Featured cakes</h3>
-            <div id="featuredCakeList" class="featured-cake-list" aria-label="Featured cakes"></div>
-        </section>
 
         <div
             class="products-grid"
@@ -826,7 +821,6 @@
     </a>
     <a href="Cake%20Manual%201.pdf"
        class="app-nav-item"
-       data-catalog-link
        data-nav="catalog"
        type="application/pdf"
        target="_blank"
@@ -839,6 +833,12 @@
         <span class="app-nav-icon">♡</span>
         <span>Wishlist</span>
     </a>
+
+    <a href="custom-cake.html" class="app-nav-item" data-nav="studio" aria-label="Open Cake Studio">
+    <span class="app-nav-icon">✦</span>
+    <span>Cake Studio</span>
+</a>
+
     <button type="button" class="app-nav-item" data-nav="cart" onclick="openCart()">
         <span class="app-nav-icon app-cart-icon">
             <svg class="bottom-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
@@ -1549,7 +1549,6 @@
             <div class="reviews-buttons">
                 <a
                     href="https://maps.app.goo.gl/myKn36fq3SijcxV27"
-                    data-review-link
                     target="_blank"
                     rel="noopener noreferrer"
                     class="google-review-btn">
@@ -1561,7 +1560,6 @@
 
                 <a
                     href="https://maps.app.goo.gl/myKn36fq3SijcxV27"
-                    data-review-link
                     target="_blank"
                     rel="noopener noreferrer"
                     class="google-write-btn">
@@ -1615,8 +1613,7 @@
                     <p>Ask a question or place an order.</p>
                     <a href="https://wa.me/917874131575"
                        target="_blank"
-                       rel="noopener noreferrer"
-                       data-bakery-whatsapp-link>
+                       rel="noopener noreferrer">
                         Chat on WhatsApp
                     </a>
                 </div>
@@ -1631,9 +1628,6 @@
 ===================================================== -->
 
 <footer class="footer">
-
-    <p id="shopHoursDisplay" class="shop-hours-display" hidden></p>
-
 
     <div class="footer-item">
 
@@ -1715,7 +1709,8 @@ With Love
 <div class="footer-bottom">
 
     © 2026 SHEETAL BAKERY &amp; LIVE CAKE SHOP. All Rights Reserved.
-<button type="button" id="adminBtn" class="admin-btn">admin</button>
+    <button type="button" id="adminBtn" class="admin-btn">admin</button>
+
 </div>
 
 </footer>
@@ -1727,8 +1722,6 @@ With Love
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="products-defaults.js"></script>
 <script src="script.js"></script>
-<script type="module" src="supabase-store.js"></script>
-<script type="module" src="supabase-public.js"></script>
 
 </body>
 
