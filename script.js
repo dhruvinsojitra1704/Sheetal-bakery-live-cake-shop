@@ -17,6 +17,28 @@ let WHATSAPP_NUMBER = "917874131575";
 
 let products = window.SHEETAL_DEFAULT_PRODUCTS || [];
 
+// Receives live product updates from firebase-client.js without replacing
+// the existing cart, checkout, filters, or product-card implementation.
+window.setSheetalLiveProducts = function (nextProducts) {
+    if (!Array.isArray(nextProducts)) return;
+    products = nextProducts;
+    cart = cart.map(function (item) {
+        const liveProduct = products.find(function (product) {
+            return String(product.id) === String(item.productId);
+        });
+        return liveProduct ? { ...item, image: liveProduct.image || item.image } : item;
+    });
+    saveCart();
+    if (typeof renderProducts === "function") renderProducts();
+    if (typeof updateCartUI === "function") updateCartUI();
+};
+
+// The Firebase module may finish its initial read before this classic script.
+if (Array.isArray(window.SHEETAL_LIVE_PRODUCTS_PENDING)) {
+    window.setSheetalLiveProducts(window.SHEETAL_LIVE_PRODUCTS_PENDING);
+    delete window.SHEETAL_LIVE_PRODUCTS_PENDING;
+}
+
 
 /* =====================================================
    STATE
@@ -2182,8 +2204,16 @@ function sendCustomCakeOrder() {
         message,
         paymentMethod,
         hasCustomerPhoto: Boolean(customerPhoto),
-        hasReferencePhoto: Boolean(referencePhoto)
+        hasReferencePhoto: Boolean(referencePhoto),
+        customerPhotoName: customerPhoto?.name || "",
+        referencePhotoName: referencePhoto?.name || ""
     };
+
+    // Save the custom cake request to Firestore; photos are still attached in WhatsApp.
+    if (window.SheetalFirebase?.saveCustomCake) {
+        window.SheetalFirebase.saveCustomCake(customCakePaymentDetails)
+            .catch(error => console.error("Firestore custom cake save failed:", error));
+    }
 
     const whatsappMessage = createCustomCakeWhatsAppMessage(
         customCakePaymentDetails,
@@ -3218,6 +3248,12 @@ function placeOrder(event) {
                 deliveryCharge: getDeliveryCharge(),
                 total: total
             };
+
+            // Save the order to Firestore in the background; keep the existing WhatsApp flow.
+            if (window.SheetalFirebase?.saveOrder) {
+                window.SheetalFirebase.saveOrder(lastOrderDetails)
+                    .catch(error => console.error("Firestore order save failed:", error));
+            }
 
             const orderIdElement = document.getElementById("orderId");
             if (orderIdElement) {

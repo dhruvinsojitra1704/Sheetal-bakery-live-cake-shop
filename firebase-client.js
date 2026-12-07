@@ -1,0 +1,55 @@
+// SHEETAL BAKERY - Firebase public website connection
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDJUx_eRBYQCUJBJgaw8USe0ZUonFFxdM4",
+  authDomain: "sheetal-bakery-live-cake-f483b.firebaseapp.com",
+  projectId: "sheetal-bakery-live-cake-f483b",
+  storageBucket: "sheetal-bakery-live-cake-f483b.firebasestorage.app",
+  messagingSenderId: "700574373965",
+  appId: "1:700574373965:web:194f739fa0616a9bcda404",
+  measurementId: "G-0CHH8MXSF9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+function normalizeProduct(id, data) {
+  const sizePrices = data.prices || data.sz || {};
+  const firstPrice = Object.values(sizePrices).map(Number).find(n => Number.isFinite(n) && n > 0);
+  return {
+    id: String(data.id || id),
+    name: String(data.name || "Product"),
+    category: String(data.category || data.cat || "Cakes"),
+    description: String(data.description || data.desc || ""),
+    image: String(data.image || data.img || ""),
+    price: Number(data.price || firstPrice || 0),
+    hidden: data.hidden === true || data.avail === false,
+    prices: sizePrices
+  };
+}
+
+onSnapshot(collection(db, "products"), snapshot => {
+  // Keep the current products-defaults.js data until at least one Firestore product exists.
+  if (snapshot.empty) return;
+  const liveProducts = snapshot.docs.map(d => normalizeProduct(d.id, d.data()));
+  if (typeof window.setSheetalLiveProducts === "function") {
+    window.setSheetalLiveProducts(liveProducts);
+  } else {
+    window.SHEETAL_LIVE_PRODUCTS_PENDING = liveProducts;
+  }
+}, error => console.error("Sheetal products sync error:", error));
+
+async function saveOrder(order) {
+  return addDoc(collection(db, "orders"), {
+    ...order, status: "New", createdAt: serverTimestamp()
+  });
+}
+async function saveCustomCake(details) {
+  return addDoc(collection(db, "customCakes"), {
+    ...details, status: "New", createdAt: serverTimestamp()
+  });
+}
+
+window.SheetalFirebase = { db, saveOrder, saveCustomCake };
