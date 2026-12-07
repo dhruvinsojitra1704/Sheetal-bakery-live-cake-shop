@@ -7871,6 +7871,14 @@ body {
         #fff9f2;
 }
 
+.profile-site-header,
+.wishlist-site-header {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 1;
+}
+
 .profile-site-header {
     height: 64px;
     display: grid;
@@ -7892,6 +7900,35 @@ body {
     text-decoration: none;
     font-size: 28px;
     line-height: 1;
+}
+
+.profile-header-brand,
+.wishlist-header-brand {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 7px;
+    min-width: 0;
+    color: #402f25;
+    text-decoration: none;
+}
+
+.profile-header-brand img,
+.wishlist-header-brand img {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: contain;
+}
+
+.profile-header-brand strong,
+.wishlist-header-brand strong {
+    overflow: hidden;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .profile-site-header strong {

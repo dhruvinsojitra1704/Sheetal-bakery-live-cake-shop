@@ -19,7 +19,10 @@
         <a href="index.html" class="profile-back" aria-label="Back to home">
             <span>‹</span>
         </a>
-        <strong>My Profile</strong>
+        <a href="index.html" class="profile-header-brand" aria-label="Sheetal Bakery home">
+            <img src="images/logo.jpeg" alt="" width="36" height="36">
+            <strong>SHEETAL BAKERY & LIVE CAKE SHOP</strong>
+        </a>
         <span class="profile-header-space"></span>
     </header>
 
@@ -96,13 +99,47 @@
         </section>
     </main>
 
-    <nav class="profile-bottom-nav" aria-label="Profile navigation">
-        <a href="index.html"><span>⌂</span><small>Home</small></a>
-        <a href="index.html#products"><span>♙</span><small>Categories</small></a>
-        <a href="wishlist.html"><span>♡</span><small>Wishlist</small></a>
-        <a href="index.html" onclick="sessionStorage.setItem('openCart','true')"><span>♧</span><small>Cart</small></a>
-        <a href="profile.html" class="active"><span>◎</span><small>Profile</small></a>
-    </nav>
+   <nav class="app-bottom-nav" aria-label="Mobile navigation">
+    <a href="#home" class="app-nav-item active" data-nav="home">
+        <span class="app-nav-icon">⌂</span>
+        <span>Home</span>
+    </a>
+    <a href="Cake%20Manual%201.pdf"
+       class="app-nav-item"
+       data-nav="catalog"
+       type="application/pdf"
+       target="_blank"
+       rel="noopener"
+       aria-label="Open cake catalog PDF">
+        <span class="app-nav-icon">☰</span>
+        <span>Catalog</span>
+    </a>
+
+     <a href="custom-cake.html" class="app-nav-item" data-nav="studio" aria-label="Open Cake Studio">
+    <span class="app-nav-icon">✦</span>
+    <span>Cake Studio</span>
+</a>
+
+    <a href="wishlist.html" class="app-nav-item" data-nav="wishlist">
+        <span class="app-nav-icon">♡</span>
+        <span>Wishlist</span>
+    </a>
+
+    <button type="button" class="app-nav-item" data-nav="cart" onclick="openCart()">
+        <span class="app-nav-icon app-cart-icon">
+            <svg class="bottom-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h2l2.2 10.1a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4l1.4-5.8H6.1"/>
+                <path d="M9 20a1.3 1.3 0 100-2.6A1.3 1.3 0 009 20zm8 0a1.3 1.3 0 100-2.6A1.3 1.3 0 0017 20z"/>
+            </svg>
+            <span id="bottomCartCount">0</span>
+        </span>
+        <span>Cart</span>
+    </button>
+    <a href="profile.html" class="app-nav-item" data-nav="profile">
+        <span class="app-nav-icon">◎</span>
+        <span>Profile</span>
+    </a>
+</nav>
 
     <script>
         const STORAGE_KEY = "sheetalBakeryCustomerProfile";
