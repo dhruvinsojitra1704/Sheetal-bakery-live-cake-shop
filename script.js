@@ -484,7 +484,7 @@ function createProductCard(product) {
                     aria-label="${isWished ? "Remove from" : "Add to"} wishlist">
                     ${isWished ? "♥" : "♡"}
                 </button>
-                <span class="availability">Available</span>
+                <span class="availability">${product.available === false ? "Unavailable" : "Available"}</span>
 
             </div>
 
@@ -515,6 +515,7 @@ function createProductCard(product) {
 
                     <button
                         class="add-button"
+                        ${product.available === false ? "disabled" : ""}
                         onclick="openProductModal('${escapeHtml(String(product.id))}')">
 
                         <svg class="add-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
@@ -769,6 +770,11 @@ function openProductModal(productId) {
 
     }
 
+    if (product.available === false) {
+        alert("This product is currently unavailable.");
+        return;
+    }
+
 
     selectedProduct = product;
 
@@ -969,6 +975,15 @@ function addModalProductToCart() {
 
         return;
 
+    }
+
+    const latestProduct = products.find(function (item) {
+        return String(item.id) === String(selectedProduct.id);
+    });
+    if (!latestProduct || latestProduct.available === false) {
+        closeProductModal();
+        alert("This product is currently unavailable.");
+        return;
     }
 
 
@@ -1442,6 +1457,17 @@ function continueToReview() {
 
         return;
 
+    }
+
+    const unavailableCartItems = cart.filter(function (cartItem) {
+        const liveProduct = products.find(function (product) {
+            return String(product.id) === String(cartItem.productId);
+        });
+        return !liveProduct || liveProduct.available === false;
+    });
+    if (unavailableCartItems.length) {
+        alert("Some products in your cart are now unavailable. Please remove them and try again.");
+        return;
     }
 
 

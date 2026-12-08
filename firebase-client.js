@@ -1,6 +1,14 @@
 // SHEETAL BAKERY - Firebase public website connection
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDJUx_eRBYQCUJBJgaw8USe0ZUonFFxdM4",
@@ -17,7 +25,10 @@ const db = getFirestore(app);
 
 function normalizeProduct(id, data) {
   const sizePrices = data.prices || data.sz || {};
-  const firstPrice = Object.values(sizePrices).map(Number).find(n => Number.isFinite(n) && n > 0);
+  const firstPrice = Object.values(sizePrices)
+    .map(Number)
+    .find(n => Number.isFinite(n) && n > 0);
+
   return {
     id: String(data.id || id),
     name: String(data.name || "Product"),
@@ -31,12 +42,16 @@ function normalizeProduct(id, data) {
 }
 
 onSnapshot(collection(db, "products"), snapshot => {
-  // Keep the current products-defaults.js data until at least one Firestore product exists.
   if (snapshot.empty) return;
-  const liveProducts = snapshot.docs.map(d => normalizeProduct(d.id, d.data()));
+
+  const liveProducts = snapshot.docs.map(d =>
+    normalizeProduct(d.id, d.data())
+  );
+
   if (typeof window.setSheetalWishlistProducts === "function") {
     window.setSheetalWishlistProducts(liveProducts);
   }
+
   if (typeof window.setSheetalLiveProducts === "function") {
     window.setSheetalLiveProducts(liveProducts);
   } else {
@@ -44,15 +59,58 @@ onSnapshot(collection(db, "products"), snapshot => {
   }
 }, error => console.error("Sheetal products sync error:", error));
 
+
+// Cloudflare Worker URL
+const ORDER_NOTIFY_WORKER_URL =
+  "https://sheetal-order-notify.dhruvinsojitra1704.workers.dev";
+
+
 async function saveOrder(order) {
-  return addDoc(collection(db, "orders"), {
-    ...order, status: "New", createdAt: serverTimestamp()
+
+  // Save order in Firestore
+  const orderRef = await addDoc(collection(db, "orders"), {
+    ...order,
+    status: "New",
+    createdAt: serverTimestamp()
   });
+
+  // Send notification request to Cloudflare Worker
+  try {
+    const notifyResponse = await fetch(ORDER_NOTIFY_WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        orderId: orderRef.id,
+        title: "નવી Order મળી છે!",
+        body: "તમારી Bakery Website પર નવી Order આવી છે."
+      })
+    });
+
+    if (!notifyResponse.ok) {
+      const errorText = await notifyResponse.text();
+      console.error("Sheetal order notification error:", errorText);
+    }
+
+  } catch (error) {
+    console.error("Sheetal order notification request failed:", error);
+  }
+
+  return orderRef;
 }
+
+
 async function saveCustomCake(details) {
   return addDoc(collection(db, "customCakes"), {
-    ...details, status: "New", createdAt: serverTimestamp()
+    ...details,
+    status: "New",
+    createdAt: serverTimestamp()
   });
 }
 
-window.SheetalFirebase = { db, saveOrder, saveCustomCake };
+window.SheetalFirebase = {
+  db,
+  saveOrder,
+  saveCustomCake
+};
