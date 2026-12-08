@@ -353,6 +353,9 @@ function updateCategoryImages() {
         const image = button.querySelector(".category-image");
         if (!image) return;
 
+        image.loading = "eager";
+        image.decoding = "async";
+
         const category = button.dataset.category;
         const normalizedCategory = normalizeCategory(category);
         const fallbackImage = CATEGORY_FALLBACK_IMAGES[normalizedCategory] || "images/home.jpeg";
@@ -1415,6 +1418,14 @@ function setupCheckoutForm() {
         }
     );
 
+}
+
+function generateOrderId() {
+    const bytes = new Uint8Array(8);
+    window.crypto.getRandomValues(bytes);
+    return "SB" + Array.from(bytes, function (byte) {
+        return byte.toString(16).padStart(2, "0");
+    }).join("").toUpperCase();
 }
 
 
@@ -3251,11 +3262,17 @@ function placeOrder(event) {
        CONFIRM ORDER
     ================================================= */
 
-    document
-        .getElementById("confirmOrderYes")
-        .onclick = function () {
+    const confirmButton = document.getElementById("confirmOrderYes");
+    let pendingOrderId = "";
 
-            overlay.remove();
+    confirmButton.onclick = async function () {
+            if (!pendingOrderId) {
+                pendingOrderId = generateOrderId();
+            }
+            const orderId = pendingOrderId;
+            const originalButtonText = confirmButton.textContent.trim();
+            confirmButton.disabled = true;
+            confirmButton.textContent = "Saving order...";
 
             // WhatsApp message
             let message =
@@ -3296,16 +3313,8 @@ function placeOrder(event) {
                     ? "\n⚠️ Customer reports UPI payment. Please verify the payment in your UPI account before confirming the order."
                     : "") +
                 "\n\n🙏 Thank you for ordering!" +
+                "\n🧾 Order ID: " + orderId +
                 "\n*SHEETAL BAKERY & LIVE CAKE SHOP* ❤️";
-
-
-            const whatsappURL =
-                "https://wa.me/" +
-                WHATSAPP_NUMBER +
-                "?text=" +
-                encodeURIComponent(message);
-
-            const orderId = "SB" + Date.now().toString().slice(-8);
 
             lastOrderMessage = message;
             lastOrderDetails = {
@@ -3329,15 +3338,29 @@ function placeOrder(event) {
                 total: total
             };
 
-            // Save the order to Firestore in the background; keep the existing WhatsApp flow.
-            if (window.SheetalFirebase?.saveOrder) {
-                window.SheetalFirebase.saveOrder(lastOrderDetails)
-                    .catch(error => console.error("Firestore order save failed:", error));
+            try {
+                if (!window.SheetalFirebase?.saveOrder) {
+                    throw new Error("Order tracking service is unavailable.");
+                }
+                await window.SheetalFirebase.saveOrder(lastOrderDetails);
+            } catch (error) {
+                console.error("Firestore order save failed:", error);
+                confirmButton.disabled = false;
+                confirmButton.textContent = originalButtonText;
+                alert("તમારો order tracking માટે save થઈ શક્યો નથી. Internet ચકાસીને ફરી પ્રયાસ કરો. Order હજી confirm થયો નથી.");
+                return;
             }
+
+            overlay.remove();
 
             const orderIdElement = document.getElementById("orderId");
             if (orderIdElement) {
                 orderIdElement.textContent = orderId;
+            }
+
+            const trackOrderLink = document.getElementById("trackOrderLink");
+            if (trackOrderLink) {
+                trackOrderLink.href = "order-status.html?orderId=" + encodeURIComponent(orderId);
             }
 
             closeReview();
@@ -3443,6 +3466,44 @@ function setupBottomNavigation() {
 }
 
 document.addEventListener("DOMContentLoaded", setupBottomNavigation);
+
+function setHeaderMenuOpen(isOpen) {
+    const button = document.getElementById("menuBtn");
+    const panel = document.getElementById("menuPanel");
+    if (!button || !panel) return;
+
+    const icon = button.querySelector("span");
+    panel.hidden = !isOpen;
+    button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    button.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    if (icon) icon.textContent = isOpen ? "×" : "☰";
+}
+
+function toggleHeaderMenu() {
+    const panel = document.getElementById("menuPanel");
+    if (panel) setHeaderMenuOpen(panel.hidden);
+}
+
+function setupHeaderMenu() {
+    const button = document.getElementById("menuBtn");
+    const panel = document.getElementById("menuPanel");
+    if (!button || !panel) return;
+
+    document.addEventListener("click", function (event) {
+        if (!panel.contains(event.target) && !button.contains(event.target)) {
+            setHeaderMenuOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !panel.hidden) {
+            setHeaderMenuOpen(false);
+            button.focus();
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", setupHeaderMenu);
 
 function toggleMobilePhoneMenu() {
     const menu = document.getElementById("mobilePhoneMenu");

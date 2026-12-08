@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8b4b20">
+    <title>ઓર્ડરની સ્થિતિ | SHEETAL BAKERY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="order-tracking-page">
+    <header class="order-tracking-header">
+          <a href="index.html" class="wishlist-header-brand" aria-label="Sheetal Bakery home">
+            <img src="images/logo.jpeg" alt="" width="42" height="42">
+            <strong>SHEETAL BAKERY & LIVE CAKE SHOP</strong>
+          </a>
+    </header>
+
+    <main class="order-tracking-main">
+        <section class="order-tracking-intro">
+            <small>SHEETAL BAKERY &amp; LIVE CAKE SHOP</small>
+            <h1>ORDER TRACKING</h1>
+            <p>તમારો Order ID અને order આપતી વખતે આપેલો mobile number દાખલ કરીને status તપાસો.</p>
+        </section>
+
+        <section class="order-tracking-card" aria-label="Order lookup">
+            <form id="trackOrderForm" class="order-tracking-form">
+                <label for="trackOrderId">
+                    Order ID
+                    <input id="trackOrderId" name="orderId" type="text" placeholder="SB..." autocomplete="off" maxlength="24" required>
+                </label>
+                <label for="trackOrderPhone">
+                    ફોન નંબર
+                    <input id="trackOrderPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digitmobile number" maxlength="16" required>
+                </label>
+                <button id="trackOrderSubmit" class="order-tracking-submit" type="submit">તપાસો</button>
+            </form>
+            <p id="trackOrderMessage" class="order-tracking-message" role="status" hidden></p>
+        </section>
+
+        <section id="orderTrackingResult" class="order-tracking-result" aria-live="polite" hidden>
+            <div class="order-tracking-result-heading">
+                <div>
+                    <h2 id="trackedOrderHeading">Order status</h2>
+                    <p id="trackedOrderDate"></p>
+                </div>
+                <span id="trackedOrderStatus" class="order-status-pill"></span>
+            </div>
+            <ol id="orderTrackingTimeline" class="order-tracking-timeline"></ol>
+            <p id="trackedOrderCancelled" class="order-tracking-cancelled" hidden></p>
+            <div id="trackedOrderItems" class="order-tracking-items"></div>
+        </section>
+    </main>
+
+    <nav class="app-bottom-nav app-bottom-nav-compact" aria-label="Mobile navigation">
+        <a href="index.html#home" class="app-nav-item" data-nav="home">
+            <span class="app-nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+       
+        <a href="wishlist.html" class="app-nav-item" data-nav="wishlist">
+            <span class="app-nav-icon">♡</span>
+            <span>Wishlist</span>
+        </a>
+        <a href="index.html?openCart=1" class="app-nav-item" data-nav="cart" aria-label="Open cart">
+            <span class="app-nav-icon app-cart-icon">
+                <svg class="bottom-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3h2l2.2 10.1a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4l1.4-5.8H6.1"/>
+                    <path d="M9 20a1.3 1.3 0 100-2.6A1.3 1.3 0 009 20zm8 0a1.3 1.3 0 100-2.6A1.3 1.3 0 0017 20z"/>
+                </svg>
+                <span id="bottomCartCount">0</span>
+            </span>
+            <span>Cart</span>
+        </a>
+        <a href="profile.html" class="app-nav-item" data-nav="profile">
+            <span class="app-nav-icon">◎</span>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script type="module" src="order-status.js"></script>
+    <script>
+        (function updateBottomCartCount() {
+            const count = document.getElementById("bottomCartCount");
+            if (!count) return;
+
+            try {
+                const cart = JSON.parse(localStorage.getItem("sheetalBakeryCart") || "[]");
+                count.textContent = String(Array.isArray(cart)
+                    ? cart.reduce(function (total, item) {
+                        return total + (Number(item.quantity) || 0);
+                    }, 0)
+                    : 0);
+            } catch (error) {
+                count.textContent = "0";
+            }
+        })();
+    </script>
+</body>
+</html>

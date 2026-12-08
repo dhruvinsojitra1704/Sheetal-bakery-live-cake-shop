@@ -37,3 +37,10 @@ IMPORTANT LIMITATIONS:
 - Settings હાલમાં settings/general માં સાચવાય છે; હાલની public website માં opening hours/delivery charge આપમેળે લાગુ કરવા માટે અલગ website-side settings listener/update જરૂરી છે.
 - Custom cake form હાલ photo filename જ Firestore માં સાચવે છે; photo WhatsApp માં customer દ્વારા attach કરવી પડશે.
 - Admin file માં કોઈ public registration નથી. Owner UID ને public રીતે share ન કરવો.
+
+ORDER STATUS TRACKING:
+- Homepage ના ☰ menu માંથી View Order ખોલો. Order ID અને order વખતે આપેલો 10 digit phone number દાખલ કરવો.
+- Order status private રીતે તપાસવા માટે Firebase callable Cloud Function `trackOrder` વપરાય છે; Firestore ના orders collection ને public read આપવાની જરૂર નથી.
+- Firebase CLI install/login કર્યા પછી project root માંથી `firebase deploy --only functions:trackOrder` ચલાવો.
+- Cloud Functions deploy કરવા Firebase project માં billing-enabled plan અને Cloud Functions API જરૂરી હોઈ શકે છે. Website files પણ તમારા hosting પર deploy કરો.
+- Owner Admin માં order status `New`, `Accepted`, `Preparing`, `Ready`, `Out for Delivery`, `Completed` અથવા `Cancelled` તરીકે update કરી શકાય છે.
