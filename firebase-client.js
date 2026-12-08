@@ -34,6 +34,9 @@ onSnapshot(collection(db, "products"), snapshot => {
   // Keep the current products-defaults.js data until at least one Firestore product exists.
   if (snapshot.empty) return;
   const liveProducts = snapshot.docs.map(d => normalizeProduct(d.id, d.data()));
+  if (typeof window.setSheetalWishlistProducts === "function") {
+    window.setSheetalWishlistProducts(liveProducts);
+  }
   if (typeof window.setSheetalLiveProducts === "function") {
     window.setSheetalLiveProducts(liveProducts);
   } else {

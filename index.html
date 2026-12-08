@@ -34,11 +34,11 @@
     <div class="premium-header-top">
         <a href="#home" class="premium-brand" aria-label="Sheetal Bakery home">
             <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./icon-192.png'">
-            <span>
-                <strong>SHEETAL BAKERY</strong>
-                <small>& LIVE CAKE SHOP</small>
-            </span>
+            <strong>SHEETAL BAKERY &amp; LIVE CAKE SHOP</strong>
         </a>
+        <button type="button" id="menuBtn" class="menu-btn" aria-label="Menu">
+            <span>☰</span>
+        </button>
     </div>
 
     <button type="button" class="premium-location" onclick="toggleContactNumbers()" aria-label="Choose or view bakery location">
@@ -49,14 +49,14 @@
         </span>
         <span class="premium-location-arrow">⌄</span>
     </button>
-
-    <div class="premium-search-row">
-        <label class="premium-search" for="heroSearchInput">
-            <span>⌕</span>
-            <input type="text" id="heroSearchInput" placeholder="Search cakes, bakery & snacks..." autocomplete="off">
-        </label>
-    </div>
 </header>
+
+<div class="premium-search-row">
+    <label class="premium-search" for="heroSearchInput">
+        <span>⌕</span>
+        <input type="text" id="heroSearchInput" placeholder="Search cakes, bakery & snacks..." autocomplete="off">
+    </label>
+</div>
 
 
 <!-- =====================================================
@@ -184,75 +184,6 @@
      HERO / HOME
 ===================================================== -->
 
-<section class="hero" id="home">
-
-
-    <div class="hero-content">
-
-        <div class="bakery-location">
-            <span class="location-pin">●</span>
-            <div>
-                <small>Delivering to</small>
-                <strong id="shopLocationLabel">Sheetal Bakery</strong>
-            </div>
-        </div>
-
-        <div class="hero-search">
-            <span>🔍</span>
-            <input
-                type="text"
-                id="heroSearchInput"
-                placeholder="Search cakes, bakery & snacks..."
-                autocomplete="off"
-            >
-        </div>
-
-        <p class="hero-small">
-            FRESH • TASTY • ALWAYS
-        </p>
-
-
-        <h2 id="homepageBannerTitle">
-            Fresh Cakes<br>
-            For Every<br>
-            Moment
-        </h2>
-
-
-        <p id="homepageBannerDescription" class="hero-description">
-
-            Delicious freshly made cakes for
-            birthdays, anniversaries and every
-            special moment.
-
-        </p>
-
-        <button
-            class="primary-button"
-            onclick="scrollToProducts()">
-
-            Order Now
-
-            <span>→</span>
-
-        </button>
-
-    </div>
-
-
-    <div class="hero-image">
-
-        <img
-            src="images/home.jpeg"
-            alt="Fresh Chocolate Cake"
-            onerror="this.onerror=null;this.src='home.jpeg'"
-        >
-
-    </div>
-
-
-</section>
-
 <section class="offer-slider" aria-label="Bakery offers">
     <div class="offer-track" id="offerTrack">
         <article class="offer-slide active">
@@ -308,101 +239,78 @@
 
         <h2>Categories</h2>
 
-
-          <button
-            class="category"
-            data-category="All"
-            onclick="filterProducts('All', this)">
-
-            <span>🛍️</span>
-
+        <button class="category active" data-category="All" onclick="filterProducts('All', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
             <b>All Products</b>
-
         </button>
-
-        <button
-            class="category active"
-            data-category="Cakes"
-            onclick="filterProducts('Cakes', this)">
-
-            <span>🎂</span>
-
-            <b>Cakes</b>
-
+        <button class="category" data-category="Cakes" onclick="filterProducts('Cakes', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Cake</b>
         </button>
-
-
-        <button
-            class="category"
-            data-category="Bakery"
-            onclick="filterProducts('Bakery', this)">
-
-            <span>🥖</span>
-
-            <b>Bakery</b>
-
-        </button>
-
-
-        <button
-            class="category"
-            data-category="Snacks"
-            onclick="filterProducts('Snacks', this)">
-
-            <span>🍪</span>
-
-            <b>Snacks</b>
-
-        </button>
-
-
-        <button
-            class="category"
-            data-category="Cold Drinks"
-            onclick="filterProducts('Cold Drinks', this)">
-
-            <span>🥤</span>
-
-            <b>Cold Drinks</b>
-
-        </button>
-
-
-        <button
-            class="category"
-            data-category="Grocery"
-            onclick="filterProducts('Grocery', this)">
-
-            <span>🛒</span>
-
-            <b>Grocery</b>
-
-        </button>
-
-
-        <button
-            class="category"
-            data-category="Dry Fruits"
-            onclick="filterProducts('Dry Fruits', this)">
-
-            <span>🥜</span>
-
-            <b>Dry Fruits</b>
-
-        </button>
-
-
-        <button
-            class="category"
-            data-category="Chocolates"
-            onclick="filterProducts('Chocolates', this)">
-
-            <span>🍫</span>
-
+        <button class="category" data-category="Chocolates" onclick="filterProducts('Chocolates', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
             <b>Chocolate</b>
-
         </button>
-
+        <button class="category" data-category="Milk products" onclick="filterProducts('Milk products', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Milk products</b>
+        </button>
+        <button class="category" data-category="Namkeen" onclick="filterProducts('Namkeen', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Namkeen</b>
+        </button>
+        <button class="category" data-category="Snacks" onclick="filterProducts('Snacks', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Snacks</b>
+        </button>
+        <button class="category" data-category="Masala" onclick="filterProducts('Masala', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Masala</b>
+        </button>
+        <button class="category" data-category="Dry Fruits" onclick="filterProducts('Dry Fruits', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Dryfruits</b>
+        </button>
+        <button class="category" data-category="Biscuits" onclick="filterProducts('Biscuits', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Biscuits</b>
+        </button>
+        <button class="category" data-category="Nankhatai" onclick="filterProducts('Nankhatai', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Nankhatai</b>
+        </button>
+        <button class="category" data-category="Decoration" onclick="filterProducts('Decoration', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Decoration</b>
+        </button>
+        <button class="category" data-category="Cold Drinks" onclick="filterProducts('Cold Drinks', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Colddrink</b>
+        </button>
+        <button class="category" data-category="Ketchup" onclick="filterProducts('Ketchup', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Ketchup</b>
+        </button>
+        <button class="category" data-category="Bread" onclick="filterProducts('Bread', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Bread</b>
+        </button>
+        <button class="category" data-category="Toppings" onclick="filterProducts('Toppings', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Toppings</b>
+        </button>
+        <button class="category" data-category="Coffee" onclick="filterProducts('Coffee', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Coffee</b>
+        </button>
+        <button class="category" data-category="Bakery" onclick="filterProducts('Bakery', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Bakery product</b>
+        </button>
+        <button class="category" data-category="Grocery" onclick="filterProducts('Grocery', this)">
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <b>Grocery</b>
+        </button>
 
     </aside>
 
@@ -422,9 +330,7 @@
                     FRESH & DELICIOUS
                 </p>
 
-                <h2 id="categoryTitle">
-                    Cakes
-                </h2>
+                <h2 id="categoryTitle">All Products</h2>
 
             </div>
 
@@ -736,7 +642,7 @@
 </section>
 
 <nav class="app-bottom-nav" aria-label="Mobile navigation">
-    <a href="#home" class="app-nav-item active" data-nav="home">
+    <a href="index.html#home" class="app-nav-item active" data-nav="home">
         <span class="app-nav-icon">⌂</span>
         <span>Home</span>
     </a>
@@ -836,18 +742,6 @@
                      id="modalProductPrice">
                     ₹0
                 </div>
-
-
-                <div
-                    class="size-section"
-                    id="sizeSection">
-
-                    <label>
-                        Size
-                    </label>
-
-                </div>
-
 
                 <div class="quantity-section">
 

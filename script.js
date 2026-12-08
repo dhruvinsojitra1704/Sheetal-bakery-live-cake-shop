@@ -46,7 +46,7 @@ if (Array.isArray(window.SHEETAL_LIVE_PRODUCTS_PENDING)) {
 
 let cart = [];
 
-let selectedCategory = "Cakes";
+let selectedCategory = "All";
 
 let selectedProduct = null;
 
@@ -219,6 +219,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     updateCartUI();
 
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("openCart") === "1") {
+        url.searchParams.delete("openCart");
+        window.history.replaceState({}, "", url);
+        openCart();
+    }
+
     setupSearch();
 
     setupCustomCakeForm();
@@ -299,6 +306,77 @@ function loadCart() {
    RENDER PRODUCTS
 ===================================================== */
 
+function normalizeCategory(category) {
+    const normalized = String(category || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    const aliases = {
+        cakes: "cake",
+        chocolates: "chocolate",
+        milkproduct: "milkproducts",
+        snack: "snacks",
+        sankes: "snacks",
+        dryfruit: "dryfruits",
+        colddrinks: "colddrink",
+        breads: "bread",
+        topping: "toppings",
+        bakery: "bakeryproduct",
+        bakeryproducts: "bakeryproduct"
+    };
+
+    return aliases[normalized] || normalized;
+}
+
+const CATEGORY_FALLBACK_IMAGES = {
+    all: "images/categories/all-products.svg",
+    cake: "images/categories/cake.svg",
+    chocolate: "images/categories/chocolate.svg",
+    milkproducts: "images/categories/milk-products.svg",
+    namkeen: "images/categories/namkeen.svg",
+    snacks: "images/categories/snacks.svg",
+    masala: "images/categories/masala.svg",
+    dryfruits: "images/categories/dry-fruits.svg",
+    biscuits: "images/categories/biscuits.svg",
+    nankhatai: "images/categories/nankhatai.svg",
+    decoration: "images/categories/decoration.svg",
+    colddrink: "images/categories/cold-drink.svg",
+    ketchup: "images/categories/ketchup.svg",
+    bread: "images/categories/bread.svg",
+    toppings: "images/categories/toppings.svg",
+    coffee: "images/categories/coffee.svg",
+    bakeryproduct: "images/categories/bakery-product.svg",
+    grocery: "images/categories/grocery.svg"
+};
+
+function updateCategoryImages() {
+    document.querySelectorAll(".category").forEach(function (button) {
+        const image = button.querySelector(".category-image");
+        if (!image) return;
+
+        const category = button.dataset.category;
+        const normalizedCategory = normalizeCategory(category);
+        const fallbackImage = CATEGORY_FALLBACK_IMAGES[normalizedCategory] || "images/home.jpeg";
+        const useCategoryArtwork = ["all", "cake", "bread"].includes(normalizedCategory);
+        const product = useCategoryArtwork ? null : products.find(function (item) {
+            return item.image &&
+                !item.hidden &&
+                (category === "All" ||
+                    normalizeCategory(item.category) === normalizeCategory(category));
+        });
+
+        const imageSource = product ? product.image : fallbackImage;
+        image.dataset.fallback = fallbackImage;
+        image.onerror = function () {
+            image.onerror = null;
+            image.src = fallbackImage;
+        };
+
+        if (image.getAttribute("src") !== imageSource) {
+            image.src = imageSource;
+        }
+    });
+}
+
 function renderProducts(searchTerm = "") {
 
     const grid =
@@ -314,6 +392,8 @@ function renderProducts(searchTerm = "") {
 
     }
 
+    updateCategoryImages();
+
 
     let filteredProducts = products.filter(
         function (product) {
@@ -321,7 +401,7 @@ function renderProducts(searchTerm = "") {
 
             const categoryMatch =
                 selectedCategory === "All" ||
-                product.category === selectedCategory;
+                normalizeCategory(product.category) === normalizeCategory(selectedCategory);
 
 
             const searchMatch =
@@ -3418,8 +3498,4 @@ document.addEventListener("click", function (event) {
 
 document.getElementById('adminBtn').addEventListener('click', function () {
   window.location.href = 'admin.html';
-});
-
-document.getElementById('cakeStudioBtn').addEventListener('click', function () {
-  window.location.href = 'custom-cake.html';
 });

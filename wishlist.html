@@ -15,14 +15,11 @@
 </head>
 <body class="wishlist-page">
     <header class="wishlist-site-header">
-        <a href="index.html" class="wishlist-back" aria-label="Back to home">
-            <span>‹</span>
-        </a>
+       
         <a href="index.html" class="wishlist-header-brand" aria-label="Sheetal Bakery home">
             <img src="images/logo.jpeg" alt="" width="36" height="36">
             <strong>SHEETAL BAKERY & LIVE CAKE SHOP</strong>
         </a>
-        <span id="wishlistCount" class="wishlist-count">0</span>
     </header>
 
     <main class="wishlist-page-main">
@@ -31,6 +28,7 @@
                 <small>YOUR FAVOURITES</small>
                 <h1>Saved Products</h1>
             </div>
+            <span class="wishlist-count" id="wishlistCount" aria-label="Saved items">0</span>
         </section>
 
         <section id="wishlistGrid" class="wishlist-grid" aria-live="polite"></section>
@@ -44,7 +42,7 @@
     </main>
 
     <nav class="app-bottom-nav" aria-label="Mobile navigation">
-    <a href="#home" class="app-nav-item active" data-nav="home">
+    <a href="index.html#home" class="app-nav-item" data-nav="home">
         <span class="app-nav-icon">⌂</span>
         <span>Home</span>
     </a>
@@ -64,12 +62,12 @@
     <span>Cake Studio</span>
 </a>
 
-    <a href="wishlist.html" class="app-nav-item" data-nav="wishlist">
+    <a href="wishlist.html" class="app-nav-item active" data-nav="wishlist" aria-current="page">
         <span class="app-nav-icon">♡</span>
         <span>Wishlist</span>
     </a>
 
-    <button type="button" class="app-nav-item" data-nav="cart" onclick="openCart()">
+    <a href="index.html?openCart=1" class="app-nav-item" data-nav="cart" aria-label="Open cart">
         <span class="app-nav-icon app-cart-icon">
             <svg class="bottom-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 3h2l2.2 10.1a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4l1.4-5.8H6.1"/>
@@ -78,7 +76,7 @@
             <span id="bottomCartCount">0</span>
         </span>
         <span>Cart</span>
-    </button>
+    </a>
     <a href="profile.html" class="app-nav-item" data-nav="profile">
         <span class="app-nav-icon">◎</span>
         <span>Profile</span>
@@ -89,6 +87,22 @@
     <script>
         const wishlistKey = "sheetalBakeryWishlist";
         let wishlistProducts = window.SHEETAL_DEFAULT_PRODUCTS || [];
+
+        function updateBottomCartCount() {
+            const count = document.getElementById("bottomCartCount");
+            if (!count) return;
+
+            try {
+                const cart = JSON.parse(localStorage.getItem("sheetalBakeryCart") || "[]");
+                count.textContent = String(Array.isArray(cart)
+                    ? cart.reduce(function (total, item) {
+                        return total + (Number(item.quantity) || 0);
+                    }, 0)
+                    : 0);
+            } catch (error) {
+                count.textContent = "0";
+            }
+        }
 
         function getWishlistIds() {
             try {
@@ -149,6 +163,7 @@
             }
 
             localStorage.setItem("sheetalBakeryCart", JSON.stringify(cart));
+            updateBottomCartCount();
             const button = document.querySelector(`[data-cart-id="${String(productId)}"]`);
             if (button) {
                 button.textContent = "Added";
@@ -157,6 +172,7 @@
         }
 
         function renderWishlist() {
+            updateBottomCartCount();
             const ids = getWishlistIds();
             const grid = document.getElementById("wishlistGrid");
             const empty = document.getElementById("emptyWishlist");
@@ -215,6 +231,8 @@
         };
 
         renderWishlist();
+        window.addEventListener("storage", updateBottomCartCount);
     </script>
+    <script type="module" src="firebase-client.js"></script>
 </body>
 </html>
