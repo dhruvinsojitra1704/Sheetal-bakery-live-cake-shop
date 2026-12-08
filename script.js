@@ -1213,7 +1213,7 @@ function renderCartItems() {
             <div class="empty-cart">
 
                 <div style="font-size:45px;">
-                    <img class="empty-cart-logo" src="images/logo.jpeg" alt="Sheetal Bakery">
+                    <img class="empty-cart-logo" src="images/logo.jpeg" alt="Sheetal Bakery" onerror="this.onerror=null;this.src='./icon-192.png'">
                 </div>
 
                 <h3>Your cart is empty</h3>
@@ -3555,8 +3555,4 @@ document.addEventListener("click", function (event) {
         menu.classList.remove("show");
         phoneButton.setAttribute("aria-expanded", "false");
     }
-});
-
-document.getElementById('adminBtn').addEventListener('click', function () {
-  window.location.href = 'admin.html';
 });
