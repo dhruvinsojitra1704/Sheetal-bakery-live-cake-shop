@@ -5,6 +5,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/fireba
 import {
   getFirestore,
   collection,
+  doc,
   onSnapshot,
   addDoc,
   serverTimestamp
@@ -36,7 +37,7 @@ function normalizeProduct(id, data) {
     description: String(data.description || data.desc || ""),
     image: String(data.image || data.img || ""),
     price: Number(data.price || firstPrice || 0),
-    hidden: data.hidden === true || data.avail === false,
+   hidden: data.hidden === true || data.avail === false || data.active === false,
     prices: sizePrices
   };
 }
@@ -58,6 +59,16 @@ onSnapshot(collection(db, "products"), snapshot => {
     window.SHEETAL_LIVE_PRODUCTS_PENDING = liveProducts;
   }
 }, error => console.error("Sheetal products sync error:", error));
+
+onSnapshot(doc(db, "settings", "general"), snapshot => {
+  if (!snapshot.exists()) return;
+
+  if (typeof window.setSheetalDeliverySettings === "function") {
+    window.setSheetalDeliverySettings(snapshot.data());
+  } else {
+    window.SHEETAL_DELIVERY_SETTINGS_PENDING = snapshot.data();
+  }
+}, error => console.error("Sheetal delivery settings sync error:", error));
 
 
 // Cloudflare Worker URL

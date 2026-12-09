@@ -34,7 +34,7 @@ ADMIN PANEL (NEW — FIREBASE CONNECTED):
 13. Firestore rules હવે admins/{UID} માં role='owner' પણ ચકાસે છે. Admin document Firebase Console માંથી જ બનાવવો.
 
 IMPORTANT LIMITATIONS:
-- Settings હાલમાં settings/general માં સાચવાય છે; હાલની public website માં opening hours/delivery charge આપમેળે લાગુ કરવા માટે અલગ website-side settings listener/update જરૂરી છે.
+- Admin settings `settings/general` માં સાચવે છે. Website એ documentમાંથી `deliveryCharge` (અથવા legacy `delivery_charge`) live વાંચે છે; document/field ન હોય તો default ₹30 લાગુ પડે છે. Delivery charge બદલવા માટે website files deploy કરો.
 - Custom cake form હાલ photo filename જ Firestore માં સાચવે છે; photo WhatsApp માં customer દ્વારા attach કરવી પડશે.
 - Admin file માં કોઈ public registration નથી. Owner UID ને public રીતે share ન કરવો.
 

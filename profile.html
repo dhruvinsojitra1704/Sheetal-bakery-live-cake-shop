@@ -209,11 +209,11 @@
 
             localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, phone, address, pincode }));
             renderProfile();
-            updateBottomCartCount();
-            window.addEventListener("storage", updateBottomCartCount);
         };
 
         renderProfile();
+        updateBottomCartCount();
+        window.addEventListener("storage", updateBottomCartCount);
     </script>
 </body>
 </html>

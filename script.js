@@ -39,12 +39,12 @@ if (Array.isArray(window.SHEETAL_LIVE_PRODUCTS_PENDING)) {
     delete window.SHEETAL_LIVE_PRODUCTS_PENDING;
 }
 
-
 /* =====================================================
    STATE
 ===================================================== */
 
 let cart = [];
+let deliveryChargeAmount = 30;
 
 let selectedCategory = "All";
 
@@ -63,6 +63,31 @@ let lastOrderDetails = null;
 
 let upiQrTimer = null;
 let customCakePaymentDetails = null;
+
+window.setSheetalDeliverySettings = function (settings) {
+    if (!settings || typeof settings !== "object") return;
+
+    const rawCharge = settings.deliveryCharge
+        ?? settings.delivery_charge
+        ?? settings.deliveryFee
+        ?? settings.delivery_fee;
+    if (rawCharge === undefined || rawCharge === null || rawCharge === "") return;
+
+    const nextCharge = Number(rawCharge);
+    if (!Number.isFinite(nextCharge) || nextCharge < 0) {
+        console.error("Ignoring invalid Sheetal delivery charge:", rawCharge);
+        return;
+    }
+
+    deliveryChargeAmount = nextCharge;
+    if (typeof updateCartUI === "function") updateCartUI();
+};
+
+if (window.SHEETAL_DELIVERY_SETTINGS_PENDING) {
+    window.setSheetalDeliverySettings(window.SHEETAL_DELIVERY_SETTINGS_PENDING);
+    delete window.SHEETAL_DELIVERY_SETTINGS_PENDING;
+}
+
 
 const UPI_ID = "gpay-12204499978@okbizaxis";
 const UPI_MERCHANT_NAME = "SHEETAL BAKERY & LIVE CAKE SHOP";
@@ -1107,7 +1132,7 @@ function getDeliveryCharge() {
     }
 
 
-    return 30;
+    return deliveryChargeAmount;
 
 }
 
@@ -1818,7 +1843,7 @@ function sendOrderToWhatsApp() {
         0
     );
 
-    const deliveryCharge = subtotal >= 500 ? 0 : 30;
+    const deliveryCharge = getDeliveryCharge();
     const total = subtotal + deliveryCharge;
 
     orderText += "━━━━━━━━━━━━━━━━━━\n";
@@ -2264,6 +2289,7 @@ function sendCustomCakeOrder() {
     const flavour = document.getElementById("cakeType")?.value.trim() || "";
     const size = document.getElementById("cake-size")?.value.trim() || "";
     const cakeDate = document.getElementById("cakeDate")?.value || "";
+    const cakeTime = document.getElementById("cakeTime")?.value || "";
     const message = document.getElementById("customMessage")?.value.trim() || "No special message";
     const paymentMethod =
         document.querySelector('input[name="customPaymentMethod"]:checked')?.value ||
@@ -2271,8 +2297,8 @@ function sendCustomCakeOrder() {
     const photoInput = document.getElementById("cakePhoto");
     const customerPhotoInput = document.getElementById("customerPhoto");
 
-    if (!name || !phone || !flavour || !size || !cakeDate) {
-        alert("Please enter your name, phone number, cake flavour, cake weight, and required date.");
+    if (!name || !phone || !flavour || !size || !cakeDate || !cakeTime) {
+        alert("Please enter your name, phone number, cake flavour, cake weight, required date, and required time.");
         return;
     }
 
@@ -2311,6 +2337,8 @@ function sendCustomCakeOrder() {
     const formattedDate = dateParts.length === 3
         ? `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`
         : cakeDate;
+    const [hours, minutes] = cakeTime.split(":").map(Number);
+    const formattedTime = `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours >= 12 ? "PM" : "AM"}`;
 
     customCakePaymentDetails = {
         name,
@@ -2318,6 +2346,7 @@ function sendCustomCakeOrder() {
         flavour,
         size,
         formattedDate,
+        formattedTime,
         message,
         paymentMethod,
         hasCustomerPhoto: Boolean(customerPhoto),
@@ -2379,6 +2408,7 @@ function createCustomCakeWhatsAppMessage(details, paymentReported) {
 🍰 Cake Flavour: ${details.flavour}
 ⚖️ Cake Size: ${details.size}
 📅 Required Date: ${details.formattedDate}
+🕒 Required Time: ${details.formattedTime}
 
 💬 Cake Message:
 ${details.message}

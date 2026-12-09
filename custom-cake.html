@@ -30,6 +30,11 @@ button{font:inherit;font-size:13px;border:1.5px solid #e3c3b3;background:#fff;co
 button:active{transform:scale(.96)}
 button.on{background:#a8432f;border-color:#a8432f;color:#fff}
 nav button{white-space:nowrap;border-radius:20px}
+#tabs{gap:0;max-width:100%;margin-bottom:10px;padding:0;overflow-x:auto;border:1px solid #e3c3b3;border-radius:12px;background:#fff;scrollbar-width:thin}
+#tabs button{flex:0 0 auto;border:0;border-right:1px solid #e3c3b3;border-radius:0;background:transparent;color:#3d2218}
+#tabs button:first-child{border-radius:11px 0 0 11px}
+#tabs button:last-child{border-right:0;border-radius:0 11px 11px 0}
+#tabs button.on{background:#a8432f;color:#fff}
 section{display:none}section.on{display:block}
 h3{font-size:14px;margin:14px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
@@ -181,6 +186,32 @@ input[type=color]{width:52px;height:40px;padding:2px;margin:0}
   <button id="next">Next →</button>
 </div>
 </main>
+  <nav class="app-bottom-nav app-bottom-nav-compact" aria-label="Mobile navigation">
+    <a href="index.html#home" class="app-nav-item" data-nav="home">
+        <span class="app-nav-icon">⌂</span>
+        <span>Home</span>
+    </a>
+
+    <a href="wishlist.html" class="app-nav-item active" data-nav="wishlist" aria-current="page">
+        <span class="app-nav-icon">♡</span>
+        <span>Wishlist</span>
+    </a>
+
+    <a href="index.html?openCart=1" class="app-nav-item" data-nav="cart" aria-label="Open cart">
+        <span class="app-nav-icon app-cart-icon">
+            <svg class="bottom-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h2l2.2 10.1a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4l1.4-5.8H6.1"/>
+                <path d="M9 20a1.3 1.3 0 100-2.6A1.3 1.3 0 009 20zm8 0a1.3 1.3 0 100-2.6A1.3 1.3 0 0017 20z"/>
+            </svg>
+            <span id="bottomCartCount">0</span>
+        </span>
+        <span>Cart</span>
+    </a>
+    <a href="profile.html" class="app-nav-item" data-nav="profile">
+        <span class="app-nav-icon">◎</span>
+        <span>Profile</span>
+    </a>
+</nav>
 
 <script>
 /* ========= SETTINGS: navi item add karva mate ahi ek line umero ========= */
