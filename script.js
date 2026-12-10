@@ -352,25 +352,25 @@ function normalizeCategory(category) {
     return aliases[normalized] || normalized;
 }
 
-const CATEGORY_FALLBACK_IMAGES = {
-    all: "images/categories/all-products.svg",
-    cake: "images/categories/cake.svg",
-    chocolate: "images/categories/chocolate.svg",
-    milkproducts: "images/categories/milk-products.svg",
-    namkeen: "images/categories/namkeen.svg",
-    snacks: "images/categories/snacks.svg",
-    masala: "images/categories/masala.svg",
-    dryfruits: "images/categories/dry-fruits.svg",
-    biscuits: "images/categories/biscuits.svg",
-    nankhatai: "images/categories/nankhatai.svg",
-    decoration: "images/categories/decoration.svg",
-    colddrink: "images/categories/cold-drink.svg",
-    ketchup: "images/categories/ketchup.svg",
-    bread: "images/categories/bread.svg",
-    toppings: "images/categories/toppings.svg",
-    coffee: "images/categories/coffee.svg",
-    bakeryproduct: "images/categories/bakery-product.svg",
-    grocery: "images/categories/grocery.svg"
+const CATEGORY_ACCENTS = {
+    all: "190, 132, 58",
+    cake: "190, 69, 76",
+    chocolate: "111, 68, 46",
+    milkproducts: "69, 145, 163",
+    namkeen: "212, 129, 48",
+    snacks: "224, 167, 47",
+    masala: "207, 76, 45",
+    dryfruits: "153, 106, 52",
+    biscuits: "184, 117, 57",
+    nankhatai: "187, 122, 60",
+    decoration: "164, 99, 162",
+    colddrink: "67, 142, 179",
+    ketchup: "208, 68, 57",
+    bread: "189, 133, 64",
+    toppings: "190, 59, 80",
+    coffee: "124, 80, 54",
+    bakeryproduct: "200, 137, 71",
+    grocery: "99, 154, 96"
 };
 
 function updateCategoryImages() {
@@ -383,20 +383,32 @@ function updateCategoryImages() {
 
         const category = button.dataset.category;
         const normalizedCategory = normalizeCategory(category);
-        const fallbackImage = CATEGORY_FALLBACK_IMAGES[normalizedCategory] || "images/home.jpeg";
-        const useCategoryArtwork = ["all", "cake", "bread"].includes(normalizedCategory);
-        const product = useCategoryArtwork ? null : products.find(function (item) {
+        const categoryAccent = CATEGORY_ACCENTS[normalizedCategory] || "139, 75, 32";
+        button.style.setProperty("--category-accent-rgb", categoryAccent);
+
+        const product = products.find(function (item) {
             return item.image &&
                 !item.hidden &&
                 (category === "All" ||
                     normalizeCategory(item.category) === normalizeCategory(category));
         });
 
-        const imageSource = product ? product.image : fallbackImage;
-        image.dataset.fallback = fallbackImage;
+        const productImageFallback = "images/home.jpeg";
+        const imageSource = product ? product.image : productImageFallback;
+
+        if (image.dataset.categorySource === imageSource) return;
+
+        image.dataset.categorySource = imageSource;
+        image.dataset.fallbackAttempted = String(imageSource === productImageFallback);
+        image.classList.remove("category-image-hidden");
         image.onerror = function () {
-            image.onerror = null;
-            image.src = fallbackImage;
+            if (image.dataset.fallbackAttempted !== "true") {
+                image.dataset.fallbackAttempted = "true";
+                image.src = productImageFallback;
+                return;
+            }
+
+            image.classList.add("category-image-hidden");
         };
 
         if (image.getAttribute("src") !== imageSource) {
@@ -682,6 +694,61 @@ function setupSearch() {
         document.getElementById("searchInput");
     const heroInput =
         document.getElementById("heroSearchInput");
+
+    if (heroInput) {
+        const suggestions = ["Cakes", "Chocolate", "Black Forest Cake", "Cold Drinks", "Fresh Bread"];
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let suggestionIndex = 0;
+        let visibleCharacters = 0;
+        let deletingSuggestion = false;
+        let suggestionTimer = null;
+
+        function animateSearchSuggestion() {
+            if (heroInput.value || document.activeElement === heroInput) {
+                heroInput.placeholder = "";
+                return;
+            }
+
+            const suggestion = suggestions[suggestionIndex];
+            visibleCharacters += deletingSuggestion ? -1 : 1;
+            heroInput.placeholder = suggestion.slice(0, visibleCharacters);
+
+            if (!deletingSuggestion && visibleCharacters === suggestion.length) {
+                deletingSuggestion = true;
+                suggestionTimer = window.setTimeout(animateSearchSuggestion, 1100);
+                return;
+            }
+
+            if (deletingSuggestion && visibleCharacters === 0) {
+                deletingSuggestion = false;
+                suggestionIndex = (suggestionIndex + 1) % suggestions.length;
+            }
+
+            suggestionTimer = window.setTimeout(
+                animateSearchSuggestion,
+                deletingSuggestion ? 55 : 90
+            );
+        }
+
+        if (prefersReducedMotion) {
+            heroInput.placeholder = "";
+        } else {
+            animateSearchSuggestion();
+        }
+
+        heroInput.addEventListener("focus", function () {
+            window.clearTimeout(suggestionTimer);
+            heroInput.placeholder = "";
+        });
+
+        heroInput.addEventListener("blur", function () {
+            if (!prefersReducedMotion && !heroInput.value) {
+                visibleCharacters = 0;
+                deletingSuggestion = false;
+                animateSearchSuggestion();
+            }
+        });
+    }
 
     if (input) {
         input.addEventListener(

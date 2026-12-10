@@ -12,6 +12,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#8b4b20">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot.css">
 </head>
 <body class="wishlist-page">
     <header class="wishlist-site-header">
@@ -161,11 +162,11 @@
             const ids = getWishlistIds();
             const grid = document.getElementById("wishlistGrid");
             const empty = document.getElementById("emptyWishlist");
-            document.getElementById("wishlistCount").textContent = ids.length;
 
             const wishedProducts = wishlistProducts.filter(function (product) {
                 return ids.includes(String(product.id));
             });
+            document.getElementById("wishlistCount").textContent = String(wishedProducts.length);
 
             if (wishedProducts.length === 0) {
                 grid.innerHTML = "";
@@ -219,5 +220,6 @@
         window.addEventListener("storage", updateBottomCartCount);
     </script>
     <script type="module" src="firebase-client.js"></script>
+    <script src="chatbot.js"></script>
 </body>
 </html>
