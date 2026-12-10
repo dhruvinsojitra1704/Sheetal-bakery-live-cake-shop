@@ -30,6 +30,56 @@
 
 <body>
 
+<iframe
+    id="welcomeIntroFrame"
+    class="welcome-intro-frame"
+    src="welcome-animation.html"
+    title="Sheetal Bakery welcome animation"
+    loading="eager">
+</iframe>
+<script>
+    (function () {
+        const introFrame = document.getElementById("welcomeIntroFrame");
+        if (!introFrame) return;
+
+        const welcomeSessionKey = "sheetalWelcomeShown";
+        const isCartNavigation = new URLSearchParams(window.location.search).get("openCart") === "1";
+        let welcomeAlreadyShown = false;
+
+        try {
+            welcomeAlreadyShown = sessionStorage.getItem(welcomeSessionKey) === "1";
+            sessionStorage.setItem(welcomeSessionKey, "1");
+        } catch (error) {
+            console.error("Could not persist welcome animation state:", error);
+        }
+
+        if (welcomeAlreadyShown || isCartNavigation) {
+            introFrame.remove();
+            document.body.classList.add("welcome-intro-complete");
+            return;
+        }
+
+        function finishIntro() {
+            window.clearTimeout(fallbackTimer);
+            introFrame.remove();
+            document.body.classList.add("welcome-intro-complete");
+            window.removeEventListener("message", onWelcomeMessage);
+        }
+
+        function onWelcomeMessage(event) {
+            if (
+                event.source === introFrame.contentWindow &&
+                event.data === "sheetal-welcome-finished"
+            ) {
+                finishIntro();
+            }
+        }
+
+        window.addEventListener("message", onWelcomeMessage);
+        const fallbackTimer = window.setTimeout(finishIntro, 12000);
+    })();
+</script>
+
 <header class="premium-header">
     <div class="premium-header-top">
         <a href="#home" class="premium-brand" aria-label="Sheetal Bakery home">

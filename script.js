@@ -3407,6 +3407,10 @@ function placeOrder(event) {
                 return;
             }
 
+            cart = [];
+            saveCart();
+            updateCartUI();
+
             overlay.remove();
 
             const orderIdElement = document.getElementById("orderId");

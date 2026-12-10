@@ -8204,6 +8204,11 @@ body {
     font-size: 14px;
 }
 
+.profile-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
 .profile-card-heading button {
     min-height: 32px;
     padding: 0 12px;
@@ -8213,6 +8218,12 @@ body {
     color: #8b4b20;
     font-size: 10px;
     font-weight: 700;
+}
+
+.profile-card-heading .profile-delete-button {
+    border-color: #f0d2cf;
+    background: #fff7f6;
+    color: #a3332a;
 }
 
 .profile-detail-row {
@@ -9653,18 +9664,55 @@ body {
     border-radius: 0 0 18px 18px;
 }
 
+.welcome-intro-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fffaf7;
+}
+
 .premium-header::after {
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2px;
+    inset: 0;
+    border-radius: inherit;
     background: linear-gradient(90deg, transparent 42%, rgba(232, 195, 158, 0.45) 47%, #fff5df 50%, rgba(232, 195, 158, 0.45) 53%, transparent 58%);
-    background-size: 220% 100%;
-    background-position: 100% 0;
+    background-repeat: no-repeat;
+    background-size: 220% 2px;
+    background-position: 100% 100%;
     content: "";
     pointer-events: none;
     animation: premiumHeaderAccentSweep 5s linear infinite;
+}
+
+.app-bottom-nav {
+    border-top-color: #eadbd0;
+    border-radius: 18px 18px 0 0;
+    background: linear-gradient(125deg, #fff9f2 0%, #fffdf9 58%, #f7eadf 100%);
+    box-shadow: 0 -5px 18px rgba(82, 54, 38, 0.09);
+}
+
+.app-bottom-nav::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent 30%, rgba(185, 120, 66, 0.12) 44%, rgba(255, 255, 255, 0.8) 50%, rgba(185, 120, 66, 0.12) 56%, transparent 70%);
+    background-repeat: no-repeat;
+    background-size: 200% 1px;
+    background-position: 100% 0;
+    content: "";
+    pointer-events: none;
+    animation: premiumNavAccentSweep 12s ease-in-out infinite alternate;
+}
+
+.app-bottom-nav .app-nav-item {
+    color: #806b5d;
+}
+
+.app-bottom-nav .app-nav-item.active {
+    color: var(--premium-primary);
 }
 
 .premium-brand,
@@ -9718,12 +9766,23 @@ body {
 
 @keyframes premiumHeaderAccentSweep {
     to {
+        background-position: 0 100%;
+    }
+}
+
+@keyframes premiumNavAccentSweep {
+    to {
         background-position: 0 0;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .premium-header::after {
+        animation: none;
+        background-position: 100% 100%;
+    }
+
+    .app-bottom-nav::before {
         animation: none;
         background-position: 100% 0;
     }
@@ -9735,6 +9794,10 @@ body {
         max-width: 169px;
         height: 150px;
         margin-inline: auto;
+    }
+
+    .product-bottom .add-button {
+        margin-right: 8px;
     }
 
     input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
@@ -9751,5 +9814,63 @@ body {
     html {
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
+    }
+}
+
+.category-sidebar .category {
+    border-color: #efe3d8;
+    background: linear-gradient(145deg, #fffdfa 0%, #fff6ec 100%);
+    box-shadow: 0 4px 12px rgba(82, 54, 38, 0.06);
+    transition: transform 220ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+body.welcome-intro-complete .category-sidebar .category {
+    animation: categoryTileEnter 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.category-sidebar .category.active {
+    border-color: #e4c6a9;
+    background: linear-gradient(145deg, #fff8f0 0%, #ffefdf 100%);
+    box-shadow: inset 0 0 0 1px rgba(185, 120, 66, 0.08), 0 4px 12px rgba(82, 54, 38, 0.08);
+}
+
+.category-sidebar .category:hover,
+.category-sidebar .category:focus-visible {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, #fffdf9 0%, #fff1e1 100%);
+    box-shadow: 0 7px 16px rgba(82, 54, 38, 0.1);
+}
+
+.category-sidebar .category:focus-visible {
+    outline: 2px solid rgba(139, 75, 32, 0.45);
+    outline-offset: 2px;
+}
+
+.category-sidebar .category:active {
+    transform: scale(0.97);
+}
+
+@keyframes categoryTileEnter {
+    from {
+        opacity: 0;
+        transform: translateY(7px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-sidebar .category {
+        animation: none;
+        transition: none;
+    }
+
+    .category-sidebar .category:hover,
+    .category-sidebar .category:focus-visible,
+    .category-sidebar .category:active {
+        transform: none;
     }
 }
