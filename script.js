@@ -49,6 +49,195 @@ let deliveryChargeAmount = 30;
 let selectedCategory = "All";
 
 let selectedProduct = null;
+let modalImageIndex = 0;
+
+function getProductImages(product) {
+    if (!product) return [];
+
+    const source = Array.isArray(product.images)
+        ? product.images
+        : [];
+
+    const images = source
+        .concat(product.image ? [product.image] : [])
+        .map(url => String(url || "").trim())
+        .filter(Boolean);
+
+    return [...new Set(images)];
+}
+
+function installProductSliderStyles() {
+    if (document.getElementById("sheetalProductSliderStyles")) return;
+
+    const style = document.createElement("style");
+    style.id = "sheetalProductSliderStyles";
+    style.textContent = `
+      .product-image { position:relative; overflow:hidden; }
+
+      .product-image .product-card-photo {
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        display:block;
+      }
+
+      .product-photo-nav, .modal-photo-nav {
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+        z-index:3;
+        width:32px;
+        height:32px;
+        border:0;
+        border-radius:50%;
+        background:rgba(255,255,255,.92);
+        color:#5b2c18;
+        font-size:22px;
+        cursor:pointer;
+      }
+
+      .product-photo-nav.prev, .modal-photo-nav.prev { left:8px; }
+      .product-photo-nav.next, .modal-photo-nav.next { right:8px; }
+
+      .product-photo-count, .modal-photo-count {
+        position:absolute;
+        left:50%;
+        bottom:9px;
+        transform:translateX(-50%);
+        z-index:3;
+        padding:3px 9px;
+        border-radius:20px;
+        color:#fff;
+        background:rgba(0,0,0,.55);
+        font-size:11px;
+      }
+
+      .modal-product-image { position:relative; overflow:hidden; }
+
+      .modal-product-image #modalProductImage {
+        width:100%;
+        display:block;
+        object-fit:contain;
+      }
+
+      .modal-photo-thumbnails {
+        display:flex;
+        gap:7px;
+        overflow-x:auto;
+        padding:9px 2px;
+        justify-content:center;
+      }
+
+      .modal-photo-thumb {
+        flex:0 0 58px;
+        width:58px;
+        height:58px;
+        padding:2px;
+        border:2px solid transparent;
+        border-radius:9px;
+        background:#fff;
+        overflow:hidden;
+        cursor:pointer;
+      }
+
+      .modal-photo-thumb.active { border-color:#8b4a1f; }
+
+      .modal-photo-thumb img {
+        width:100%;
+        height:100%;
+        object-fit:cover;
+      }
+    `;
+
+    document.head.appendChild(style);
+}
+
+function changeProductCardImage(productId, change, button) {
+    const card = button.closest(".product-image");
+    if (!card) return;
+
+    const product = products.find(p =>
+        String(p.id) === String(productId)
+    );
+
+    const images = getProductImages(product);
+    if (images.length < 2) return;
+
+    let index = Number(card.dataset.imageIndex || 0);
+    index = (index + change + images.length) % images.length;
+    card.dataset.imageIndex = String(index);
+
+    const img = card.querySelector(".product-card-photo");
+    if (img) img.src = images[index];
+
+    const count = card.querySelector(".product-photo-count");
+    if (count) count.textContent = `${index + 1} / ${images.length}`;
+}
+
+function showModalProductImage(index) {
+    if (!selectedProduct) return;
+
+    const images = getProductImages(selectedProduct);
+    if (!images.length) return;
+
+    modalImageIndex = (index + images.length) % images.length;
+
+    const image = document.getElementById("modalProductImage");
+    if (image) image.src = images[modalImageIndex];
+
+    const count = document.querySelector(".modal-photo-count");
+    if (count) {
+        count.textContent = `${modalImageIndex + 1} / ${images.length}`;
+    }
+
+    document.querySelectorAll(".modal-photo-thumb").forEach((thumb, i) => {
+        thumb.classList.toggle("active", i === modalImageIndex);
+    });
+}
+
+function renderModalProductImages(product) {
+    const holder = document.querySelector(".modal-product-image");
+    if (!holder) return;
+
+    const images = getProductImages(product);
+    modalImageIndex = 0;
+
+    if (!images.length) {
+        holder.innerHTML = '<img id="modalProductImage" alt="Product" style="display:none">';
+        return;
+    }
+
+    holder.innerHTML = `
+      <img id="modalProductImage"
+           src="${escapeHtml(images[0])}"
+           alt="${escapeHtml(product.name || "Product")}">
+
+      ${images.length > 1 ? `
+        <button type="button"
+          class="modal-photo-nav prev"
+          aria-label="Previous product image"
+          onclick="showModalProductImage(modalImageIndex - 1)">‹</button>
+
+        <button type="button"
+          class="modal-photo-nav next"
+          aria-label="Next product image"
+          onclick="showModalProductImage(modalImageIndex + 1)">›</button>
+
+        <span class="modal-photo-count">1 / ${images.length}</span>
+
+        <div class="modal-photo-thumbnails">
+          ${images.map((url, i) => `
+            <button type="button"
+              class="modal-photo-thumb${i === 0 ? " active" : ""}"
+              aria-label="Show product image ${i + 1}"
+              onclick="showModalProductImage(${i})">
+              <img src="${escapeHtml(url)}" alt="">
+            </button>
+          `).join("")}
+        </div>
+      ` : ""}
+    `;
+}
 
 let modalQuantity = 1;
 
@@ -239,6 +428,8 @@ function showWishlist() {
 document.addEventListener("DOMContentLoaded", function () {
 
     loadCart();
+
+    installProductSliderStyles();
 
     renderProducts();
 
@@ -501,8 +692,29 @@ function createProductCard(product) {
 
     const wishlist = getWishlist();
     const isWished = wishlist.includes(String(product.id));
-    const imageMarkup = product.image
-        ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">`
+    const productImages = getProductImages(product);
+    const imageMarkup = productImages.length
+        ? `
+            <img class="product-card-photo"
+                 src="${escapeHtml(productImages[0])}"
+                 alt="${escapeHtml(product.name)}">
+
+            ${productImages.length > 1 ? `
+                <button type="button"
+                  class="product-photo-nav prev"
+                  aria-label="Previous product image"
+                  onclick="event.stopPropagation(); changeProductCardImage('${escapeHtml(String(product.id))}', -1, this)">‹</button>
+
+                <button type="button"
+                  class="product-photo-nav next"
+                  aria-label="Next product image"
+                  onclick="event.stopPropagation(); changeProductCardImage('${escapeHtml(String(product.id))}', 1, this)">›</button>
+
+                <span class="product-photo-count">
+                  1 / ${productImages.length}
+                </span>
+            ` : ""}
+        `
         : "";
 
     return `
@@ -511,6 +723,7 @@ function createProductCard(product) {
 
             <div
                 class="product-image"
+                data-image-index="0"
                 onclick="openProductModal('${escapeHtml(String(product.id))}')">
 
                 ${imageMarkup}
@@ -869,30 +1082,14 @@ function openProductModal(productId) {
 
 
     selectedProduct = product;
+    installProductSliderStyles();
+    renderModalProductImages(product);
 
     modalQuantity = 1;
 
     selectedSize = "Medium";
 
     selectedMultiplier = 1;
-
-
-    const modalImage =
-        document.getElementById("modalProductImage");
-
-    if (product.image) {
-
-        modalImage.src = product.image;
-
-        modalImage.style.display = "";
-
-    } else {
-
-        modalImage.removeAttribute("src");
-
-        modalImage.style.display = "none";
-
-    }
 
 
     document.getElementById(
@@ -1682,34 +1879,34 @@ function renderReview() {
 
 
     customer.innerHTML = `
-
-        <strong>
+        <strong class="review-customer-name">
             ${escapeHtml(customerData.name)}
         </strong>
-
-        <br>
-
-        📞 ${escapeHtml(customerData.phone)}
-
-        <br>
-
-        📍 ${escapeHtml(customerData.address)}
-
-        <br>
-
-        Pincode:
-        ${escapeHtml(customerData.pincode)}
-
-        <br>
-
-        Order:
-        ${escapeHtml(customerData.orderType)}
-
-        <br>
-
-        Payment:
-        ${escapeHtml(customerData.paymentMethod)}
-
+        <div class="review-customer-row">
+            <span class="review-customer-icon" aria-hidden="true">📞</span>
+            <span class="review-customer-label">Phone</span>
+            <span class="review-customer-value">${escapeHtml(customerData.phone)}</span>
+        </div>
+        <div class="review-customer-row">
+            <span class="review-customer-icon" aria-hidden="true">📍</span>
+            <span class="review-customer-label">Address</span>
+            <span class="review-customer-value">${escapeHtml(customerData.address)}</span>
+        </div>
+        <div class="review-customer-row">
+            <span class="review-customer-icon" aria-hidden="true">⌖</span>
+            <span class="review-customer-label">Pincode</span>
+            <span class="review-customer-value">${escapeHtml(customerData.pincode)}</span>
+        </div>
+        <div class="review-customer-row">
+            <span class="review-customer-icon" aria-hidden="true">🛵</span>
+            <span class="review-customer-label">Order</span>
+            <span class="review-customer-value">${escapeHtml(customerData.orderType)}</span>
+        </div>
+        <div class="review-customer-row">
+            <span class="review-customer-icon" aria-hidden="true">💳</span>
+            <span class="review-customer-label">Payment</span>
+            <span class="review-customer-value">${escapeHtml(customerData.paymentMethod)}</span>
+        </div>
     `;
 
 
@@ -3192,6 +3389,13 @@ function placeOrder(event) {
         ? addressInput.value.trim()
         : "";
 
+    const pincode =
+        document.getElementById("customerPincode")?.value.trim() || "";
+
+    const orderType =
+        document.querySelector('input[name="orderType"]:checked')?.value ||
+        "Home Delivery";
+
     const paymentMethod =
         document.querySelector('input[name="paymentMethod"]:checked')?.value ||
         "Cash on Delivery";
@@ -3209,6 +3413,11 @@ function placeOrder(event) {
 
     if (!address) {
         alert("Please enter your delivery address.");
+        return;
+    }
+
+    if (!/^[0-9]{6}$/.test(pincode)) {
+        alert("Please enter a valid 6 digit pincode.");
         return;
     }
 
@@ -3291,6 +3500,20 @@ function placeOrder(event) {
                             <strong>Delivery Address</strong>
                             <br>
                             ${escapeHTML(address)}
+                        </div>
+
+                    </div>
+
+                    <div class="confirm-order-row">
+
+                        <span class="row-icon" aria-hidden="true">
+                            📮
+                        </span>
+
+                        <div>
+                            <strong>Pincode</strong>
+                            <br>
+                            ${escapeHTML(pincode)}
                         </div>
 
                     </div>
@@ -3446,8 +3669,8 @@ function placeOrder(event) {
                 name: name,
                 phone: phone,
                 address: address,
-                pincode: document.getElementById("customerPincode")?.value.trim() || "",
-                orderType: document.querySelector('input[name="orderType"]:checked')?.value || "Home Delivery",
+                pincode: pincode,
+                orderType: orderType,
                 paymentMethod: paymentMethod,
                 items: cart.map(function (item) {
                     return {

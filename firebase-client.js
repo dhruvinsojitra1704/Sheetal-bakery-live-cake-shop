@@ -35,7 +35,16 @@ function normalizeProduct(id, data) {
     name: String(data.name || "Product"),
     category: String(data.category || data.cat || "Cakes"),
     description: String(data.description || data.desc || ""),
-    image: String(data.image || data.img || ""),
+    images: Array.from(new Set(
+      (Array.isArray(data.images) ? data.images : [])
+        .concat(data.image || data.img || [])
+        .map(value => String(value || "").trim())
+        .filter(Boolean)
+    )),
+    image: String(
+      (Array.isArray(data.images) && data.images.find(Boolean)) ||
+      data.image || data.img || ""
+    ),
     price: Number(data.price || firstPrice || 0),
    hidden: data.hidden === true || data.avail === false || data.active === false,
     prices: sizePrices

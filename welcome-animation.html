@@ -63,7 +63,7 @@
  const cv=document.getElementById('fxCanvas'), cx=cv.getContext('2d');
  const cvb=document.getElementById('fxBack'), cb=cvb.getContext('2d');
  const kids=[...copy.children], TAU=Math.PI*2;
- const AUTO_CLOSE_AFTER=1750;   // ms the finished logo screen (with its background animation) stays before the intro closes
+ const AUTO_CLOSE_AFTER=1000;   // ms the finished logo screen stays before the intro closes
  const floaters=Array.from({length:16},(_,k)=>({img:products[k%products.length],fx:((k*0.618)%1),sp:22+((k*7)%5)*7,off:((k*131)%100)/100,ph:k*1.7,sz:30+((k*11)%4)*9,rt:(k%2?1:-1)*(.25+(k%3)*.12)}));
  const TR=26, trails=products.map(()=>[]);
  let cvW=0,cvH=0,dpr=1;
@@ -101,6 +101,11 @@
  function animate(now){
   if(closed)return;
   const elapsed=now-start;
+  if(elapsed>=total+AUTO_CLOSE_AFTER){
+   if(window.parent!==window)window.parent.postMessage('sheetal-welcome-finished','*');
+   else closeIntro();
+   return;
+  }
   const w=sw,h=sh;
   const rx=Math.min(w*.34,235), ry=Math.min(h*.29,205);
   const count=products.length;
