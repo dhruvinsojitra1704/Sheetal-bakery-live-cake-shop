@@ -11874,10 +11874,35 @@ body.welcome-intro-complete .category-sidebar .category {
     margin-bottom: 14px;
 }
 
+.photo-camera-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
 .photo-camera-header h2 {
     margin: 0;
     color: #5e3824;
     font-size: 18px;
+}
+
+.photo-camera-ai-badge {
+    padding: 4px 7px;
+    border: 1px solid #c9ddbd;
+    border-radius: 999px;
+    background: #f5faef;
+    color: #3f6332;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.photo-camera-ai-note {
+    margin: -4px 0 12px;
+    color: #68462e;
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .photo-camera-close {
@@ -11897,6 +11922,7 @@ body.welcome-intro-complete .category-sidebar .category {
 }
 
 .photo-camera-preview {
+    position: relative;
     display: grid;
     place-items: center;
     width: 100%;
@@ -11904,6 +11930,15 @@ body.welcome-intro-complete .category-sidebar .category {
     overflow: hidden;
     border-radius: 13px;
     background: #211a16;
+}
+
+.photo-camera-lens-frame {
+    position: absolute;
+    inset: 12%;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba(30, 20, 12, 0.12), inset 0 0 28px rgba(255, 255, 255, 0.08);
+    pointer-events: none;
 }
 
 .photo-camera-preview video {

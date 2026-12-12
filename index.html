@@ -147,11 +147,16 @@
 <dialog class="photo-camera-dialog" id="photoCameraDialog" aria-labelledby="photoCameraTitle">
     <div class="photo-camera-panel">
         <div class="photo-camera-header">
-            <h2 id="photoCameraTitle">Search with camera</h2>
+            <div class="photo-camera-heading">
+                <h2 id="photoCameraTitle">Lens AI product search</h2>
+                <span class="photo-camera-ai-badge">FREE · ON DEVICE</span>
+            </div>
             <button type="button" class="photo-camera-close" id="photoCameraClose" aria-label="Close camera">×</button>
         </div>
+        <p class="photo-camera-ai-note">Take a clear photo and free AI will find similar products in our store. Your photo stays on this device.</p>
         <div class="photo-camera-preview">
             <video id="photoCameraVideo" autoplay muted playsinline aria-label="Live camera preview"></video>
+            <span class="photo-camera-lens-frame" aria-hidden="true"></span>
         </div>
         <p class="photo-camera-message" id="photoCameraStatus" role="status" aria-live="polite">Starting camera...</p>
         <div class="photo-camera-actions">
@@ -782,6 +787,7 @@
         </span>
         <span>Cart</span>
     </button>
+
     <a href="profile.html" class="app-nav-item" data-nav="profile">
         <span class="app-nav-icon">◎</span>
         <span>Profile</span>
@@ -1528,6 +1534,9 @@
     </div>
 </section>
 
+<marquee>
+    THANKS FOR VISITING SHEETAL BAKERY & LIVE CAKE SHOP.
+</marquee>
 
 <!-- =====================================================
      FOOTER
@@ -1590,6 +1599,28 @@
 <script type="module" src="firebase-client.js"></script>
 <script src="script.js"></script>
 <script src="chatbot.js"></script>
+
+<!-- SHEETAL COMING SOON POPUP -->
+<div id="sheetalComingSoon" class="sheetal-coming-overlay">
+  <div class="sheetal-coming-box">
+
+<button id="chatbotButton">
+    onclick="openSheetalComingSoon()">
+  Chat
+</button>
+    <img
+      src="images/logo.jpeg"
+      alt="Sheetal Bakery Logo"
+      class="sheetal-coming-logo">
+
+    <h2>SHEETAL BAKERY</h2>
+
+    <h3>COMING SOON......</h3>
+
+    <p>Our Smart Bakery Assistant is Coming Soon!</p>
+
+  </div>
+</div>
 
 </body>
 

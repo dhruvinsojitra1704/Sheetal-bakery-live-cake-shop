@@ -15,3 +15,22 @@
         nav.insertBefore(chatButton, profileItem);
     });
 })();
+
+function openSheetalComingSoon() {
+  document.getElementById("sheetalComingSoon")
+    ?.classList.add("active");
+}
+
+function closeSheetalComingSoon() {
+  document.getElementById("sheetalComingSoon")
+    ?.classList.remove("active");
+}
+
+// Popup બહાર ક્લિક કરવાથી બંધ થશે
+document.addEventListener("click", function(e) {
+  const popup = document.getElementById("sheetalComingSoon");
+
+  if (e.target === popup) {
+    closeSheetalComingSoon();
+  }
+});

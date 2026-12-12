@@ -243,6 +243,33 @@ function comparePhotoSearchEmbeddings(left, right) {
     return Math.max(0, Math.min(1, (1 - similarity) / 2));
 }
 
+function comparePhotoSearchClassifications(left, right) {
+    const leftTotal = left.reduce(function (total, prediction) {
+        return total + prediction.probability;
+    }, 0);
+    const rightTotal = right.reduce(function (total, prediction) {
+        return total + prediction.probability;
+    }, 0);
+    if (!leftTotal || !rightTotal) return 1;
+
+    const rightProbabilities = new Map(
+        right.map(function (prediction) {
+            return [
+                String(prediction.className).toLowerCase(),
+                prediction.probability / rightTotal
+            ];
+        })
+    );
+    const sharedProbability = left.reduce(function (total, prediction) {
+        const leftProbability = prediction.probability / leftTotal;
+        const rightProbability =
+            rightProbabilities.get(String(prediction.className).toLowerCase()) || 0;
+        return total + Math.min(leftProbability, rightProbability);
+    }, 0);
+
+    return Math.max(0, Math.min(1, 1 - sharedProbability));
+}
+
 function loadPhotoSearchImage(source) {
     return new Promise(function (resolve, reject) {
         const image = new Image();
@@ -272,14 +299,17 @@ function loadPhotoSearchImage(source) {
     });
 }
 
-function getCachedPhotoSearchEmbeddings(source, model) {
+function getCachedPhotoSearchFeatures(source, model) {
     if (!photoSearchEmbeddingCache.has(source)) {
         const embeddingPromise = loadPhotoSearchImage(source).then(async function (image) {
             const embeddings = [];
             for (const cropRatio of [0.82, 1]) {
                 embeddings.push(await getPhotoSearchFeatures(model, image, cropRatio));
             }
-            return embeddings;
+            return {
+                embeddings: embeddings,
+                classifications: await model.classify(image, 5)
+            };
         });
         photoSearchEmbeddingCache.set(source, embeddingPromise);
     }
@@ -328,10 +358,15 @@ async function findProductByPhoto(file, onProgress) {
     const model = await getPhotoSearchModel();
     const decodedImage = await decodePhotoSearchFile(file);
     const queryFeatures = [];
+    let queryClassifications;
     try {
         for (const cropRatio of [1, 0.82, 0.64, 0.5]) {
             queryFeatures.push(await getPhotoSearchFeatures(model, decodedImage, cropRatio));
         }
+        queryClassifications = await model.classify(
+            createPhotoSearchCanvas(decodedImage, 1),
+            5
+        );
     } finally {
         if (typeof decodedImage.close === "function") decodedImage.close();
     }
@@ -347,13 +382,17 @@ async function findProductByPhoto(file, onProgress) {
             nextCandidate += 1;
 
             try {
-                const catalogEmbeddings = await getCachedPhotoSearchEmbeddings(
+                const catalogFeatures = await getCachedPhotoSearchFeatures(
                     candidate.imageUrl,
                     model
                 );
+                const classificationDistance = comparePhotoSearchClassifications(
+                    queryClassifications,
+                    catalogFeatures.classifications
+                );
                 const cropScores = queryFeatures.map(function (queryFeature) {
                     let bestCropDistance = Infinity;
-                    catalogEmbeddings.forEach(function (catalogFeature) {
+                    catalogFeatures.embeddings.forEach(function (catalogFeature) {
                         const embeddingDistance = comparePhotoSearchEmbeddings(
                             queryFeature.embedding,
                             catalogFeature.embedding
@@ -363,7 +402,9 @@ async function findProductByPhoto(file, onProgress) {
                             catalogFeature.signature
                         );
                         const combinedDistance =
-                            embeddingDistance * 0.65 + visualDistance * 0.35;
+                            embeddingDistance * 0.58 +
+                            visualDistance * 0.3 +
+                            classificationDistance * 0.12;
                         bestCropDistance = Math.min(bestCropDistance, combinedDistance);
                     });
                     return bestCropDistance;
@@ -1458,10 +1499,10 @@ function setupSearch() {
             try {
                 const result = await findProductByPhoto(file, function (completed, total) {
                     if (completed < 0) {
-                        setPhotoSearchStatus("Loading on-device product recognition...", "loading");
+                        setPhotoSearchStatus("Loading free Lens AI on this device...", "loading");
                     } else {
                         setPhotoSearchStatus(
-                            "Checking store photos (" + completed + " of " + total + ")...",
+                            "Lens AI checking store products (" + completed + " of " + total + ")...",
                             "loading"
                         );
                     }
@@ -1577,7 +1618,7 @@ function setupSearch() {
 
             if (cameraDialog.open) return;
 
-            cameraStatus.textContent = "Starting camera...";
+            cameraStatus.textContent = "Starting Lens AI camera...";
             cameraCapture.disabled = true;
             try {
                 cameraDialog.showModal();
@@ -1607,7 +1648,7 @@ function setupSearch() {
                 cameraVideo.srcObject = stream;
                 await cameraVideo.play();
                 cameraCapture.disabled = false;
-                cameraStatus.textContent = "Center the product in the frame, then take a photo.";
+                cameraStatus.textContent = "Center one product in the frame, then take a photo for Lens AI.";
             } catch (error) {
                 stopCamera();
                 cameraStatus.textContent =
