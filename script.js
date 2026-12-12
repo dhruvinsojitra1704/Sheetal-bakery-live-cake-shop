@@ -16,6 +16,8 @@ let WHATSAPP_NUMBER = "917874131575";
 ===================================================== */
 
 let products = window.SHEETAL_DEFAULT_PRODUCTS || [];
+const photoSearchEmbeddingCache = new Map();
+let photoSearchModelPromise = null;
 
 // Receives live product updates from firebase-client.js without replacing
 // the existing cart, checkout, filters, or product-card implementation.
@@ -47,6 +49,7 @@ let cart = [];
 let deliveryChargeAmount = 30;
 
 let selectedCategory = "All";
+let photoSearchResultNames = null;
 
 let selectedProduct = null;
 let modalImageIndex = 0;
@@ -64,6 +67,358 @@ function getProductImages(product) {
         .filter(Boolean);
 
     return [...new Set(images)];
+}
+
+function loadPhotoSearchScript(source, globalName) {
+    if (window[globalName]) return Promise.resolve();
+
+    return new Promise(function (resolve, reject) {
+        const script = document.createElement("script");
+        script.src = source;
+        script.async = true;
+        script.onload = function () {
+            if (window[globalName]) {
+                resolve();
+            } else {
+                reject(new Error("The on-device image recognition library did not load."));
+            }
+        };
+        script.onerror = function () {
+            reject(new Error("Could not load on-device image recognition. Check your connection and try again."));
+        };
+        document.head.appendChild(script);
+    });
+}
+
+function getPhotoSearchModel() {
+    if (!photoSearchModelPromise) {
+        photoSearchModelPromise = loadPhotoSearchScript(
+            "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+            "tf"
+        )
+            .then(function () {
+                return loadPhotoSearchScript(
+                    "https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js",
+                    "mobilenet"
+                );
+            })
+            .then(async function () {
+                await window.tf.ready();
+                return window.mobilenet.load({ version: 2, alpha: 1.0 });
+            })
+            .catch(function (error) {
+                photoSearchModelPromise = null;
+                throw error;
+            });
+    }
+
+    return photoSearchModelPromise;
+}
+
+function createPhotoSearchCanvas(image, cropRatio) {
+    const width = image.naturalWidth || image.videoWidth || image.width;
+    const height = image.naturalHeight || image.videoHeight || image.height;
+    if (!width || !height) throw new Error("The image has no readable dimensions.");
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 224;
+    canvas.height = 224;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Photo matching is not supported by this browser.");
+
+    const cropSize = Math.min(width, height) * cropRatio;
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(
+        image,
+        (width - cropSize) / 2,
+        (height - cropSize) / 2,
+        cropSize,
+        cropSize,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+    return canvas;
+}
+
+function createPhotoSearchSignature(image) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 32;
+    canvas.height = 32;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) throw new Error("Photo matching is not supported by this browser.");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const colorHistogram = new Float32Array(16 * 3 * 8);
+    const grayscaleCells = new Float32Array(64);
+    for (let y = 0; y < 32; y += 1) {
+        for (let x = 0; x < 32; x += 1) {
+            const pixelIndex = (y * 32 + x) * 4;
+            const red = pixels[pixelIndex];
+            const green = pixels[pixelIndex + 1];
+            const blue = pixels[pixelIndex + 2];
+            const colorCell = Math.floor(y / 8) * 4 + Math.floor(x / 8);
+
+            [red, green, blue].forEach(function (value, channelIndex) {
+                const bin = Math.min(7, Math.floor(value / 32));
+                colorHistogram[(colorCell * 3 + channelIndex) * 8 + bin] += 1;
+            });
+
+            const grayscaleCell = Math.floor(y / 4) * 8 + Math.floor(x / 4);
+            grayscaleCells[grayscaleCell] += red * 0.299 + green * 0.587 + blue * 0.114;
+        }
+    }
+
+    let averageGrayscale = 0;
+    for (let index = 0; index < grayscaleCells.length; index += 1) {
+        averageGrayscale += grayscaleCells[index] / 16;
+    }
+    averageGrayscale /= grayscaleCells.length;
+
+    const grayscaleHash = new Uint8Array(64);
+    for (let index = 0; index < grayscaleCells.length; index += 1) {
+        grayscaleHash[index] = grayscaleCells[index] / 16 >= averageGrayscale ? 1 : 0;
+    }
+    for (let group = 0; group < 16 * 3; group += 1) {
+        for (let bin = 0; bin < 8; bin += 1) {
+            colorHistogram[group * 8 + bin] /= 64;
+        }
+    }
+
+    return { grayscaleHash: grayscaleHash, colorHistogram: colorHistogram };
+}
+
+function comparePhotoSearchSignatures(left, right) {
+    let differentHashBits = 0;
+    for (let index = 0; index < left.grayscaleHash.length; index += 1) {
+        if (left.grayscaleHash[index] !== right.grayscaleHash[index]) differentHashBits += 1;
+    }
+
+    let histogramDistance = 0;
+    for (let group = 0; group < 16 * 3; group += 1) {
+        let channelDistance = 0;
+        for (let bin = 0; bin < 8; bin += 1) {
+            const histogramIndex = group * 8 + bin;
+            channelDistance += Math.abs(
+                left.colorHistogram[histogramIndex] - right.colorHistogram[histogramIndex]
+            );
+        }
+        histogramDistance += channelDistance / 2;
+    }
+
+    return (
+        (differentHashBits / left.grayscaleHash.length) * 0.35 +
+        (histogramDistance / (16 * 3)) * 0.65
+    );
+}
+
+async function getPhotoSearchFeatures(model, image, cropRatio) {
+    const canvas = createPhotoSearchCanvas(image, cropRatio);
+    const embedding = model.infer(canvas, true);
+    try {
+        return {
+            embedding: Array.from(await embedding.data()),
+            signature: createPhotoSearchSignature(canvas)
+        };
+    } finally {
+        embedding.dispose();
+    }
+}
+
+function comparePhotoSearchEmbeddings(left, right) {
+    let dotProduct = 0;
+    let leftMagnitude = 0;
+    let rightMagnitude = 0;
+    for (let index = 0; index < left.length; index += 1) {
+        dotProduct += left[index] * right[index];
+        leftMagnitude += left[index] * left[index];
+        rightMagnitude += right[index] * right[index];
+    }
+
+    if (!leftMagnitude || !rightMagnitude) return 1;
+    const similarity = dotProduct / Math.sqrt(leftMagnitude * rightMagnitude);
+    return Math.max(0, Math.min(1, (1 - similarity) / 2));
+}
+
+function loadPhotoSearchImage(source) {
+    return new Promise(function (resolve, reject) {
+        const image = new Image();
+        let resolvedUrl;
+
+        try {
+            resolvedUrl = new URL(source, window.location.href);
+        } catch (error) {
+            reject(error);
+            return;
+        }
+
+        if (
+            (resolvedUrl.protocol === "http:" || resolvedUrl.protocol === "https:") &&
+            resolvedUrl.origin !== window.location.origin
+        ) {
+            image.crossOrigin = "anonymous";
+        }
+
+        image.onload = function () {
+            resolve(image);
+        };
+        image.onerror = function () {
+            reject(new Error("A store product photo could not be loaded."));
+        };
+        image.src = resolvedUrl.href;
+    });
+}
+
+function getCachedPhotoSearchEmbeddings(source, model) {
+    if (!photoSearchEmbeddingCache.has(source)) {
+        const embeddingPromise = loadPhotoSearchImage(source).then(async function (image) {
+            const embeddings = [];
+            for (const cropRatio of [0.82, 1]) {
+                embeddings.push(await getPhotoSearchFeatures(model, image, cropRatio));
+            }
+            return embeddings;
+        });
+        photoSearchEmbeddingCache.set(source, embeddingPromise);
+    }
+    return photoSearchEmbeddingCache.get(source);
+}
+
+function decodePhotoSearchFile(file) {
+    if (typeof window.createImageBitmap === "function") {
+        return window.createImageBitmap(file);
+    }
+
+    return new Promise(function (resolve, reject) {
+        const objectUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = function () {
+            URL.revokeObjectURL(objectUrl);
+            resolve(image);
+        };
+        image.onerror = function () {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error("This photo could not be opened. Try another image."));
+        };
+        image.src = objectUrl;
+    });
+}
+
+async function findProductByPhoto(file, onProgress) {
+    if (!file.type || !file.type.startsWith("image/")) {
+        throw new Error("Choose a valid image file.");
+    }
+    if (file.size > 12 * 1024 * 1024) {
+        throw new Error("Choose an image smaller than 12 MB.");
+    }
+
+    const candidates = [];
+    products.forEach(function (product) {
+        if (!product || product.hidden || !product.name) return;
+        getProductImages(product).forEach(function (imageUrl) {
+            candidates.push({ product: product, imageUrl: imageUrl });
+        });
+    });
+
+    if (candidates.length === 0) return { kind: "no-catalog-images" };
+
+    onProgress(-1, candidates.length);
+    const model = await getPhotoSearchModel();
+    const decodedImage = await decodePhotoSearchFile(file);
+    const queryFeatures = [];
+    try {
+        for (const cropRatio of [1, 0.82, 0.64, 0.5]) {
+            queryFeatures.push(await getPhotoSearchFeatures(model, decodedImage, cropRatio));
+        }
+    } finally {
+        if (typeof decodedImage.close === "function") decodedImage.close();
+    }
+
+    const productScores = new Map();
+    let completed = 0;
+    let failed = 0;
+    let nextCandidate = 0;
+
+    async function checkNextCandidate() {
+        while (nextCandidate < candidates.length) {
+            const candidate = candidates[nextCandidate];
+            nextCandidate += 1;
+
+            try {
+                const catalogEmbeddings = await getCachedPhotoSearchEmbeddings(
+                    candidate.imageUrl,
+                    model
+                );
+                const cropScores = queryFeatures.map(function (queryFeature) {
+                    let bestCropDistance = Infinity;
+                    catalogEmbeddings.forEach(function (catalogFeature) {
+                        const embeddingDistance = comparePhotoSearchEmbeddings(
+                            queryFeature.embedding,
+                            catalogFeature.embedding
+                        );
+                        const visualDistance = comparePhotoSearchSignatures(
+                            queryFeature.signature,
+                            catalogFeature.signature
+                        );
+                        const combinedDistance =
+                            embeddingDistance * 0.65 + visualDistance * 0.35;
+                        bestCropDistance = Math.min(bestCropDistance, combinedDistance);
+                    });
+                    return bestCropDistance;
+                });
+
+                cropScores.sort(function (left, right) {
+                    return left - right;
+                });
+                const bestDistance = (cropScores[0] + cropScores[1]) / 2;
+                const productKey = String(candidate.product.name).trim().toLowerCase();
+                const currentScore = productScores.get(productKey);
+                if (!currentScore || bestDistance < currentScore.distance) {
+                    productScores.set(productKey, {
+                        product: candidate.product,
+                        distance: bestDistance
+                    });
+                }
+            } catch (error) {
+                failed += 1;
+            }
+
+            completed += 1;
+            if (completed % 4 === 0 || completed === candidates.length) {
+                onProgress(completed, candidates.length);
+            }
+        }
+    }
+
+    await Promise.all(
+        Array.from({ length: Math.min(2, candidates.length) }, checkNextCandidate)
+    );
+
+    const rankedProducts = Array.from(productScores.values()).sort(function (left, right) {
+        return left.distance - right.distance;
+    });
+
+    if (rankedProducts.length === 0) return { kind: "unavailable", failed: failed };
+
+    const bestMatch = rankedProducts[0];
+    const secondMatch = rankedProducts[1];
+    if (bestMatch.distance > 0.3) return { kind: "not-confident", failed: failed };
+    if (
+        bestMatch.distance > 0.12 ||
+        (secondMatch && secondMatch.distance - bestMatch.distance < 0.035)
+    ) {
+        return {
+            kind: "suggestions",
+            products: rankedProducts.slice(0, 3).map(function (entry) {
+                return entry.product;
+            }),
+            failed: failed
+        };
+    }
+
+    return { kind: "match", product: bestMatch.product, failed: failed };
 }
 
 function installProductSliderStyles() {
@@ -99,7 +454,7 @@ function installProductSliderStyles() {
       .product-photo-nav.prev, .modal-photo-nav.prev { left:8px; }
       .product-photo-nav.next, .modal-photo-nav.next { right:8px; }
 
-      .product-photo-count, .modal-photo-count {
+      .product-photo-count {
         position:absolute;
         left:50%;
         bottom:9px;
@@ -138,14 +493,72 @@ function installProductSliderStyles() {
         background:#fff;
         overflow:hidden;
         cursor:pointer;
+        transition:transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
       }
 
-      .modal-photo-thumb.active { border-color:#8b4a1f; }
+      .modal-photo-thumb.active {
+        border-color:#8b4a1f;
+        box-shadow:0 0 0 2px rgba(139,74,31,.14);
+        animation:modalThumbBorderGlow 2.8s ease-in-out infinite;
+      }
 
       .modal-photo-thumb img {
         width:100%;
         height:100%;
         object-fit:cover;
+      }
+
+      .modal-photo-dots {
+        position:absolute;
+        left:50%;
+        bottom:84px;
+        transform:translateX(-50%);
+        z-index:4;
+        display:flex;
+        align-items:center;
+        gap:7px;
+        padding:6px 9px;
+        border:1px solid rgba(139,74,31,.12);
+        border-radius:20px;
+        background:rgba(255,255,255,.92);
+        box-shadow:0 3px 10px rgba(67,34,20,.14);
+      }
+
+      .modal-photo-dot {
+        flex:0 0 9px;
+        width:9px;
+        height:9px;
+        padding:0;
+        border:0;
+        border-radius:10px;
+        background:#d8c6b7;
+        cursor:pointer;
+        transition:flex-basis 220ms ease, background 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+      }
+
+      .modal-photo-dot.active {
+        flex-basis:20px;
+        background:linear-gradient(100deg,#d89b42,#a94f38);
+        box-shadow:0 0 0 3px rgba(216,155,66,.16);
+      }
+
+      .modal-photo-dot:hover { transform:scale(1.14); }
+
+      @keyframes modalThumbBorderGlow {
+        0%,100% {
+          border-color:#8b4a1f;
+          box-shadow:0 0 0 2px rgba(139,74,31,.12);
+        }
+        50% {
+          border-color:#d6a64f;
+          box-shadow:0 0 0 3px rgba(214,166,79,.32);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .modal-photo-thumb, .modal-photo-dot { transition:none; animation:none; }
+        .modal-photo-thumb.active { animation:none; }
+        .modal-photo-thumb:hover, .modal-photo-dot:hover { transform:none; }
       }
     `;
 
@@ -185,13 +598,14 @@ function showModalProductImage(index) {
     const image = document.getElementById("modalProductImage");
     if (image) image.src = images[modalImageIndex];
 
-    const count = document.querySelector(".modal-photo-count");
-    if (count) {
-        count.textContent = `${modalImageIndex + 1} / ${images.length}`;
-    }
-
     document.querySelectorAll(".modal-photo-thumb").forEach((thumb, i) => {
         thumb.classList.toggle("active", i === modalImageIndex);
+        thumb.setAttribute("aria-pressed", String(i === modalImageIndex));
+    });
+
+    document.querySelectorAll(".modal-photo-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === modalImageIndex);
+        dot.setAttribute("aria-pressed", String(i === modalImageIndex));
     });
 }
 
@@ -223,13 +637,22 @@ function renderModalProductImages(product) {
           aria-label="Next product image"
           onclick="showModalProductImage(modalImageIndex + 1)">›</button>
 
-        <span class="modal-photo-count">1 / ${images.length}</span>
+        <div class="modal-photo-dots" role="group" aria-label="Product image indicators">
+          ${images.map((url, i) => `
+            <button type="button"
+              class="modal-photo-dot${i === 0 ? " active" : ""}"
+              aria-label="Show product image ${i + 1}"
+              aria-pressed="${i === 0}"
+              onclick="showModalProductImage(${i})"></button>
+          `).join("")}
+        </div>
 
         <div class="modal-photo-thumbnails">
           ${images.map((url, i) => `
             <button type="button"
               class="modal-photo-thumb${i === 0 ? " active" : ""}"
               aria-label="Show product image ${i + 1}"
+              aria-pressed="${i === 0}"
               onclick="showModalProductImage(${i})">
               <img src="${escapeHtml(url)}" alt="">
             </button>
@@ -640,14 +1063,19 @@ function renderProducts(searchTerm = "") {
                     .toLowerCase()
                     .includes(searchTerm.toLowerCase());
 
+            const photoMatch =
+                !photoSearchResultNames ||
+                photoSearchResultNames.includes(String(product.name).trim().toLowerCase());
 
-            return categoryMatch && searchMatch;
+            return categoryMatch && searchMatch && photoMatch;
 
         }
     );
 
 
-    if (selectedCategory === "All") {
+    if (photoSearchResultNames) {
+        title.textContent = "Possible Photo Matches";
+    } else if (selectedCategory === "All") {
 
         title.textContent = "All Products";
 
@@ -723,6 +1151,7 @@ function createProductCard(product) {
 
             <div
                 class="product-image"
+                data-category="${escapeHtml(normalizeCategory(product.category))}"
                 data-image-index="0"
                 onclick="openProductModal('${escapeHtml(String(product.id))}')">
 
@@ -795,6 +1224,7 @@ function createProductCard(product) {
 function filterProducts(category, button) {
 
     selectedCategory = category;
+    photoSearchResultNames = null;
 
 
     document
@@ -967,6 +1397,7 @@ function setupSearch() {
         input.addEventListener(
             "input",
             function () {
+                photoSearchResultNames = null;
                 renderProducts(input.value);
             }
         );
@@ -975,6 +1406,7 @@ function setupSearch() {
     if (heroInput) {
         heroInput.addEventListener("input", function () {
             if (input) input.value = heroInput.value;
+            photoSearchResultNames = null;
             renderProducts(heroInput.value);
             document
                 .getElementById("products")
@@ -986,6 +1418,271 @@ function setupSearch() {
                 .getElementById("products")
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
+    }
+
+    const photoButton = document.getElementById("productPhotoSearchButton");
+    const photoInput = document.getElementById("productPhotoSearchInput");
+    const photoStatus = document.getElementById("photoSearchStatus");
+    const cameraDialog = document.getElementById("photoCameraDialog");
+    const cameraVideo = document.getElementById("photoCameraVideo");
+    const cameraStatus = document.getElementById("photoCameraStatus");
+    const cameraCapture = document.getElementById("photoCameraCapture");
+    const cameraChoosePhoto = document.getElementById("photoCameraChoosePhoto");
+    const cameraClose = document.getElementById("photoCameraClose");
+
+    if (photoButton && photoInput && photoStatus) {
+        let cameraStream = null;
+
+        function setPhotoSearchStatus(message, state) {
+            photoStatus.textContent = message;
+            photoStatus.dataset.state = state;
+            photoStatus.hidden = false;
+        }
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(function (track) {
+                    track.stop();
+                });
+                cameraStream = null;
+            }
+            if (cameraVideo) cameraVideo.srcObject = null;
+            if (cameraCapture) cameraCapture.disabled = true;
+        }
+
+        async function searchPhotoFile(file) {
+            photoButton.disabled = true;
+            photoSearchResultNames = null;
+            setPhotoSearchStatus("Searching product photos on this device...", "loading");
+
+            try {
+                const result = await findProductByPhoto(file, function (completed, total) {
+                    if (completed < 0) {
+                        setPhotoSearchStatus("Loading on-device product recognition...", "loading");
+                    } else {
+                        setPhotoSearchStatus(
+                            "Checking store photos (" + completed + " of " + total + ")...",
+                            "loading"
+                        );
+                    }
+                });
+                if (result.kind === "match") {
+                    selectedCategory = "All";
+                    photoSearchResultNames = null;
+                    document.querySelectorAll(".category").forEach(function (categoryButton) {
+                        categoryButton.classList.toggle(
+                            "active",
+                            categoryButton.dataset.category === "All"
+                        );
+                    });
+
+                    if (heroInput) heroInput.value = result.product.name;
+                    if (input) input.value = result.product.name;
+                    renderProducts(result.product.name);
+                    document
+                        .getElementById("products")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+                    const unavailableNote = result.failed
+                        ? " Some store photos could not be checked."
+                        : "";
+                    setPhotoSearchStatus(
+                        "Found " + result.product.name + ". Showing the matching product." + unavailableNote,
+                        "success"
+                    );
+                } else if (result.kind === "suggestions") {
+                    selectedCategory = "All";
+                    photoSearchResultNames = result.products.map(function (product) {
+                        return String(product.name).trim().toLowerCase();
+                    });
+                    document.querySelectorAll(".category").forEach(function (categoryButton) {
+                        categoryButton.classList.toggle(
+                            "active",
+                            categoryButton.dataset.category === "All"
+                        );
+                    });
+
+                    if (heroInput) heroInput.value = "";
+                    if (input) input.value = "";
+                    renderProducts("");
+                    document
+                        .getElementById("products")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+                    const unavailableNote = result.failed
+                        ? " Some store photos could not be checked."
+                        : "";
+                    setPhotoSearchStatus(
+                        "Possible matches found. Choose the correct product below." +
+                            unavailableNote,
+                        "suggestions"
+                    );
+                } else if (result.kind === "no-catalog-images") {
+                    setPhotoSearchStatus(
+                        "Product photos are not available yet. Please try again later.",
+                        "error"
+                    );
+                } else if (result.kind === "unavailable") {
+                    setPhotoSearchStatus(
+                        "Store photos could not be checked. Check your connection and try again.",
+                        "error"
+                    );
+                } else if (result.kind === "not-confident") {
+                    const unavailableNote = result.failed
+                        ? " Some store photos could not be checked."
+                        : "";
+                    setPhotoSearchStatus(
+                        "No reliable product match found. Try a closer, clearer photo." +
+                            unavailableNote,
+                        "error"
+                    );
+                } else {
+                    const unavailableNote = result.failed
+                        ? " Some store photos could not be checked."
+                        : "";
+                    setPhotoSearchStatus(
+                        "Product not found. Try a clear photo of the product." + unavailableNote,
+                        "error"
+                    );
+                }
+            } catch (error) {
+                setPhotoSearchStatus(
+                    error instanceof Error ? error.message : "Could not search this photo.",
+                    "error"
+                );
+            } finally {
+                photoButton.disabled = false;
+                photoInput.value = "";
+            }
+        }
+
+        photoButton.addEventListener("click", async function () {
+            if (
+                !cameraDialog ||
+                !cameraVideo ||
+                !cameraStatus ||
+                !cameraCapture ||
+                !cameraChoosePhoto ||
+                typeof cameraDialog.showModal !== "function" ||
+                !navigator.mediaDevices ||
+                typeof navigator.mediaDevices.getUserMedia !== "function"
+            ) {
+                setPhotoSearchStatus(
+                    "Live camera is unavailable here. Choose a photo instead.",
+                    "error"
+                );
+                photoInput.click();
+                return;
+            }
+
+            if (cameraDialog.open) return;
+
+            cameraStatus.textContent = "Starting camera...";
+            cameraCapture.disabled = true;
+            try {
+                cameraDialog.showModal();
+            } catch {
+                setPhotoSearchStatus(
+                    "Could not open the camera view. Choose a photo instead.",
+                    "error"
+                );
+                photoInput.click();
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: false,
+                    video: { facingMode: { ideal: "environment" } }
+                });
+
+                if (!cameraDialog.open) {
+                    stream.getTracks().forEach(function (track) {
+                        track.stop();
+                    });
+                    return;
+                }
+
+                cameraStream = stream;
+                cameraVideo.srcObject = stream;
+                await cameraVideo.play();
+                cameraCapture.disabled = false;
+                cameraStatus.textContent = "Center the product in the frame, then take a photo.";
+            } catch (error) {
+                stopCamera();
+                cameraStatus.textContent =
+                    error && (error.name === "NotAllowedError" || error.name === "PermissionDeniedError")
+                        ? "Camera permission was denied. Allow access or choose a photo."
+                        : "Could not start the camera. Choose a photo instead.";
+                cameraChoosePhoto.focus();
+            }
+        });
+
+        if (cameraDialog) {
+            cameraDialog.addEventListener("close", stopCamera);
+            cameraDialog.addEventListener("cancel", stopCamera);
+            cameraDialog.addEventListener("click", function (event) {
+                if (event.target === cameraDialog) cameraDialog.close();
+            });
+        }
+
+        if (cameraClose && cameraDialog) {
+            cameraClose.addEventListener("click", function () {
+                cameraDialog.close();
+            });
+        }
+
+        if (cameraChoosePhoto && cameraDialog) {
+            cameraChoosePhoto.addEventListener("click", function () {
+                cameraDialog.close();
+                photoInput.click();
+            });
+        }
+
+        if (cameraCapture && cameraDialog && cameraVideo && cameraStatus) {
+            cameraCapture.addEventListener("click", function () {
+                const width = cameraVideo.videoWidth;
+                const height = cameraVideo.videoHeight;
+                if (!cameraStream || !width || !height) {
+                    cameraStatus.textContent = "The camera is not ready yet. Please wait a moment.";
+                    return;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                const context = canvas.getContext("2d");
+                if (!context) {
+                    cameraStatus.textContent = "Could not capture this photo. Please try again.";
+                    return;
+                }
+
+                context.drawImage(cameraVideo, 0, 0, width, height);
+                cameraCapture.disabled = true;
+                cameraStatus.textContent = "Preparing your photo...";
+                canvas.toBlob(function (blob) {
+                    if (!blob) {
+                        cameraCapture.disabled = false;
+                        cameraStatus.textContent = "Could not capture this photo. Please try again.";
+                        return;
+                    }
+
+                    const file = new File([blob], "product-photo.jpg", {
+                        type: "image/jpeg",
+                        lastModified: Date.now()
+                    });
+                    cameraDialog.close();
+                    searchPhotoFile(file);
+                }, "image/jpeg", 0.92);
+            });
+        }
+
+        photoInput.addEventListener("change", function () {
+            const file = photoInput.files && photoInput.files[0];
+            if (file) searchPhotoFile(file);
+        });
+
+        window.addEventListener("pagehide", stopCamera);
     }
 
 }
@@ -1563,11 +2260,6 @@ function renderCartItems() {
                             ${escapeHtml(item.name)}
                         </h3>
 
-                        <p>
-                            ${escapeHtml(item.size)}
-                        </p>
-
-
                         <div class="cart-item-actions">
 
                             <button
@@ -1589,8 +2281,15 @@ function renderCartItems() {
 
                             <button
                                 class="remove-item"
+                                type="button"
+                                aria-label="Remove ${escapeHtml(item.name)} from cart"
+                                title="Remove from cart"
                                 onclick="removeCartItem(${index})">
-                                🗑
+                                <svg class="remove-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path class="trash-lid" d="M4 7h16M9 7V4h6v3"/>
+                                    <path class="trash-body" d="m6 7 1 14h10l1-14"/>
+                                    <path d="M10 11v6m4-6v6"/>
+                                </svg>
                             </button>
 
                         </div>

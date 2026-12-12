@@ -12,6 +12,7 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="chatbot.css">
+    <script src="storefront-header.js" defer></script>
 </head>
 
 <body>
@@ -20,29 +21,27 @@
 
 <!-- ================= POLICY HEADER ================= -->
 
-<header class="policy-site-header">
-
-    <div class="policy-brand">
-
-        <a href="index.html" class="policy-logo">
-            <img src="images/logo.jpeg"
-                 alt="SHEETAL BAKERY & LIVE CAKE SHOP"
-                 onerror="this.onerror=null;this.src='./icon-192.png'">
+<header class="premium-header">
+    <div class="premium-header-top">
+        <a href="index.html#home" class="premium-brand" aria-label="Sheetal Bakery home">
+            <img src="images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./icon-192.png'">
+            <strong>SHEETAL BAKERY &amp; LIVE CAKE SHOP</strong>
         </a>
-
-        <div class="policy-brand-text">
-            <h2>SHEETAL BAKERY</h2>
-            <p>& LIVE CAKE SHOP</p>
-        </div>
-
+        <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel" onclick="toggleHeaderMenu()">
+            <span>☰</span>
+        </button>
     </div>
-
-    <a href="index.html" class="policy-back-home">
-        🏠 Home
+    <a class="premium-location" href="https://maps.app.goo.gl/myKn36fq3SijcxV27" target="_blank" rel="noopener noreferrer" aria-label="Choose or view bakery location">
+        <span class="premium-location-icon">●</span>
+        <span><small>Delivering from</small><strong>Pasodra, Surat</strong></span>
+        <span class="premium-location-arrow">⌄</span>
     </a>
-
+    <nav id="menuPanel" class="premium-menu-panel" aria-label="Quick links" hidden>
+        <a class="menu-order-link" href="order-status.html"><span class="menu-order-icon" aria-hidden="true">📦</span><span><strong>ORDER TRACKING</strong><small>Track your order status</small></span><span class="menu-order-arrow" aria-hidden="true">›</span></a>
+        <a class="menu-order-link" href="Cake%20Manual%201.pdf" target="_blank" rel="noopener" aria-label="Open Cake Manual"><span class="menu-order-icon" aria-hidden="true">☰</span><span><strong>CAKE MANUAL</strong><small>Browse our cake catalogue</small></span><span class="menu-order-arrow" aria-hidden="true">›</span></a>
+        <a class="menu-order-link" href="custom-cake.html" aria-label="Open Cake Studio"><span class="menu-order-icon" aria-hidden="true">✦</span><span><strong>CAKE STUDIO</strong><small>Design a custom cake</small></span><span class="menu-order-arrow" aria-hidden="true">›</span></a>
+    </nav>
 </header>
-
 <!-- ================= END POLICY HEADER ================= -->
 
     <!-- POLICY PAGE -->
