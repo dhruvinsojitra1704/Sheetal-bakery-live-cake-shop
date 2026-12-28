@@ -1,3 +1,4 @@
+let pendingOrderId = "";
 /* =====================================================
    SHEETAL BAKERY & LIVE CAKE SHOP
    COMPLETE JAVASCRIPT
@@ -859,31 +860,6 @@ function toggleWishlist(productId, button) {
     }
 }
 
-function showWishlist() {
-    const wishlist = getWishlist();
-    if (wishlist.length === 0) {
-        alert("Your wishlist is empty.");
-        return;
-    }
-
-    selectedCategory = "All";
-    document.querySelectorAll(".category").forEach(function (button) {
-        button.classList.remove("active");
-    });
-
-    const filtered = products.filter(function (product) {
-        return wishlist.includes(String(product.id));
-    });
-
-    const grid = document.getElementById("productsGrid");
-    const title = document.getElementById("categoryTitle");
-    if (title) title.textContent = "My Wishlist";
-    if (grid) {
-        grid.innerHTML = filtered.map(createProductCard).join("");
-    }
-    document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
-}
-
 
 /* =====================================================
    DOM READY
@@ -961,7 +937,7 @@ function loadCart() {
 
             const product = products.find(function (entry) {
 
-                return entry.id === item.productId;
+                return String(entry.id) === String(item.productId);
 
             });
 
@@ -1186,6 +1162,11 @@ function createProductCard(product) {
         `
         : "";
 
+    const reviewStats = getItemReviewStats(product);
+    const reviewLabel = reviewStats.count > 0
+        ? `${reviewStats.avg.toFixed(1)} (${reviewStats.count})`
+        : "Review";
+
     return `
 
         <article class="product-card">
@@ -1197,6 +1178,14 @@ function createProductCard(product) {
                 onclick="openProductModal('${escapeHtml(String(product.id))}')">
 
                 ${imageMarkup}
+                <button
+                    type="button"
+                    class="item-review-badge"
+                    onclick="event.stopPropagation(); openItemReviewModal('${escapeHtml(String(product.id))}')"
+                    aria-label="Reviews for ${escapeHtml(product.name)}">
+                    <span class="review-star" aria-hidden="true">★</span>
+                    <span>${escapeHtml(reviewLabel)}</span>
+                </button>
                 <button
                     type="button"
                     class="wishlist-button${isWished ? " active" : ""}"
@@ -1308,19 +1297,6 @@ function filterProducts(category, button) {
 
 
     renderProducts();
-
-}
-
-
-function selectCategoryFromNav(category) {
-
-    const button =
-        document.querySelector(
-            `.category[data-category="${category}"]`
-        );
-
-
-    filterProducts(category, button);
 
 }
 
@@ -1772,28 +1748,6 @@ function focusSearch() {
 
 
 /* =====================================================
-   SCROLL TO PRODUCTS
-===================================================== */
-
-function scrollToProducts() {
-
-    const section =
-        document.getElementById("products");
-
-
-    if (section) {
-
-        section.scrollIntoView({
-            behavior: "smooth"
-        });
-
-    }
-
-}
-
-
-
-/* =====================================================
    PRODUCT MODAL
 ===================================================== */
 
@@ -1849,8 +1803,6 @@ function openProductModal(productId) {
 
     updateModalQuantity();
 
-    resetSizeButtons();
-
 
     document
         .getElementById("addedMessage")
@@ -1869,57 +1821,6 @@ function closeProductModal() {
     document
         .getElementById("productModal")
         .classList.remove("active");
-
-}
-
-
-
-/* =====================================================
-   SIZE
-===================================================== */
-
-function selectSize(button) {
-
-    document
-        .querySelectorAll(".size-buttons button")
-        .forEach(function (item) {
-
-            item.classList.remove("selected");
-
-        });
-
-
-    button.classList.add("selected");
-
-
-    selectedSize =
-        button.dataset.size;
-
-
-    selectedMultiplier =
-        Number(button.dataset.multiplier);
-
-
-    updateModalPrice();
-
-}
-
-
-function resetSizeButtons() {
-
-    document
-        .querySelectorAll(".size-buttons button")
-        .forEach(function (button) {
-
-            button.classList.remove("selected");
-
-            if (button.dataset.size === "Medium") {
-
-                button.classList.add("selected");
-
-            }
-
-        });
 
 }
 
@@ -2110,42 +2011,38 @@ function closeCart() {
 }
 
 
-function getSubtotal() {
-
-    return cart.reduce(
-        function (total, item) {
-
-            return total +
-                (item.unitPrice * item.quantity);
-
-        },
-        0
-    );
-
+function getSelectedCartItems() {
+    return cart.filter(function (item) {
+        return item && item.selected !== false;
+    });
 }
 
+function getSubtotal() {
+    return getSelectedCartItems().reduce(function (total, item) {
+        const price = Number(item.unitPrice) || 0;
+        const quantity = Number(item.quantity) || 0;
+
+        return total + (price * quantity);
+    }, 0);
+}
 
 function getDeliveryCharge() {
+    if (!getSelectedCartItems().length) return 0;
 
-    if (cart.length === 0) {
+    const orderType =
+        document.querySelector('input[name="orderType"]:checked')?.value ||
+        customerData?.orderType ||
+        "Home Delivery";
 
-        return 0;
+    if (orderType === "Pick Up") return 0;
 
-    }
-
-
-    return deliveryChargeAmount;
-
+    const charge = Number(deliveryChargeAmount);
+    return Number.isFinite(charge) && charge >= 0 ? charge : 30;
 }
-
 
 function getTotal() {
-
-    return getSubtotal() +
-        getDeliveryCharge();
-
+    return getSubtotal() + getDeliveryCharge();
 }
-
 
 
 /* =====================================================
@@ -2180,13 +2077,6 @@ function updateCartUI() {
 
     if (bottomCartCount) {
         bottomCartCount.textContent = count;
-    }
-
-    const premiumCartCount =
-        document.getElementById("premiumCartCount");
-
-    if (premiumCartCount) {
-        premiumCartCount.textContent = count;
     }
 
 
@@ -2227,6 +2117,18 @@ function updateCartUI() {
         "cartTotal"
     ).textContent = `₹${subtotal + delivery}`;
 
+    const selectAllCheckbox = document.getElementById("cartSelectAll");
+    if (selectAllCheckbox) {
+        const selectedCount = getSelectedCartItems().length;
+        selectAllCheckbox.checked = cart.length > 0 && selectedCount === cart.length;
+        selectAllCheckbox.indeterminate = selectedCount > 0 && selectedCount < cart.length;
+    }
+
+    const checkoutButton = document.querySelector("#cartOverlay .checkout-button");
+    if (checkoutButton) {
+        checkoutButton.disabled = getSelectedCartItems().length === 0;
+    }
+
 }
 
 
@@ -2255,7 +2157,7 @@ function renderCartItems() {
             <div class="empty-cart">
 
                 <div style="font-size:45px;">
-                    <img class="empty-cart-logo" src="images/logo.jpeg" alt="Sheetal Bakery" onerror="this.onerror=null;this.src='./icon-192.png'">
+                    <img class="empty-cart-logo" src="images/logo.jpeg" alt="Sheetal Bakery" onerror="this.onerror=null;this.src='./images/icon-192.png'">
                 </div>
 
                 <h3>Your cart is empty</h3>
@@ -2276,9 +2178,10 @@ function renderCartItems() {
     container.innerHTML =
         cart.map(function (item, index) {
 
+            const isSelected = item.selected !== false;
             const imageMarkup = item.image
                 ? `<img
-                    src="${item.image}"
+                    src="${escapeHtml(item.image)}"
                     alt="${escapeHtml(item.name)}"
                 >`
                 : "";
@@ -2287,6 +2190,13 @@ function renderCartItems() {
 
                 <div class="cart-item">
 
+                    <label class="cart-item-select" aria-label="Select ${escapeHtml(item.name)}">
+                        <input
+                            type="checkbox"
+                            ${isSelected ? "checked" : ""}
+                            onchange="toggleCartItemSelected(${index}, this.checked)">
+                        <span class="cart-custom-check"></span>
+                    </label>
 
                     <div class="cart-item-image">
 
@@ -2301,6 +2211,7 @@ function renderCartItems() {
                             ${escapeHtml(item.name)}
                         </h3>
 
+                        <div class="cart-item-row">
                         <div class="cart-item-actions">
 
                             <button
@@ -2334,13 +2245,8 @@ function renderCartItems() {
                             </button>
 
                         </div>
-
-                    </div>
-
-
-                    <div class="cart-item-price">
-
-                        ₹${item.unitPrice * item.quantity}
+                        <div class="cart-item-price">₹${item.unitPrice * item.quantity}</div>
+                        </div>
 
                     </div>
 
@@ -2402,6 +2308,31 @@ function removeCartItem(index) {
 
 }
 
+function toggleCartEdit() {
+    const overlay = document.getElementById("cartOverlay");
+    const button = document.getElementById("cartEditButton");
+    if (!overlay) return;
+
+    const isEditing = overlay.classList.toggle("cart-edit-mode");
+    if (button) button.textContent = isEditing ? "Done" : "Edit";
+}
+
+function toggleCartItemSelected(index, checked) {
+    if (!cart[index]) return;
+    cart[index].selected = Boolean(checked);
+    saveCart();
+    updateCartUI();
+}
+
+function toggleAllCartItems(checked) {
+    const isChecked = Boolean(checked);
+    cart = cart.map(function (item) {
+        return { ...item, selected: isChecked };
+    });
+    saveCart();
+    updateCartUI();
+}
+
 
 
 /* =====================================================
@@ -2410,9 +2341,11 @@ function removeCartItem(index) {
 
 function openCheckout() {
 
-    if (cart.length === 0) {
+    if (getSelectedCartItems().length === 0) {
 
-        alert("Your cart is empty. Please add an item first.");
+        alert(cart.length === 0
+            ? "Your cart is empty. Please add an item first."
+            : "Please select at least one item to checkout.");
 
         return;
 
@@ -2420,12 +2353,20 @@ function openCheckout() {
 
 
     closeCart();
+    updateCheckoutSummary();
 
 
     document
         .getElementById("checkoutOverlay")
         .classList.add("active");
 
+}
+
+function backToCheckout() {
+    closeReview();
+    document
+        .getElementById("checkoutOverlay")
+        ?.classList.add("active");
 }
 
 
@@ -2480,15 +2421,16 @@ function generateOrderId() {
 
 function continueToReview() {
 
-    if (cart.length === 0) {
+    const selectedItems = getSelectedCartItems();
+    if (selectedItems.length === 0) {
 
-        alert("Your cart is empty.");
+        alert(cart.length === 0 ? "Your cart is empty." : "Please select at least one item.");
 
         return;
 
     }
 
-    const unavailableCartItems = cart.filter(function (cartItem) {
+    const unavailableCartItems = selectedItems.filter(function (cartItem) {
         const liveProduct = products.find(function (product) {
             return String(product.id) === String(cartItem.productId);
         });
@@ -2524,7 +2466,8 @@ function continueToReview() {
             .value.trim();
 
 
-    if (!name || !phone || !address || !pincode) {
+    const isPickup = document.querySelector('input[name="orderType"]:checked')?.value === "Pick Up";
+    if (!name || !phone || (!isPickup && (!address || !pincode))) {
         alert("Please fill all required fields.");
 
         return;
@@ -2541,7 +2484,7 @@ function continueToReview() {
     }
 
 
-    if (!/^[0-9]{6}$/.test(pincode)) {
+    if (!isPickup && !/^[0-9]{6}$/.test(pincode)) {
 
         alert("Please enter a valid 6 digit pincode.");
 
@@ -2599,86 +2542,53 @@ function continueToReview() {
 
 function renderReview() {
 
-    const customer =
-        document.getElementById("reviewCustomer");
+    const customer = document.getElementById("reviewCustomer");
+    const items = document.getElementById("reviewItems");
 
+    if (!customer || !items) return;
 
-    const items =
-        document.getElementById("reviewItems");
-
-
-    const total =
-        document.getElementById("reviewTotal");
-
-
-    if (!customer || !items || !total) {
-
-        return;
-
-    }
-
+    const subtotal = getSubtotal();
+    const delivery = getDeliveryCharge();
+    const discount = 0;
+    const total = subtotal + delivery - discount;
 
     customer.innerHTML = `
-        <strong class="review-customer-name">
-            ${escapeHtml(customerData.name)}
-        </strong>
-        <div class="review-customer-row">
-            <span class="review-customer-icon" aria-hidden="true">📞</span>
-            <span class="review-customer-label">Phone</span>
-            <span class="review-customer-value">${escapeHtml(customerData.phone)}</span>
-        </div>
-        <div class="review-customer-row">
-            <span class="review-customer-icon" aria-hidden="true">📍</span>
-            <span class="review-customer-label">Address</span>
-            <span class="review-customer-value">${escapeHtml(customerData.address)}</span>
-        </div>
-        <div class="review-customer-row">
-            <span class="review-customer-icon" aria-hidden="true">⌖</span>
-            <span class="review-customer-label">Pincode</span>
-            <span class="review-customer-value">${escapeHtml(customerData.pincode)}</span>
-        </div>
-        <div class="review-customer-row">
-            <span class="review-customer-icon" aria-hidden="true">🛵</span>
-            <span class="review-customer-label">Order</span>
-            <span class="review-customer-value">${escapeHtml(customerData.orderType)}</span>
-        </div>
-        <div class="review-customer-row">
-            <span class="review-customer-icon" aria-hidden="true">💳</span>
-            <span class="review-customer-label">Payment</span>
-            <span class="review-customer-value">${escapeHtml(customerData.paymentMethod)}</span>
-        </div>
+        <strong>${escapeHtml(customerData.name)}</strong>
+        <p>📞 ${escapeHtml(customerData.phone)}</p>
+        <p>📍 ${escapeHtml(customerData.address)}</p>
+        <p>PIN Code: ${escapeHtml(customerData.pincode)}</p>
+        <p>Order: ${escapeHtml(customerData.orderType)}</p>
+        <p>Payment: ${escapeHtml(customerData.paymentMethod)}</p>
     `;
 
+    items.innerHTML = getSelectedCartItems().map(function(item) {
+        const price = Number(item.unitPrice) || 0;
+        const quantity = Number(item.quantity) || 0;
 
-    items.innerHTML =
-        cart.map(function (item) {
+        return `
+            <div class="review-item">
+                <span>
+                    ${escapeHtml(item.name)}
+                    × ${quantity}
+                </span>
+                <strong>₹${price * quantity}</strong>
+            </div>
+        `;
+    }).join("");
 
-            return `
+    document.getElementById("reviewSubtotal").textContent =
+        "₹" + subtotal;
 
-                <div class="review-item">
+    document.getElementById("reviewDelivery").textContent =
+        delivery ? "₹" + delivery : "Free";
 
-                    <span>
-                        ${escapeHtml(item.name)}
-                        (${escapeHtml(item.size)})
-                        × ${item.quantity}
-                    </span>
+    document.getElementById("reviewDiscount").textContent =
+        discount ? "₹" + discount : "--";
 
-                    <strong>
-                        ₹${item.unitPrice * item.quantity}
-                    </strong>
-
-                </div>
-
-            `;
-
-        }).join("");
-
-
-    total.textContent =
-        `₹${getTotal()}`;
+    document.getElementById("reviewTotal").textContent =
+        "₹" + total;
 
     renderUpiPayment();
-
 }
 
 function renderUpiPayment() {
@@ -2694,7 +2604,7 @@ function renderUpiPayment() {
     if (confirmButton) {
         confirmButton.textContent = isUpiPayment
             ? "I have paid — Continue"
-            : "🔒 Place Order";
+            : "Confirm";
     }
 
     if (upiQrTimer) {
@@ -2801,90 +2711,6 @@ function closeReview() {
     document
         .getElementById("reviewOverlay")
         .classList.remove("active");
-
-}
-
-
-/* =====================================================
-   WHATSAPP ORDER MESSAGE
-===================================================== */
-
-function sendOrderToWhatsApp() {
-
-    if (cart.length === 0) {
-        alert("Your cart is empty.");
-        return;
-    }
-
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const address = document.getElementById("customerAddress").value.trim();
-
-    if (!name || !phone || !address) {
-        alert("Please fill all required delivery details.");
-        return;
-    }
-
-    let orderText = "🧁 SHEETAL BAKERY & LIVE CAKE SHOP\n\n";
-    orderText += "📦 NEW ORDER\n";
-    orderText += "━━━━━━━━━━━━━━━━━━\n\n";
-
-    orderText += `👤 Name: ${name}\n`;
-    orderText += `📱 Phone: ${phone}\n`;
-    orderText += `📍 Address: ${address}\n\n`;
-
-    orderText += "🛒 ORDER ITEMS\n";
-    orderText += "━━━━━━━━━━━━━━━━━━\n";
-
-    cart.forEach((item, index) => {
-        orderText += `${index + 1}. ${item.name}\n`;
-        orderText += `   Qty: ${item.quantity}\n`;
-        orderText += `   Price: ₹${item.unitPrice * item.quantity}\n\n`;
-    });
-
-    const subtotal = cart.reduce(
-        (total, item) => total + item.unitPrice * item.quantity,
-        0
-    );
-
-    const deliveryCharge = getDeliveryCharge();
-    const total = subtotal + deliveryCharge;
-
-    orderText += "━━━━━━━━━━━━━━━━━━\n";
-    orderText += `Subtotal: ₹${subtotal}\n`;
-    orderText += `Delivery: ₹${deliveryCharge}\n`;
-    orderText += `TOTAL: ₹${total}\n\n`;
-
-    orderText += "Please confirm my order.\n";
-    orderText += "Thank you! ❤️";
-
-    const whatsappURL =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText)}`;
-
-    window.open(whatsappURL, "_blank");
-}
-
-
-/* =====================================================
-   OPEN ORDER WHATSAPP
-===================================================== */
-
-function openOrderWhatsApp() {
-
-    if (!lastOrderMessage) {
-
-        return;
-
-    }
-
-
-    const url =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${
-            encodeURIComponent(lastOrderMessage)
-        }`;
-
-
-    window.open(url, "_blank");
 
 }
 
@@ -3002,8 +2828,8 @@ async function generateOrderBillPdf(orderDetails) {
     pdf.setFillColor(232, 250, 238);
     pdf.roundedRect(166, 94, 32, 10, 3, 3, "F");
     pdf.setTextColor(40, 145, 67);
-    pdf.setFontSize(12);
-    pdf.text(isUpi ? "PAID" : "PENDING", 182, 101, { align: "center" });
+    pdf.setFontSize(isUpi ? 9 : 12);
+    pdf.text(isUpi ? "VERIFY UPI" : "PENDING", 182, 101, { align: "center" });
 
     pdf.setTextColor(55, 39, 28);
     pdf.setFont("helvetica", "normal");
@@ -3490,11 +3316,6 @@ function sendCustomCakePaidOrder() {
 }
 
 
-function orderCustomCake() {
-    sendCustomCakeOrder();
-}
-
-
 
 /* =====================================================
    ESCAPE HTML
@@ -3566,101 +3387,6 @@ document.addEventListener(
 
     }
 );
-/* =========================
-   CAKE PHOTO PREVIEW
-========================= */
-
-const cakePhotoInput = document.getElementById("cake-photo");
-const cakePhotoPreview = document.getElementById("cake-photo-preview");
-
-if (cakePhotoInput) {
-
-    cakePhotoInput.addEventListener("change", function () {
-
-        const file = this.files[0];
-
-        if (!file) {
-            cakePhotoPreview.innerHTML = "";
-            return;
-        }
-
-        if (!file.type.startsWith("image/")) {
-            alert("Please select an image file.");
-            this.value = "";
-            cakePhotoPreview.innerHTML = "";
-            return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function (event) {
-
-            cakePhotoPreview.innerHTML = `
-                <img
-                    src="${event.target.result}"
-                    alt="Selected Cake Photo"
-                >
-            `;
-        };
-
-        reader.readAsDataURL(file);
-    });
-}
-async function uploadCakePhoto() {
-
-    const photoInput =
-        document.getElementById("cakePhoto");
-
-    if (!photoInput || !photoInput.files[0]) {
-        return null;
-    }
-
-    const formData = new FormData();
-
-    formData.append(
-        "cakePhoto",
-        photoInput.files[0]
-    );
-
-    try {
-
-        const response = await fetch(
-            "http://localhost:5000/upload-cake-photo",
-            {
-                method: "POST",
-                body: formData
-            }
-        );
-
-        const data = await response.json();
-
-        if (!data.success) {
-            alert("Cake photo upload failed.");
-            return null;
-        }
-
-        return data.photoUrl;
-
-    } catch (error) {
-
-        console.error(
-            "Photo Upload Error:",
-            error
-        );
-
-        alert(
-            "Backend is not connected. Please start the payment server."
-        );
-
-        return null;
-    }
-}
-// ==========================================
-// SHEETAL BAKERY - CUSTOM CAKE ORDER
-// ==========================================
-
-let selectedCakePhoto = null;
-
 
 // ==========================================
 // PHOTO PREVIEW
@@ -3674,7 +3400,6 @@ function previewCakePhoto(event) {
         document.getElementById("cakePhotoPreview");
 
     if (!file) {
-        selectedCakePhoto = null;
         preview.innerHTML = "";
         return;
     }
@@ -3684,7 +3409,6 @@ function previewCakePhoto(event) {
         alert("Please select an image file.");
         event.target.value = "";
         preview.innerHTML = "";
-        selectedCakePhoto = null;
         return;
     }
 
@@ -3693,11 +3417,8 @@ function previewCakePhoto(event) {
         alert("Photo size should be less than 5 MB.");
         event.target.value = "";
         preview.innerHTML = "";
-        selectedCakePhoto = null;
         return;
     }
-
-    selectedCakePhoto = file;
 
     const imageURL = URL.createObjectURL(file);
 
@@ -3711,7 +3432,7 @@ function previewCakePhoto(event) {
             >
 
             <p>
-                📷 ${file.name}
+                📷 ${escapeHtml(file.name)}
             </p>
 
             <button
@@ -3740,8 +3461,6 @@ function removeCakePhoto() {
     photoInput.value = "";
 
     preview.innerHTML = "";
-
-    selectedCakePhoto = null;
 }
 document.addEventListener("DOMContentLoaded", function () {
     const dateInput = document.getElementById("cakeDate");
@@ -3755,173 +3474,6 @@ document.addEventListener("DOMContentLoaded", function () {
         dateInput.min = `${year}-${month}-${day}`;
     }
 });
-
-// ==========================================
-// CUSTOM CAKE WHATSAPP ORDER
-// ==========================================
-
-function sendCustomCake(event) {
-
-    if (event) {
-        event.preventDefault();
-    }
-
-    // Customer details
-    const customerName =
-        document.getElementById("customerName")?.value.trim() || "";
-
-    const customerMobile =
-        document.getElementById("customerMobile")?.value.trim() || "";
-
-    // Cake details
-    const cakeType =
-        document.getElementById("cakeType")?.value.trim() || "";
-
-    const cakeWeight =
-        document.getElementById("cakeWeight")?.value.trim() || "";
-
-    const cakeDate =
-        document.getElementById("cakeDate")?.value || "";
-
-    const cakeDetails =
-        document.getElementById("cakeDetails")?.value.trim() || "";
-
-    // ==========================================
-    // VALIDATION
-    // ==========================================
-
-    if (!customerName) {
-        alert("Please enter your name.");
-        return;
-    }
-
-    if (!customerMobile || !/^[0-9]{10}$/.test(customerMobile)) {
-        alert("Please enter a valid 10 digit mobile number.");
-        return;
-    }
-
-    if (!cakeType) {
-        alert("Please select Cake Flavour.");
-        return;
-    }
-
-    if (!cakeWeight) {
-        alert("Please select Cake Weight.");
-        return;
-    }
-
-    if (!cakeDate) {
-        alert("Please select Cake Required Date.");
-        return;
-    }
-
-    // ==========================================
-    // CUSTOM PHOTO CAKE VALIDATION
-    // ==========================================
-
-    let customerPhoto = null;
-
-    if (cakeType === "Custom Photo Cake") {
-
-        customerPhoto =
-            document.getElementById("customerPhoto");
-
-        if (!customerPhoto || !customerPhoto.files.length) {
-
-            alert(
-                "📸 Please upload your photo for Custom Photo Cake."
-            );
-
-            customerPhoto?.focus();
-
-            return;
-        }
-    }
-
-    // ==========================================
-    // FORMAT DATE
-    // ==========================================
-
-    let formattedDate = cakeDate;
-
-    if (cakeDate) {
-
-        const dateParts = cakeDate.split("-");
-
-        if (dateParts.length === 3) {
-
-            formattedDate =
-                `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
-        }
-    }
-
-    // ==========================================
-    // FAVOURITE CAKE PHOTO
-    // ==========================================
-
-    const favouritePhoto =
-        document.getElementById("cakePhoto");
-
-    const hasFavouritePhoto =
-        favouritePhoto &&
-        favouritePhoto.files &&
-        favouritePhoto.files.length > 0;
-
-// ==========================================
-// WHATSAPP MESSAGE
-// ==========================================
-
-    let message = "";
-
-    message += `🎂 *CUSTOM CAKE ORDER*`;
-    message += `\n\n`;
-
-    message += `👤 *Customer Name:* ${customerName}`;
-    message += `\n`;
-
-    message += `📱 *Phone:* ${customerMobile}`;
-    message += `\n\n`;
-
-    message += `🍰 *Cake Flavour:* ${cakeType}`;
-    message += `\n`;
-
-    message += `⚖️ *Cake Weight:* ${cakeWeight}`;
-    message += `\n`;
-
-    message += `📅 *Cake Required Date:* ${formattedDate}`;
-    message += `\n`;
-
-    message += `📝 *Design / Message:* ${
-        cakeDetails || "Not specified"
-    }`;
-
-    message += `\n\n`;
-
-    if (cakeType === "Custom Photo Cake") {
-        message += `📸 *Customer Photo:* Uploaded`;
-        message += `\n`;
-    }
-
-    if (hasFavouritePhoto) {
-        message += `⭐ *Favourite Cake Photo:* Uploaded`;
-        message += `\n`;
-    } else {
-        message += `⭐ *Favourite Cake Photo:* Not uploaded`;
-        message += `\n`;
-    }
-
-    message += `\n`;
-    message += `🏪 *SHEETAL BAKERY & LIVE CAKE SHOP*`;
-
-    // ==========================================
-    // WHATSAPP
-    // ==========================================
-
-    const whatsappURL =
-       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-    window.open(whatsappURL, "_blank");
-}
 
 // ==========================================
 // CUSTOM PHOTO CAKE LOGIC
@@ -4004,7 +3556,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     class="cake-photo-preview"
                 >
 
-                <p>📷 ${file.name}</p>
+                <p>📷 ${escapeHtml(file.name)}</p>
 
                 <button
                     type="button"
@@ -4063,18 +3615,6 @@ document.addEventListener("DOMContentLoaded", updateHeaderHeight);
 window.addEventListener("load", updateHeaderHeight);
 window.addEventListener("resize", updateHeaderHeight);
 
-
-// Page load
-document.addEventListener("DOMContentLoaded", function () {
-    updateHeaderHeight();
-});
-
-
-// Window resize
-window.addEventListener("resize", function () {
-    updateHeaderHeight();
-});
-
 /* =====================================================
    PLACE ORDER
 ===================================================== */
@@ -4086,10 +3626,9 @@ function placeOrder(event) {
         event.stopPropagation();
     }
 
-    console.log("✅ PLACE ORDER CLICKED");
-
     // Cart check
-    if (typeof cart === "undefined" || !cart || cart.length === 0) {
+    const orderItems = getSelectedCartItems();
+    if (typeof cart === "undefined" || !orderItems.length) {
         alert("🛒 Your cart is empty.");
         return;
     }
@@ -4104,20 +3643,9 @@ function placeOrder(event) {
         : "";
 
     // Mobile
-    let phone = "";
-
-    const inputs = document.querySelectorAll("input");
-
-    inputs.forEach(function(input) {
-
-        const value = input.value
-            .replace(/\s/g, "")
-            .replace(/-/g, "");
-
-        if (/^[6-9][0-9]{9}$/.test(value)) {
-            phone = value;
-        }
-    });
+    const phoneInput = document.getElementById("customerPhone");
+    const rawPhone = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+    const phone = /^[0-9]{10}$/.test(rawPhone) ? rawPhone : "";
 
     // Address
     const addressInput =
@@ -4151,214 +3679,35 @@ function placeOrder(event) {
         return;
     }
 
-    if (!address) {
+    const isPickup = document.querySelector('input[name="orderType"]:checked')?.value === "Pick Up";
+    if (!isPickup && !address) {
         alert("Please enter your delivery address.");
         return;
     }
 
-    if (!/^[0-9]{6}$/.test(pincode)) {
+    if (!isPickup && !/^[0-9]{6}$/.test(pincode)) {
         alert("Please enter a valid 6 digit pincode.");
         return;
     }
 
     const total = getTotal();
 
-    /* =================================================
-       CUSTOM CONFIRM ORDER POPUP
-    ================================================= */
-
-    const overlay = document.createElement("div");
-
-    overlay.className = "confirm-order-overlay";
-
-    overlay.innerHTML = `
-        <div class="confirm-order-box">
-
-            <div class="confirm-order-header">
-
-                <button
-                    type="button"
-                    class="confirm-order-close"
-                    id="confirmOrderClose">
-                    ×
-                </button>
-
-                <div class="confirm-order-cake-icon">
-                    🎂
-                </div>
-
-                <h3>Confirm Your Order</h3>
-
-                <p>
-                    SHEETAL BAKERY & LIVE CAKE SHOP
-                </p>
-
-            </div>
-
-
-            <div class="confirm-order-body">
-
-                <div class="confirm-order-info">
-
-                    <div class="confirm-order-row">
-
-                        <span class="row-icon">
-                            👤
-                        </span>
-
-                        <div>
-                            <strong>Customer</strong>
-                            <br>
-                            ${escapeHTML(name)}
-                        </div>
-
-                    </div>
-
-
-                    <div class="confirm-order-row">
-
-                        <span class="row-icon">
-                            📞
-                        </span>
-
-                        <div>
-                            <strong>Mobile</strong>
-                            <br>
-                            ${escapeHTML(phone)}
-                        </div>
-
-                    </div>
-
-
-                    <div class="confirm-order-row">
-
-                        <span class="row-icon">
-                            📍
-                        </span>
-
-                        <div>
-                            <strong>Delivery Address</strong>
-                            <br>
-                            ${escapeHTML(address)}
-                        </div>
-
-                    </div>
-
-                    <div class="confirm-order-row">
-
-                        <span class="row-icon" aria-hidden="true">
-                            📮
-                        </span>
-
-                        <div>
-                            <strong>Pincode</strong>
-                            <br>
-                            ${escapeHTML(pincode)}
-                        </div>
-
-                    </div>
-
-                    <div class="confirm-order-row">
-
-                        <span class="row-icon">
-                            💳
-                        </span>
-
-                        <div>
-                            <strong>Payment Method</strong>
-                            <br>
-                            ${escapeHTML(paymentMethod)}
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="confirm-order-total">
-
-                    <span>
-                        💰 Total Amount
-                    </span>
-
-                    <strong>
-                        ₹${total}
-                    </strong>
-
-                </div>
-
-
-                <div class="confirm-order-actions">
-
-                    <button
-                        type="button"
-                        class="confirm-order-cancel"
-                        id="confirmOrderCancel">
-
-                        Cancel
-
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="confirm-order-yes"
-                        id="confirmOrderYes">
-
-                        ${paymentMethod === "UPI / Online Payment"
-                            ? "I've paid — Send order"
-                            : "🎉 Confirm Order"}
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-    `;
-
-
-    document.body.appendChild(overlay);
-
-
-    /* =================================================
-       CLOSE POPUP
-    ================================================= */
-
-    document
-        .getElementById("confirmOrderClose")
-        .onclick = function () {
-
-            overlay.remove();
-
-        };
-
-
-    document
-        .getElementById("confirmOrderCancel")
-        .onclick = function () {
-
-            overlay.remove();
-
-        };
-
-
-    /* =================================================
-       CONFIRM ORDER
-    ================================================= */
-
-    const confirmButton = document.getElementById("confirmOrderYes");
-    let pendingOrderId = "";
-
-    confirmButton.onclick = async function () {
+    const confirmButton = document.getElementById("placeOrderBtn");
+    const sliderText = document.getElementById("confirmSliderText");
+    if (!confirmButton || confirmButton.disabled) return;
+
+    (async function () {
             if (!pendingOrderId) {
                 pendingOrderId = generateOrderId();
             }
             const orderId = pendingOrderId;
             const originalButtonText = confirmButton.textContent.trim();
             confirmButton.disabled = true;
-            confirmButton.textContent = "Saving order...";
+            if (sliderText) {
+                sliderText.textContent = "Saving order...";
+            } else {
+                confirmButton.textContent = "Saving order...";
+            }
 
             // WhatsApp message
             let message =
@@ -4372,7 +3721,7 @@ function placeOrder(event) {
             message += "🧁 *ORDER ITEMS:*\n";
 
 
-     cart.forEach(function(item) {
+     orderItems.forEach(function(item) {
 
     const quantity =
         Number(item.quantity) || 1;
@@ -4412,7 +3761,7 @@ function placeOrder(event) {
                 pincode: pincode,
                 orderType: orderType,
                 paymentMethod: paymentMethod,
-                items: cart.map(function (item) {
+                items: orderItems.map(function (item) {
                     return {
                         name: item.name,
                         quantity: Number(item.quantity) || 1,
@@ -4432,16 +3781,28 @@ function placeOrder(event) {
             } catch (error) {
                 console.error("Firestore order save failed:", error);
                 confirmButton.disabled = false;
-                confirmButton.textContent = originalButtonText;
+                if (typeof window.resetConfirmSlider === "function") {
+                    window.resetConfirmSlider();
+                } else {
+                    confirmButton.textContent = originalButtonText;
+                }
                 alert("તમારો order tracking માટે save થઈ શક્યો નથી. Internet ચકાસીને ફરી પ્રયાસ કરો. Order હજી confirm થયો નથી.");
                 return;
             }
 
-            cart = [];
+            cart = cart.filter(function (item) {
+                return item && item.selected === false;
+            });
             saveCart();
             updateCartUI();
 
-            overlay.remove();
+            pendingOrderId = "";
+            confirmButton.disabled = false;
+            if (typeof window.resetConfirmSlider === "function") {
+                window.resetConfirmSlider();
+            } else {
+                confirmButton.textContent = originalButtonText;
+            }
 
             const orderIdElement = document.getElementById("orderId");
             if (orderIdElement) {
@@ -4460,63 +3821,9 @@ function placeOrder(event) {
                 successOverlay.classList.add("active");
             }
 
-        };
-
-
-    /* =================================================
-       CLOSE WHEN CLICKING OUTSIDE
-    ================================================= */
-
-    overlay.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                event.target === overlay
-            ) {
-
-                overlay.remove();
-
-            }
-
-        }
-    );
-
+        })();
 }
 
-
-/* =====================================================
-   ESCAPE HTML
-===================================================== */
-
-function escapeHTML(value) {
-
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-
-}
-cart.forEach(function(item) {
-
-    const quantity =
-        Number(item.quantity) || 1;
-
-    const price =
-        Number(item.unitPrice) || 0;
-
-    message +=
-        "• " +
-        item.name +
-        " × " +
-        quantity +
-        " = ₹" +
-        (quantity * price) +
-        "\n";
-
-});
 
 function setupBottomNavigation() {
     const nav = document.querySelector(".app-bottom-nav");
@@ -4557,17 +3864,215 @@ function setupBottomNavigation() {
 
 document.addEventListener("DOMContentLoaded", setupBottomNavigation);
 
+function ensureMenuBackdrop() {
+    let backdrop = document.getElementById("menuDrawerBackdrop");
+    if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "menuDrawerBackdrop";
+        backdrop.className = "menu-drawer-backdrop";
+        backdrop.addEventListener("click", function () {
+            setHeaderMenuOpen(false);
+        });
+        document.body.appendChild(backdrop);
+    }
+    return backdrop;
+}
+
+function updateMenuProfileHeader() {
+    const avatar = document.querySelector("[data-menu-profile-avatar]");
+    const nameEl = document.querySelector("[data-menu-profile-name]");
+    const hintEl = document.querySelector("[data-menu-profile-hint]");
+    if (!nameEl) return;
+
+    let profile = null;
+    try {
+        profile = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
+    } catch (error) {
+        profile = null;
+    }
+
+    const savedName = profile && typeof profile.name === "string" ? profile.name.trim() : "";
+    if (savedName) {
+        if (avatar) avatar.textContent = savedName.charAt(0).toUpperCase();
+        nameEl.textContent = "Welcome to " + savedName;
+        if (hintEl) hintEl.textContent = "View & edit your profile";
+    } else {
+        if (avatar) avatar.textContent = "S";
+        nameEl.textContent = "Welcome to Sheetal Bakery";
+        if (hintEl) hintEl.textContent = "Tap to set up your profile";
+    }
+}
+
 function setHeaderMenuOpen(isOpen) {
     const button = document.getElementById("menuBtn");
     const panel = document.getElementById("menuPanel");
     if (!button || !panel) return;
 
+    const backdrop = ensureMenuBackdrop();
+    if (isOpen) updateMenuProfileHeader();
     const icon = button.querySelector("span");
     panel.hidden = !isOpen;
+    if (!isOpen) {
+        const contactPanel = document.getElementById("menuContactPanel");
+        const contactBtn = document.querySelector(".menu-social-contact");
+        if (contactPanel) contactPanel.hidden = true;
+        if (contactBtn) contactBtn.setAttribute("aria-expanded", "false");
+    }
+    backdrop.classList.toggle("active", isOpen);
+    document.body.classList.toggle("menu-drawer-open", isOpen);
     button.setAttribute("aria-expanded", isOpen ? "true" : "false");
     button.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     if (icon) icon.textContent = isOpen ? "×" : "☰";
 }
+
+function toggleMenuContact() {
+    const contactPanel = document.getElementById("menuContactPanel");
+    const contactBtn = document.querySelector(".menu-social-contact");
+    if (!contactPanel) return;
+    const nextOpen = contactPanel.hidden;
+    contactPanel.hidden = !nextOpen;
+    if (contactBtn) contactBtn.setAttribute("aria-expanded", String(nextOpen));
+}
+
+document.addEventListener("DOMContentLoaded", updateMenuProfileHeader);
+window.addEventListener("storage", updateMenuProfileHeader);
+
+const ITEM_REVIEWS_KEY = "sheetalItemReviews";
+let activeReviewProductId = null;
+let selectedReviewRating = 5;
+
+function readAllSavedItemReviews() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(ITEM_REVIEWS_KEY) || "{}");
+        return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+        return {};
+    }
+}
+
+function getItemReviews(product) {
+    const id = String(product?.id ?? product ?? "");
+    const localList = Array.isArray(readAllSavedItemReviews()[id]) ? readAllSavedItemReviews()[id] : [];
+    const remoteList = Array.isArray(product?.reviews) ? product.reviews : [];
+    return localList.concat(remoteList);
+}
+
+function getItemReviewStats(product) {
+    const reviews = getItemReviews(product);
+    if (reviews.length > 0) {
+        const sum = reviews.reduce(function (acc, item) {
+            const value = Number(item.rating);
+            return acc + (Number.isFinite(value) ? Math.max(1, Math.min(5, value)) : 5);
+        }, 0);
+        return { avg: sum / reviews.length, count: reviews.length };
+    }
+    const directRating = Number(product?.rating);
+    if (Number.isFinite(directRating) && directRating > 0) {
+        return { avg: Math.min(5, directRating), count: Number(product?.reviewCount || product?.reviewsCount || 1) };
+    }
+    return { avg: 0, count: 0 };
+}
+
+function renderItemReviewStars(rating) {
+    document.querySelectorAll("#itemReviewStars button").forEach(function (btn) {
+        btn.classList.toggle("active", Number(btn.dataset.star) <= rating);
+    });
+}
+
+function renderItemReviewList(product) {
+    const listEl = document.getElementById("itemReviewList");
+    const summaryEl = document.getElementById("itemReviewSummary");
+    if (!listEl || !summaryEl) return;
+
+    const stats = getItemReviewStats(product);
+    const reviews = getItemReviews(product);
+    summaryEl.textContent = stats.count > 0
+        ? `★ ${stats.avg.toFixed(1)} out of 5 (${stats.count} ${stats.count === 1 ? "review" : "reviews"})`
+        : "No reviews yet — be the first to review!";
+
+    if (!reviews.length) {
+        listEl.innerHTML = '<p class="item-review-empty">No customer reviews for this item yet.</p>';
+        return;
+    }
+
+    listEl.innerHTML = reviews.map(function (review) {
+        const stars = Math.max(1, Math.min(5, Math.round(Number(review.rating) || 5)));
+        return `<article class="item-review-card">
+            <div class="item-review-card-top">
+                <strong>${escapeHtml(review.name || "Customer")}</strong>
+                <span class="item-review-card-stars">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</span>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+function openItemReviewModal(productId) {
+    const product = products.find(function (p) {
+        return String(p.id) === String(productId);
+    });
+    if (!product) return;
+
+    activeReviewProductId = String(product.id);
+    selectedReviewRating = 5;
+    renderItemReviewStars(5);
+
+    const modal = document.getElementById("itemReviewModal");
+    const titleEl = document.getElementById("itemReviewTitle");
+    const imgEl = document.getElementById("itemReviewImage");
+    const nameInput = document.getElementById("itemReviewName");
+
+    if (titleEl) titleEl.textContent = product.name;
+    if (imgEl) imgEl.src = product.image || "images/home.jpeg";
+    if (nameInput && !nameInput.value) {
+        try {
+            const savedProfile = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
+            if (savedProfile?.name) nameInput.value = savedProfile.name;
+        } catch (error) { /* ignore */ }
+    }
+
+    renderItemReviewList(product);
+    modal?.classList.add("active");
+}
+
+function closeItemReviewModal() {
+    document.getElementById("itemReviewModal")?.classList.remove("active");
+}
+
+function setupItemReviews() {
+    document.querySelectorAll("#itemReviewStars button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            selectedReviewRating = Number(btn.dataset.star) || 5;
+            renderItemReviewStars(selectedReviewRating);
+        });
+    });
+
+    const form = document.getElementById("itemReviewForm");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!activeReviewProductId) return;
+
+        const name = document.getElementById("itemReviewName")?.value.trim();
+        if (!name) return;
+
+        const store = readAllSavedItemReviews();
+        const list = Array.isArray(store[activeReviewProductId]) ? store[activeReviewProductId] : [];
+        list.unshift({
+            name: name,
+            rating: selectedReviewRating
+        });
+        store[activeReviewProductId] = list.slice(0, 50);
+        localStorage.setItem(ITEM_REVIEWS_KEY, JSON.stringify(store));
+
+        const product = products.find(function (p) {
+            return String(p.id) === activeReviewProductId;
+        });
+        if (product) renderItemReviewList(product);
+        renderProducts(document.getElementById("searchInput")?.value || "");
+    });
+}
+
+document.addEventListener("DOMContentLoaded", setupItemReviews);
 
 function toggleHeaderMenu() {
     const panel = document.getElementById("menuPanel");
@@ -4595,54 +4100,145 @@ function setupHeaderMenu() {
 
 document.addEventListener("DOMContentLoaded", setupHeaderMenu);
 
-function toggleMobilePhoneMenu() {
-    const menu = document.getElementById("mobilePhoneMenu");
-    const button = document.querySelector(".premium-phone");
-    if (!menu) return;
+document.addEventListener("DOMContentLoaded", updateHeaderHeight);
 
-    const isOpen = menu.classList.toggle("show");
-    if (button) button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+function updateCheckoutSummary() {
+    const list = document.getElementById("checkoutOrderItems");
+    const total = document.getElementById("checkoutEstimatedTotal");
+    const pickup = document.querySelector('input[name="orderType"]:checked')?.value === "Pick Up";
+
+    document.querySelectorAll(".checkout-delivery-only").forEach(function (box) {
+        box.hidden = pickup;
+        box.querySelectorAll("input, textarea").forEach(function (field) { field.required = !pickup; });
+    });
+
+    if (total) total.textContent = "₹" + getTotal();
+    if (list) {
+        list.innerHTML = getSelectedCartItems().map(function (item) {
+            return `<div class="co-item">
+                ${item.image ? `<img src="${escapeHtml(item.image)}" alt="">` : "<span></span>"}
+                <div><p>${escapeHtml(item.name)}</p><strong>₹${Number(item.unitPrice) || 0}</strong></div>
+                <em>x${Number(item.quantity) || 1}</em>
+            </div>`;
+        }).join("");
+    }
 }
 
-function toggleContactNumbers() {
-    const contactNumbers = document.getElementById("contactNumbers");
-    const contactButton = document.querySelector(".contact-icon-btn");
+document.addEventListener("change", function (event) {
+    if (event.target.name === "orderType") updateCheckoutSummary();
+});
 
-    if (contactNumbers) {
-        contactNumbers.classList.toggle("show");
-        if (contactButton) {
-            contactButton.setAttribute(
-                "aria-expanded",
-                contactNumbers.classList.contains("show") ? "true" : "false"
-            );
+function setupConfirmOrderSlider() {
+    const slider = document.getElementById("confirmOrderSlider");
+    const thumb = document.getElementById("placeOrderBtn");
+    const fill = document.getElementById("confirmSliderFill");
+    const text = document.getElementById("confirmSliderText");
+    if (!slider || !thumb || slider.dataset.ready === "1") return;
+    slider.dataset.ready = "1";
+
+    let dragging = false;
+    let moved = false;
+    let confirmed = false;
+    let startX = 0;
+    let currentX = 0;
+
+    function maxTravel() {
+        return Math.max(0, slider.clientWidth - thumb.offsetWidth - 10);
+    }
+
+    function applyPosition(px, animate) {
+        const limit = maxTravel();
+        currentX = Math.max(0, Math.min(limit, px));
+        thumb.style.transition = animate ? "transform 0.36s cubic-bezier(0.22, 0.61, 0.36, 1)" : "none";
+        thumb.style.transform = `translateX(${currentX}px)`;
+        if (fill) {
+            fill.style.transition = animate ? "width 0.36s cubic-bezier(0.22, 0.61, 0.36, 1)" : "none";
+            fill.style.width = `${currentX + thumb.offsetWidth + 5}px`;
         }
     }
+
+    function resetSlider() {
+        dragging = false;
+        moved = false;
+        confirmed = false;
+        slider.classList.remove("is-confirmed", "is-sliding");
+        thumb.disabled = false;
+        thumb.textContent = "→";
+        if (text) text.textContent = "Click or Slide to Confirm";
+        applyPosition(0, true);
+    }
+
+    function triggerConfirm() {
+        if (confirmed || thumb.disabled) return;
+        confirmed = true;
+        dragging = false;
+        slider.classList.add("is-sliding", "is-confirmed");
+        thumb.textContent = "✓";
+        if (text) text.textContent = "Confirming Order...";
+        applyPosition(maxTravel(), true);
+
+        window.setTimeout(function () {
+            placeOrder(new Event("click", { cancelable: true }));
+            window.setTimeout(function () {
+                if (confirmed && !thumb.disabled) resetSlider();
+            }, 600);
+        }, 380);
+    }
+
+    window.resetConfirmSlider = resetSlider;
+
+    thumb.addEventListener("pointerdown", function (event) {
+        if (confirmed || thumb.disabled) return;
+        dragging = true;
+        moved = false;
+        startX = event.clientX - currentX;
+        if (thumb.setPointerCapture) thumb.setPointerCapture(event.pointerId);
+        event.preventDefault();
+    });
+
+    thumb.addEventListener("pointermove", function (event) {
+        if (!dragging || confirmed) return;
+        const nextX = event.clientX - startX;
+        if (Math.abs(nextX - currentX) > 4) moved = true;
+        applyPosition(nextX, false);
+        if (currentX >= maxTravel() * 0.78) {
+            triggerConfirm();
+        }
+    });
+
+    function finishDrag() {
+        if (!dragging || confirmed) return;
+        dragging = false;
+        if (!moved) {
+            triggerConfirm();
+        } else if (currentX >= maxTravel() * 0.65) {
+            triggerConfirm();
+        } else {
+            applyPosition(0, true);
+        }
+    }
+
+    thumb.addEventListener("pointerup", finishDrag);
+    thumb.addEventListener("pointercancel", finishDrag);
+
+    slider.addEventListener("click", function (event) {
+        if (confirmed || thumb.disabled || event.target === thumb) return;
+        triggerConfirm();
+    });
+
+    thumb.addEventListener("keydown", function (event) {
+        if (confirmed || thumb.disabled) return;
+        if (event.key === "Enter" || event.key === " " || event.key === "ArrowRight") {
+            event.preventDefault();
+            triggerConfirm();
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (!dragging && !confirmed) applyPosition(0, false);
+    });
+
+    applyPosition(0, false);
 }
 
-// Contact box બહાર click થાય ત્યારે close
-document.addEventListener("click", function (event) {
-    const contactBox = document.querySelector(".top-contact");
-    const contactNumbers = document.getElementById("contactNumbers");
-
-    if (
-        contactBox &&
-        contactNumbers &&
-        !contactBox.contains(event.target)
-    ) {
-        contactNumbers.classList.remove("show");
-        document
-            .querySelector(".contact-icon-btn")
-            ?.setAttribute("aria-expanded", "false");
-    }
-});
-
-document.addEventListener("click", function (event) {
-    const menu = document.getElementById("mobilePhoneMenu");
-    const phoneButton = document.querySelector(".premium-phone");
-    if (!menu || !phoneButton) return;
-
-    if (!menu.contains(event.target) && !phoneButton.contains(event.target)) {
-        menu.classList.remove("show");
-        phoneButton.setAttribute("aria-expanded", "false");
-    }
-});
+document.addEventListener("DOMContentLoaded", setupConfirmOrderSlider);

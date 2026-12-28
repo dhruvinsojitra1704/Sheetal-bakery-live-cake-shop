@@ -141,6 +141,6 @@ form.addEventListener("submit", async function (event) {
         showMessage("હાલ order status મેળવી શકાતી નથી. થોડા સમય પછી ફરી પ્રયાસ કરો અથવા WhatsApp પર સંપર્ક કરો.");
     } finally {
         submitButton.disabled = false;
-        submitButton.textContent = "તપાસો";
+        submitButton.textContent = "Check Order";
     }
 });

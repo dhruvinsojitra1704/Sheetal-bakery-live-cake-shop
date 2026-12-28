@@ -13,7 +13,7 @@
 
     <title>SHEETAL BAKERY & LIVE CAKE SHOP</title>
 
-    <link rel="icon" type="image/logo.jpeg" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
     <link rel="icon" href="favicon.ico" sizes="64x64">
     <meta name="theme-color" content="#8b4b20">
 
@@ -21,6 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="chatbot.css">
 
@@ -82,7 +83,7 @@
 <header class="premium-header">
     <div class="premium-header-top">
         <a href="#home" class="premium-brand" aria-label="Sheetal Bakery home">
-            <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./icon-192.png'">
+            <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./images/icon-192.png'">
             <strong>SHEETAL BAKERY &amp; LIVE CAKE SHOP</strong>
         </a>
         <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel" onclick="toggleHeaderMenu()">
@@ -90,41 +91,66 @@
         </button>
     </div>
 
-    <button type="button" class="premium-location" onclick="toggleContactNumbers()" aria-label="Choose or view bakery location">
-        <span class="premium-location-icon">●</span>
-        <span>
-            <small>Delivering from</small>
-            <strong>Pasodra, Surat</strong>
-        </span>
-        <span class="premium-location-arrow">⌄</span>
-    </button>
-
     <nav id="menuPanel" class="premium-menu-panel" aria-label="Quick links" hidden>
-        <a class="menu-order-link" href="order-status.html">
-            <span class="menu-order-icon" aria-hidden="true">📦</span>
-            <span>
-                <strong>ORDER TRACKING</strong>
-                <small>Track your order status</small>
+        <a class="menu-drawer-profile" href="profile.html" data-menu-profile>
+            <span class="menu-profile-avatar" data-menu-profile-avatar aria-hidden="true">S</span>
+            <span class="menu-profile-copy">
+                <strong data-menu-profile-name>Welcome to Sheetal Bakery</strong>
+                <small data-menu-profile-hint>Tap to set up your profile</small>
             </span>
-            <span class="menu-order-arrow" aria-hidden="true">›</span>
         </a>
-        <a class="menu-order-link" href="Cake%20Manual%201.pdf" target="_blank" rel="noopener" aria-label="Open Cake Manual">
-            <span class="menu-order-icon" aria-hidden="true">☰</span>
-            <span>
-                <strong>CAKE MANUAL</strong>
-                <small>Browse our cake catalogue</small>
-            </span>
-            <span class="menu-order-arrow" aria-hidden="true">›</span>
-        </a>
-        <a class="menu-order-link" href="custom-cake.html" aria-label="Open Cake Studio">
-            <span class="menu-order-icon" aria-hidden="true">✦</span>
-            <span>
-                <strong>CAKE STUDIO</strong>
-                <small>Design a custom cake</small>
-            </span>
-            <span class="menu-order-arrow" aria-hidden="true">›</span>
-        </a>
-
+        <div class="menu-drawer-links">
+            <a class="menu-order-link" href="profile.html">
+                <span class="menu-order-icon" aria-hidden="true">◎</span>
+                <span>
+                    <strong>PROFILE</strong>
+                    <small>Manage your saved details</small>
+                </span>
+                <span class="menu-order-arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="menu-order-link" href="order-status.html">
+                <span class="menu-order-icon" aria-hidden="true">📦</span>
+                <span>
+                    <strong>ORDER TRACKING</strong>
+                    <small>Track your order status</small>
+                </span>
+                <span class="menu-order-arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="menu-order-link" href="Cake%20Manual%201.pdf" target="_blank" rel="noopener" aria-label="Open Cake Manual">
+                <span class="menu-order-icon" aria-hidden="true">☰</span>
+                <span>
+                    <strong>CAKE MANUAL</strong>
+                    <small>Browse our cake catalogue</small>
+                </span>
+                <span class="menu-order-arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="menu-order-link" href="custom-cake.html" aria-label="Open Cake Studio">
+                <span class="menu-order-icon" aria-hidden="true">✦</span>
+                <span>
+                    <strong>CAKE STUDIO</strong>
+                    <small>Design a custom cake</small>
+                </span>
+                <span class="menu-order-arrow" aria-hidden="true">›</span>
+            </a>
+        </div>
+        <div class="menu-drawer-contact-panel" id="menuContactPanel" hidden>
+            <a class="menu-contact-num" href="tel:+917874131575">📞 <span>7874131575</span></a>
+            <a class="menu-contact-num" href="tel:+919723687308">📞 <span>9723687308</span></a>
+        </div>
+        <div class="menu-drawer-social-bar" aria-label="Social and contact links">
+            <a class="menu-social-icon-btn menu-social-whatsapp" href="https://wa.me/917874131575" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-3.9Z"/><path d="M8.4 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .5l-.5.7c-.2.2-.2.4-.1.6.4.7 1 1.4 1.7 1.9.6.4 1.2.7 1.5.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.8.6-.6-.1-1.3-.3-2.2-.7-1.1-.5-2.1-1.4-2.9-2.3-.8-.9-1.3-1.9-1.5-2.7-.2-.7 0-1.6.4-2.1Z"/></svg>
+                <span>WhatsApp</span>
+            </a>
+            <a class="menu-social-icon-btn menu-social-instagram" href="https://www.instagram.com/new_shital_bakery?knvt=MWtpcjIyajVvbjIzZw==" target="_blank" rel="noopener noreferrer" aria-label="Visit on Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+                <span>Instagram</span>
+            </a>
+            <button type="button" class="menu-social-icon-btn menu-social-contact" onclick="toggleMenuContact()" aria-expanded="false" aria-controls="menuContactPanel" title="Contact numbers">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2-2-5Z"/></svg>
+                <span>Contact</span>
+            </button>
+        </div>
     </nav>
 </header>
 
@@ -167,124 +193,6 @@
 </dialog>
 
 
-<!-- =====================================================
-     HEADER
-===================================================== -->
-
-<header class="header">
-
-    <div class="header-container">
-
-
-        <!-- LOGO -->
-
-        <a href="#home" class="logo-area">
-
-            <img
-                src="images/logo.jpeg"
-                alt="SHEETAL BAKERY Logo"
-                class="logo"
-                onerror="this.onerror=null;this.src='./icon-192.png'"
-            >
-
-            <div class="logo-text">
-
-                <h1>SHEETAL BAKERY</h1>
-
-                <span>& LIVE CAKE SHOP</span>
-
-            </div>
-
-        </a>
-
-
-        <!-- HEADER ACTIONS -->
-         <nav class="nav-links" id="nav-links">
-
-    <button
-        type="button"
-        class="mobile-close-btn"
-        onclick="toggleMenu()"
-        aria-label="Close Menu">
-        <i class="fa-solid fa-xmark"></i>
-    </button>
-
-</nav>
-        <div class="header-actions">
-
-
-            <button
-                class="icon-button"
-                onclick="focusSearch()"
-                title="Search">
-
-                🔍
-
-            </button>
-
-
-            <button
-                class="cart-button"
-                onclick="openCart()"
-                title="Cart">
-
-                <svg class="header-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 3h2l2.2 10.1a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4l1.4-5.8H6.1"/>
-                    <path d="M9 20a1.3 1.3 0 100-2.6A1.3 1.3 0 009 20zm8 0a1.3 1.3 0 100-2.6A1.3 1.3 0 0017 20z"/>
-                </svg>
-
-                <span id="cartCount">0</span>
-
-            </button>
-
-        </div>
-
-
-    </div>
-
-</header>
-
-</header>
-
-  <!-- ================= MAIN NAVIGATION ================= -->
-
-  <nav class="main-navigation">
-
-    <a href="index.html" class="nav-btn">
-        <span class="nav-icon">🏠</span>
-        <span>Home</span>
-    </a>
-
-    <a href="#products" class="nav-btn">
-        <span class="nav-icon">🛍️</span>
-        <span>Products</span>
-    </a>
-
-    <a href="#custom-cake" class="nav-btn">
-        <span class="nav-icon">🎂</span>
-        <span>Custom Cake</span>
-    </a>
-
-    <a href="#reviews" class="nav-btn">
-        <span class="nav-icon">⭐</span>
-        <span>Reviews</span>
-    </a>
-
-    <a href="Cake%20Manual%201.pdf"
-       class="nav-btn"
-       type="application/pdf"
-       aria-label="Open cake catalog PDF">
-        <span class="nav-icon">🍰</span>
-        <span>Cake Catalog</span>
-    </a>
-
-    <a href="policy.html" class="nav-btn">
-        <span class="nav-icon">📋</span>
-        <span>Policy</span>
-    </a>
-
-</nav>
-
 <!-- ================= END MAIN NAVIGATION ================= -->
 
 
@@ -293,7 +201,7 @@
      HERO / HOME
 ===================================================== -->
 
-<section class="offer-slider" aria-label="Bakery offers">
+<section class="offer-slider" id="home" aria-label="Bakery offers">
     <div class="offer-track" id="offerTrack">
         <article class="offer-slide active">
             <div class="offer-copy">
@@ -303,7 +211,7 @@
                     Shop Now <span>→</span>
                 </button>
             </div>
-            <div class="offer-image"><img src="./images/home.jpeg" alt="Fresh celebration cake" width="740" height="493" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./icon-512.png'"></div>
+            <div class="offer-image"><img src="./images/home.jpeg" alt="Fresh celebration cake" width="740" height="493" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./images/icon-512.png'"></div>
         </article>
         <article class="offer-slide">
             <div class="offer-copy">
@@ -349,75 +257,75 @@
         <h2>Categories</h2>
 
         <button class="category active" data-category="All" onclick="filterProducts('All', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/all products.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>All Products</b>
         </button>
         <button class="category" data-category="Cakes" onclick="filterProducts('Cakes', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/cakes.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Cake</b>
         </button>
         <button class="category" data-category="Chocolates" onclick="filterProducts('Chocolates', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/chocolates.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/chocolates.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Chocolate</b>
         </button>
         <button class="category" data-category="Milk products" onclick="filterProducts('Milk products', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/milk-products.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Milk products</b>
         </button>
         <button class="category" data-category="Namkeen" onclick="filterProducts('Namkeen', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/namkeen.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Namkeen</b>
         </button>
         <button class="category" data-category="Snacks" onclick="filterProducts('Snacks', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/snacks.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Snacks</b>
         </button>
         <button class="category" data-category="Masala" onclick="filterProducts('Masala', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/masala.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Masala</b>
         </button>
         <button class="category" data-category="Dry Fruits" onclick="filterProducts('Dry Fruits', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/dry-fruits.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Dryfruits</b>
         </button>
         <button class="category" data-category="Biscuits" onclick="filterProducts('Biscuits', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/biscuits.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Biscuits</b>
         </button>
         <button class="category" data-category="Nankhatai" onclick="filterProducts('Nankhatai', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/nankhatai.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Nankhatai</b>
         </button>
         <button class="category" data-category="Decoration" onclick="filterProducts('Decoration', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/decoration.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Decoration</b>
         </button>
         <button class="category" data-category="Cold Drinks" onclick="filterProducts('Cold Drinks', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/cold-drinks.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Colddrink</b>
         </button>
         <button class="category" data-category="Ketchup" onclick="filterProducts('Ketchup', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/ketchup.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Ketchup</b>
         </button>
         <button class="category" data-category="Bread" onclick="filterProducts('Bread', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/bread.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Bread</b>
         </button>
         <button class="category" data-category="Toppings" onclick="filterProducts('Toppings', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/toppings.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Toppings</b>
         </button>
         <button class="category" data-category="Coffee" onclick="filterProducts('Coffee', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/coffee.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Coffee</b>
         </button>
         <button class="category" data-category="Bakery" onclick="filterProducts('Bakery', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/bakery.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Bakery product</b>
         </button>
         <button class="category" data-category="Grocery" onclick="filterProducts('Grocery', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/grocery.jpeg" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/home.jpeg'"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
             <b>Grocery</b>
         </button>
 
@@ -606,6 +514,8 @@
 
 </div>
 
+</div>
+
 <!-- Cake Weight -->
     <div class="form-group">
         <label for="cake-size">Cake Weight</label>
@@ -787,11 +697,6 @@
         </span>
         <span>Cart</span>
     </button>
-
-    <a href="profile.html" class="app-nav-item" data-nav="profile">
-        <span class="app-nav-icon">◎</span>
-        <span>Profile</span>
-    </a>
 </nav>
 
 
@@ -914,6 +819,38 @@
 </div>
 
 <!-- =====================================================
+     ITEM REVIEW MODAL
+===================================================== -->
+<div class="modal-overlay" id="itemReviewModal" role="dialog" aria-modal="true" aria-labelledby="itemReviewTitle">
+    <div class="item-review-dialog">
+        <button type="button" class="modal-close" aria-label="Close reviews" onclick="closeItemReviewModal()">×</button>
+        <div class="item-review-header">
+            <img id="itemReviewImage" src="images/home.jpeg" alt="">
+            <div>
+                <small id="itemReviewSummary">No reviews yet</small>
+                <h2 id="itemReviewTitle">Item Reviews</h2>
+            </div>
+        </div>
+        <div id="itemReviewList" class="item-review-list"></div>
+        <form id="itemReviewForm" class="item-review-form">
+            <h3>Write a review</h3>
+            <div class="item-review-stars" id="itemReviewStars" role="radiogroup" aria-label="Select rating">
+                <button type="button" data-star="1" aria-label="1 star">★</button>
+                <button type="button" data-star="2" aria-label="2 stars">★</button>
+                <button type="button" data-star="3" aria-label="3 stars">★</button>
+                <button type="button" data-star="4" aria-label="4 stars">★</button>
+                <button type="button" data-star="5" aria-label="5 stars" class="active">★</button>
+            </div>
+            <input type="text" id="itemReviewName" maxlength="60" placeholder="Your name *" required>
+            <div class="item-review-actions">
+                <button type="submit" class="item-review-submit">Submit Review</button>
+                <a class="item-review-google" href="https://maps.app.goo.gl/myKn36fq3SijcxV27" target="_blank" rel="noopener noreferrer">Google Reviews</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================================
      CUSTOMER PROFILE
 ===================================================== -->
 
@@ -967,83 +904,27 @@
 
 
     <div class="cart-modal">
-
-
-        <button
-            class="modal-close"
-            onclick="closeCart()">
-
-            ×
-
-        </button>
-
-
-        <h2>Your Cart</h2>
-
-        <p
-            class="cart-item-count"
-            id="cartItemCount">
-            0 items
-        </p>
-
-
-        <div
-            id="cartItems"
-            class="cart-items">
-
-            <!-- Cart generated by JS -->
-
+        <div class="my-cart-header">
+            <button type="button" class="cart-back-button" onclick="closeCart()" aria-label="Back">←</button>
+            <h2>My cart</h2>
+            <button type="button" class="cart-edit-button" onclick="toggleCartEdit()" id="cartEditButton">Edit</button>
         </div>
-
-
-        <div class="cart-summary">
-
-
-            <div>
-
-                <span>Subtotal</span>
-
-                <strong id="cartSubtotal">
-                    ₹0
-                </strong>
-
+        <p class="cart-item-count" id="cartItemCount">0 items</p>
+        <div id="cartItems" class="cart-items"><!-- Cart generated by JavaScript --></div>
+        <div class="cart-bottom-panel">
+            <div class="cart-select-all-row">
+                <label class="cart-check-label">
+                    <input type="checkbox" id="cartSelectAll" checked onchange="toggleAllCartItems(this.checked)">
+                    <span class="cart-custom-check"></span><span>Check all</span>
+                </label>
+                <div class="cart-selected-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
             </div>
-
-
-            <div>
-
-                <span>Delivery Charge</span>
-
-                <strong id="deliveryCharge">
-                    ₹0
-                </strong>
-
+            <div class="cart-extra-summary">
+                <div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+                <div><span>Delivery Charge</span><strong id="deliveryCharge">₹0</strong></div>
             </div>
-
-
-            <div class="cart-total">
-
-                <span>Total</span>
-
-                <strong id="cartTotal">
-                    ₹0
-                </strong>
-
-            </div>
-
-
+            <button class="checkout-button" type="button" onclick="openCheckout()">Checkout</button>
         </div>
-
-
-        <button
-            class="checkout-button"
-            onclick="openCheckout()">
-
-            Proceed to Checkout →
-
-        </button>
-
-
     </div>
 
 </div>
@@ -1051,275 +932,153 @@
 
 
 <!-- =====================================================
-     CHECKOUT MODAL
+     PREMIUM CHECKOUT - DELIVERY DETAILS
 ===================================================== -->
-
-<div
-    class="modal-overlay"
-    id="checkoutOverlay">
-
-
-    <div class="checkout-modal">
-
-
-        <button
-            class="modal-close"
-            onclick="closeCheckout()">
-
-            ×
-
-        </button>
-
-
-        <h2>Confirm Order</h2>
-
-
-        <p class="checkout-subtitle">
-            Enter your delivery details
-        </p>
-
-
-        <form id="checkoutForm">
-
-
-            <div class="form-group">
-
-                <label for="customerName">
-                    Full Name *
-                </label>
-
-                <input
-                    type="text"
-                    id="customerName"
-                    maxlength="100"
-                    placeholder="Enter your name"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="customerPhone">
-                    Phone Number *
-                </label>
-
-                <input
-                    type="tel"
-                    id="customerPhone"
-                    placeholder="10 digit mobile number"
-                    maxlength="10"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="customerAddress">
-                    Delivery Address *
-                </label>
-
-                <textarea
-                    id="customerAddress"
-                    maxlength="500"
-                    placeholder="Enter complete delivery address"
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="customerPincode">
-                    Pincode *
-                </label>
-
-                <input
-                    type="text"
-                    id="customerPincode"
-                    placeholder="394210"
-                    maxlength="6"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    Order Type
-                </label>
-
-
-                <div class="radio-group">
-
-                    <label>
-
-                        <input
-                            type="radio"
-                            name="orderType"
-                            value="Home Delivery"
-                            checked
-                        >
-
-                        Home Delivery
-
-                    </label>
-
-
-                    <label>
-
-                        <input
-                            type="radio"
-                            name="orderType"
-                            value="Pick Up"
-                        >
-
-                        Pick Up
-
-                    </label>
-
-                </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    Payment Method
-                </label>
-
-
-                <div class="radio-group">
-
-                    <label>
-
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="Cash on Delivery"
-                            checked
-                        >
-
-                        Cash on Delivery
-
-                    </label>
-                    </label>
-                    <label>
-
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="UPI / Online Payment"
-                        >
-
-                        UPI / Online Payment
-
-                    </label>
-
-                </div>
-
-            </div>
-
-
-            <button
-                type="submit"
-                class="checkout-button">
-
-                Continue to Order Review →
-
-            </button>
-
-
-        </form>
-
-
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="checkout-modal checkout-premium-modal">
+    <div class="checkout-topbar">
+      <button class="checkout-back" type="button" onclick="closeCheckout()" aria-label="Back to cart">←</button>
+      <h2>Checkout</h2>
+      <button class="checkout-close" type="button" onclick="closeCheckout()" aria-label="Close checkout">×</button>
     </div>
 
-</div>
+    <form id="checkoutForm" class="checkout-premium-form">
+      <section class="checkout-address-card" id="checkoutAddressCard">
+        <div class="checkout-address-icon">📍</div>
+        <div class="checkout-address-copy">
+          <strong id="checkoutAddressTitle">Delivery address</strong>
+          <span id="checkoutAddressHint">Enter where you would like your order delivered.</span>
+        </div>
+      </section>
 
+      <div class="checkout-fields-grid">
+        <div class="form-group checkout-field-full">
+          <label for="customerName">Full Name *</label>
+          <input type="text" id="customerName" maxlength="100" autocomplete="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group checkout-field-full">
+          <label for="customerPhone">Mobile Number *</label>
+          <input type="tel" id="customerPhone" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number" maxlength="10" required>
+        </div>
+        <div class="form-group checkout-field-full checkout-delivery-only">
+          <label for="customerAddress">Complete Address *</label>
+          <textarea id="customerAddress" maxlength="500" autocomplete="street-address" placeholder="House / shop, street, area" required></textarea>
+        </div>
+        <div class="form-group checkout-delivery-only">
+          <label for="customerPincode">Pincode *</label>
+          <input type="text" id="customerPincode" inputmode="numeric" placeholder="6 digit pincode" maxlength="6" required>
+        </div>
+      </div>
+
+      <section class="checkout-section checkout-order-section">
+        <h3><span class="checkout-section-icon">▤</span> Order details</h3>
+        <div id="checkoutOrderItems" class="checkout-order-items"></div>
+      </section>
+
+      <section class="checkout-section checkout-shipping-section">
+        <h3><span class="checkout-section-icon">⌖</span> Shipping methods</h3>
+        <div class="checkout-method-switch">
+          <label class="checkout-method-option">
+            <input type="radio" name="orderType" value="Home Delivery" checked>
+            <span>Deliver To</span>
+          </label>
+          <label class="checkout-method-option">
+            <input type="radio" name="orderType" value="Pick Up">
+            <span>Pickup From</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="checkout-section checkout-payment-method">
+        <h3><span class="checkout-section-icon">₹</span> Payment</h3>
+        <label class="checkout-cod-option">
+          <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+          <span class="checkout-cod-dot"></span>
+          <span><strong>Cash on Delivery</strong><small>Pay when you receive your order.</small></span>
+        </label>
+      </section>
+
+      <div class="checkout-sticky-action">
+        <div class="checkout-mini-total"><span>Estimated total</span><strong id="checkoutEstimatedTotal">₹0</strong></div>
+        <button type="submit" class="checkout-button">Checkout</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 
 <!-- =====================================================
-     ORDER REVIEW MODAL
+     PREMIUM CHECKOUT - RECEIPT & CONFIRMATION
 ===================================================== -->
+<div class="modal-overlay" id="reviewOverlay">
+  <div class="review-modal checkout-receipt-modal">
+    <div class="checkout-topbar">
+      <button class="checkout-back" type="button" onclick="backToCheckout()" aria-label="Back to checkout">←</button>
+      <h2>Checkout</h2>
+      <button class="checkout-close" type="button" onclick="closeReview()" aria-label="Close checkout">×</button>
+    </div>
 
-<div
-    class="modal-overlay"
-    id="reviewOverlay">
+    <section class="checkout-section receipt-section">
+      <h3><span class="checkout-section-icon">▧</span> Receipt</h3>
+     <div class="review-receipt">
 
+    <div class="receipt-row">
+        <span>Subtotal</span>
+        <strong id="reviewSubtotal">₹0</strong>
+    </div>
 
-    <div class="review-modal">
+    <div class="receipt-row">
+        <span>Delivery</span>
+        <strong id="reviewDelivery">₹0</strong>
+    </div>
 
+    <div class="receipt-row">
+        <span>Discount</span>
+        <strong id="reviewDiscount">₹0</strong>
+    </div>
 
-        <button
-            class="modal-close"
-            onclick="closeReview()">
-
-            ×
-
-        </button>
-
-
-        <h2>Review & Place Order</h2>
-
-
-        <div
-            id="reviewCustomer"
-            class="review-customer">
-        </div>
-
-
-        <div
-            id="reviewItems"
-            class="review-items">
-        </div>
-
-
-        <div class="review-total">
-
-            <span>
-                Total Amount
-            </span>
-
-            <strong id="reviewTotal">
-                ₹0
-            </strong>
-
-        </div>
-
-        <section id="upiPaymentSection" class="upi-payment" hidden>
-            <h3>Pay with UPI</h3>
-            <p>Scan this QR code or open your UPI app. Pay the exact amount shown.</p>
-            <div id="upiQrCode" class="upi-qr-code" aria-label="UPI payment QR code"></div>
-            <strong id="upiPaymentAmount" class="upi-payment-amount"></strong>
-            <p id="upiQrCountdown" class="upi-qr-countdown" aria-live="polite"></p>
-            <a id="upiAppLink" class="upi-app-link">Open UPI app</a>
-            <small>
-                The QR and link refresh every 3 minutes. Refreshing here cannot cancel a
-                payment already opened in another app. Payment is not automatically verified;
-                the shop will check it manually.
-            </small>
-        </section>
-
-
-    <button type="button"
-        id="placeOrderBtn"
-        class="place-order-btn"
-        onclick="placeOrder(event)">
-    🔒 Place Order
-</button>
-
+    <div class="receipt-row receipt-grand-total">
+        <span>Total (Incl. fees)</span>
+        <strong id="reviewTotal">₹0</strong>
     </div>
 
 </div>
+    </section>
 
+    <section class="checkout-section receipt-customer-section">
+      <h3><span class="checkout-section-icon">⌖</span> Delivery details</h3>
+      <div id="reviewCustomer" class="review-customer"></div>
+    </section>
+
+    <section class="checkout-section receipt-items-section">
+      <h3><span class="checkout-section-icon">▤</span> Order details</h3>
+      <div id="reviewItems" class="review-items"></div>
+    </section>
+
+    <section class="checkout-section receipt-payment-section">
+      <h3><span class="checkout-section-icon">₹</span> Payment</h3>
+      <div class="receipt-cod"><span class="receipt-cod-radio"></span><strong>Cash on Delivery</strong><small>Pay at the time of delivery / pickup.</small></div>
+    </section>
+
+    <section id="upiPaymentSection" class="upi-payment" hidden>
+      <h3>Pay with UPI</h3>
+      <p>Scan this QR code or open your UPI app. Pay the exact amount shown.</p>
+      <div id="upiQrCode" class="upi-qr-code" aria-label="UPI payment QR code"></div>
+      <strong id="upiPaymentAmount" class="upi-payment-amount"></strong>
+      <p id="upiQrCountdown" class="upi-qr-countdown" aria-live="polite"></p>
+      <a id="upiAppLink" class="upi-app-link">Open UPI app</a>
+      <small>Payment is not automatically verified; the shop will check it manually.</small>
+    </section>
+
+    <div class="checkout-sticky-action receipt-sticky-action">
+      <div class="confirm-slider" id="confirmOrderSlider" role="group" aria-label="Click or slide to confirm order">
+        <div class="confirm-slider-fill" id="confirmSliderFill" aria-hidden="true"></div>
+        <span class="confirm-slider-text" id="confirmSliderText">Click or Slide to Confirm</span>
+        <button type="button" id="placeOrderBtn" class="confirm-slider-thumb" aria-label="Slide right or click to confirm order">→</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 
 <!-- =====================================================
@@ -1554,33 +1313,6 @@
            Terms & Conditions
      </a>
 
-     <a
-        href="https://www.instagram.com/new_shital_bakery?knvt=MWtpcjIyajVvbjIzZw=="
-        class="instagram-link"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visit Sheetal Bakery on Instagram">
-        <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-            <circle cx="12" cy="12" r="4"></circle>
-            <circle class="instagram-icon-dot" cx="17.5" cy="6.8" r="1"></circle>
-        </svg>
-        <span>Instagram</span>
-     </a>
-
-     <a
-        href="https://whatsapp.com/channel/0029VbDZ8JdJuyAFAjInQD1r"
-        class="whatsapp-link"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visit Sheetal Bakery on WhatsApp">
-        <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-3.9Z"></path>
-            <path d="M8.4 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .5l-.5.7c-.2.2-.2.4-.1.6.4.7 1 1.4 1.7 1.9.6.4 1.2.7 1.5.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.8.6-.6-.1-1.3-.3-2.2-.7-1.1-.5-2.1-1.4-2.9-2.3-.8-.9-1.3-1.9-1.5-2.7-.2-.7 0-1.6.4-2.1Z"></path>
-        </svg>
-        <span>WhatsApp</span>
-     </a>
-
 </div>
 
 <div class="footer-bottom">
@@ -1603,11 +1335,11 @@
 <!-- SHEETAL COMING SOON POPUP -->
 <div id="sheetalComingSoon" class="sheetal-coming-overlay">
   <div class="sheetal-coming-box">
-
-<button id="chatbotButton">
-    onclick="openSheetalComingSoon()">
-  Chat
-</button>
+    <button
+      type="button"
+      class="sheetal-coming-close"
+      aria-label="Close popup"
+      onclick="closeSheetalComingSoon()">×</button>
     <img
       src="images/logo.jpeg"
       alt="Sheetal Bakery Logo"
