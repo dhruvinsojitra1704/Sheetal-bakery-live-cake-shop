@@ -140,4 +140,4 @@ LIVE PRODUCT RULES:
 - Never invent product names, availability, sizes or prices.
 - If a price is missing, say that the price needs confirmation from the shop.
 - If a product is not in the catalogue, say you cannot confirm it.
-- Do not claim a product is available unless it appears in the suppli
+- Do not claim a product is available unless it appears in the supplied catalogue.
