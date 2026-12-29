@@ -1,4 +1,21 @@
 let pendingOrderId = "";
+window.SHEETAL_LOGO_DATA_URI = "data:image/jpeg;base64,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";
+
+function ensureBakeryLogosLoaded() {
+    document.querySelectorAll('img[src*="logo.jpeg"], .empty-cart-logo, .sheetal-coming-logo').forEach(function (img) {
+        img.addEventListener("error", function () {
+            if (img.dataset.logoFbDone === "1") return;
+            img.dataset.logoFbDone = "1";
+            img.src = window.SHEETAL_LOGO_DATA_URI;
+        });
+        if (img.complete && img.naturalWidth === 0 && img.dataset.logoFbDone !== "1") {
+            img.dataset.logoFbDone = "1";
+            img.src = window.SHEETAL_LOGO_DATA_URI;
+        }
+    });
+}
+document.addEventListener("DOMContentLoaded", ensureBakeryLogosLoaded);
+window.addEventListener("load", ensureBakeryLogosLoaded);
 /* =====================================================
    SHEETAL BAKERY & LIVE CAKE SHOP
    COMPLETE JAVASCRIPT
@@ -41,12 +58,19 @@ window.setSheetalLiveProducts = function (nextProducts) {
     console.log("Live products received:", products.map(function (p) {
         return p.name + " = " + (p.available ? "Available" : "Unavailable");
     }));
-    cart = cart.map(function (item) {
-        const liveProduct = products.find(function (product) {
-            return String(product.id) === String(item.productId);
+    cart = cart
+        .filter(function (item) {
+            const liveProduct = products.find(function (product) {
+                return String(product.id) === String(item.productId);
+            });
+            return !liveProduct || (liveProduct.available !== false && !liveProduct.hidden);
+        })
+        .map(function (item) {
+            const liveProduct = products.find(function (product) {
+                return String(product.id) === String(item.productId);
+            });
+            return liveProduct ? { ...item, image: liveProduct.image || item.image } : item;
         });
-        return liveProduct ? { ...item, image: liveProduct.image || item.image } : item;
-    });
     saveCart();
     if (typeof renderProducts === "function") renderProducts();
     if (typeof updateCartUI === "function") updateCartUI();
@@ -557,11 +581,17 @@ function installProductSliderStyles() {
         z-index:3;
         width:32px;
         height:32px;
+        padding:0;
         border:0;
         border-radius:50%;
         background:rgba(255,255,255,.92);
         color:#5b2c18;
-        font-size:22px;
+        font-size:20px;
+        line-height:1;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        box-shadow:0 2px 8px rgba(0,0,0,.16);
         cursor:pointer;
       }
 
@@ -852,9 +882,16 @@ function closeCustomerProfile() {
     document.getElementById("profileOverlay")?.classList.remove("active");
 }
 
+function isValidIndianMobile(phone) {
+    const digits = String(phone || "").trim();
+    return /^[6-9][0-9]{9}$/.test(digits) && !/^(\d)\1{9}$/.test(digits);
+}
+
 function setupCustomerProfile() {
     const form = document.getElementById("customerProfileForm");
     if (!form) return;
+
+    const errEl = document.getElementById("profileFormError");
 
     let profile = null;
     try {
@@ -882,10 +919,27 @@ function setupCustomerProfile() {
         const address = document.getElementById("profileAddress").value.trim();
         const pincode = document.getElementById("profilePincode").value.trim();
 
-        if (!name || !/^[0-9]{10}$/.test(phone) || !address || !/^[0-9]{6}$/.test(pincode)) {
-            alert("Please enter a valid name, 10-digit mobile number, address and 6-digit pincode.");
+        if (!name) {
+            if (errEl) { errEl.textContent = "Please enter your full name."; errEl.hidden = false; }
             return;
         }
+        if (!isValidIndianMobile(phone)) {
+            if (errEl) {
+                errEl.textContent = "Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.";
+                errEl.hidden = false;
+            }
+            document.getElementById("profilePhone")?.focus();
+            return;
+        }
+        if (!address || !/^[0-9]{6}$/.test(pincode)) {
+            if (errEl) {
+                errEl.textContent = "Please enter a valid delivery address and 6-digit pincode.";
+                errEl.hidden = false;
+            }
+            return;
+        }
+
+        if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
 
         localStorage.setItem("sheetalBakeryCustomerProfile", JSON.stringify({
             name: name,
@@ -903,8 +957,8 @@ function setupCustomerProfile() {
         if (checkoutAddress) checkoutAddress.value = address;
         if (checkoutPincode) checkoutPincode.value = pincode;
 
+        if (typeof updateMenuProfileHeader === "function") updateMenuProfileHeader();
         closeCustomerProfile();
-        window.location.href = "profile.html";
     });
 }
 
@@ -1266,7 +1320,7 @@ function createProductCard(product) {
 
     return `
 
-        <article class="product-card">
+        <article class="product-card${product.available === false ? " is-unavailable" : ""}">
 
             <div
                 class="product-image"
@@ -2269,6 +2323,10 @@ function animateAddToCart(sourceEl, imageSrc) {
 
 function openCart() {
 
+    if (typeof closeAllSpaOverlays === "function") {
+        closeAllSpaOverlays("cartOverlay");
+    }
+
     updateCartUI();
 
     document
@@ -2334,6 +2392,15 @@ function getTotal() {
 ===================================================== */
 
 function updateCartUI() {
+
+    const beforeLen = cart.length;
+    cart = cart.filter(function (item) {
+        const liveProduct = products.find(function (p) {
+            return String(p.id) === String(item.productId);
+        });
+        return !liveProduct || (liveProduct.available !== false && !liveProduct.hidden);
+    });
+    if (cart.length !== beforeLen) saveCart();
 
     const count =
         cart.reduce(
@@ -2701,7 +2768,7 @@ function setupCheckoutForm() {
 
             event.preventDefault();
 
-            placeDirectOrder();
+            continueToReview();
 
         }
     );
@@ -2902,9 +2969,9 @@ function continueToReview() {
     }
 
 
-    if (!/^[0-9]{10}$/.test(phone)) {
+    if (!isValidIndianMobile(phone)) {
 
-        alert("Please enter a valid 10 digit phone number.");
+        alert("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.");
 
         return;
 
@@ -3009,8 +3076,14 @@ function renderReview() {
     document.getElementById("reviewDelivery").textContent =
         delivery ? "₹" + delivery : "Free";
 
-    document.getElementById("reviewDiscount").textContent =
-        discount ? "₹" + discount : "--";
+    const discountRow = document.getElementById("reviewDiscountRow");
+    const discountEl = document.getElementById("reviewDiscount");
+    if (discountRow) {
+        discountRow.hidden = !(discount > 0);
+    }
+    if (discountEl) {
+        discountEl.textContent = discount > 0 ? "-₹" + discount : "";
+    }
 
     document.getElementById("reviewTotal").textContent =
         "₹" + total;
@@ -3021,6 +3094,7 @@ function renderReview() {
 function renderUpiPayment() {
     const section = document.getElementById("upiPaymentSection");
     const confirmButton = document.getElementById("placeOrderBtn");
+    const sliderText = document.getElementById("confirmSliderText");
     const isUpiPayment =
         customerData?.paymentMethod === "UPI / Online Payment";
 
@@ -3029,9 +3103,12 @@ function renderUpiPayment() {
     }
 
     if (confirmButton) {
-        confirmButton.textContent = isUpiPayment
-            ? "I have paid — Continue"
-            : "Confirm";
+        confirmButton.textContent = "→";
+    }
+    if (sliderText) {
+        sliderText.textContent = isUpiPayment
+            ? "Slide after UPI Payment"
+            : "Slide to Confirm Order";
     }
 
     if (upiQrTimer) {
@@ -4182,12 +4259,14 @@ function placeOrder(event) {
             lastOrderDetails = {
                 orderId: orderId,
                 date: new Date().toLocaleString("en-IN"),
+                createdAt: new Date().toISOString(),
                 name: name,
                 phone: phone,
                 address: address,
                 pincode: pincode,
                 orderType: orderType,
                 paymentMethod: paymentMethod,
+                status: "New",
                 items: orderItems.map(function (item) {
                     return {
                         name: item.name,
@@ -4200,21 +4279,16 @@ function placeOrder(event) {
                 total: total
             };
 
+            if (typeof saveOrderLocally === "function") {
+                saveOrderLocally(lastOrderDetails);
+            }
+
             try {
-                if (!window.SheetalFirebase?.saveOrder) {
-                    throw new Error("Order tracking service is unavailable.");
+                if (window.SheetalFirebase?.saveOrder) {
+                    await window.SheetalFirebase.saveOrder(lastOrderDetails);
                 }
-                await window.SheetalFirebase.saveOrder(lastOrderDetails);
             } catch (error) {
-                console.error("Firestore order save failed:", error);
-                confirmButton.disabled = false;
-                if (typeof window.resetConfirmSlider === "function") {
-                    window.resetConfirmSlider();
-                } else {
-                    confirmButton.textContent = originalButtonText;
-                }
-                alert("Your order could not be saved for tracking. Please check your internet and try again.");
-                return;
+                console.error("Firestore order save failed (saved locally):", error);
             }
 
             cart = cart.filter(function (item) {
@@ -4353,8 +4427,12 @@ function setHeaderMenuOpen(isOpen) {
     if (!isOpen) {
         const contactPanel = document.getElementById("menuContactPanel");
         const contactBtn = document.querySelector(".menu-social-contact");
+        const detailsPanel = document.getElementById("menuDetailsPanel");
+        const detailsBtn = document.querySelector(".menu-social-details");
         if (contactPanel) contactPanel.hidden = true;
         if (contactBtn) contactBtn.setAttribute("aria-expanded", "false");
+        if (detailsPanel) detailsPanel.hidden = true;
+        if (detailsBtn) detailsBtn.setAttribute("aria-expanded", "false");
     }
     backdrop.classList.toggle("active", isOpen);
     document.body.classList.toggle("menu-drawer-open", isOpen);
@@ -4366,10 +4444,27 @@ function setHeaderMenuOpen(isOpen) {
 function toggleMenuContact() {
     const contactPanel = document.getElementById("menuContactPanel");
     const contactBtn = document.querySelector(".menu-social-contact");
+    const detailsPanel = document.getElementById("menuDetailsPanel");
+    const detailsBtn = document.querySelector(".menu-social-details");
     if (!contactPanel) return;
+    if (detailsPanel) detailsPanel.hidden = true;
+    if (detailsBtn) detailsBtn.setAttribute("aria-expanded", "false");
     const nextOpen = contactPanel.hidden;
     contactPanel.hidden = !nextOpen;
     if (contactBtn) contactBtn.setAttribute("aria-expanded", String(nextOpen));
+}
+
+function toggleMenuDetails() {
+    const detailsPanel = document.getElementById("menuDetailsPanel");
+    const detailsBtn = document.querySelector(".menu-social-details");
+    const contactPanel = document.getElementById("menuContactPanel");
+    const contactBtn = document.querySelector(".menu-social-contact");
+    if (!detailsPanel) return;
+    if (contactPanel) contactPanel.hidden = true;
+    if (contactBtn) contactBtn.setAttribute("aria-expanded", "false");
+    const nextOpen = detailsPanel.hidden;
+    detailsPanel.hidden = !nextOpen;
+    if (detailsBtn) detailsBtn.setAttribute("aria-expanded", String(nextOpen));
 }
 
 document.addEventListener("DOMContentLoaded", updateMenuProfileHeader);
@@ -4417,18 +4512,21 @@ function renderItemReviewStars(rating) {
     });
 }
 
-function getCurrentReviewerPhone() {
-    const phoneInput = document.getElementById("itemReviewPhone");
-    const typed = phoneInput ? phoneInput.value.replace(/\D/g, "").slice(-10) : "";
-    if (typed.length === 10) return typed;
+function getProfileForReview() {
     try {
-        const saved = localStorage.getItem("sheetalReviewPhone") || "";
-        if (saved.length === 10) return saved;
         const profile = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
-        const profPhone = profile?.phone ? String(profile.phone).replace(/\D/g, "").slice(-10) : "";
-        if (profPhone.length === 10) return profPhone;
+        const name = profile?.name ? String(profile.name).trim() : "";
+        const phone = profile?.phone ? String(profile.phone).replace(/\D/g, "").slice(-10) : "";
+        if (name && phone.length === 10) {
+            return { name, phone };
+        }
     } catch (e) { /* ignore */ }
-    return "";
+    return null;
+}
+
+function getCurrentReviewerPhone() {
+    const profile = getProfileForReview();
+    return profile ? profile.phone : "";
 }
 
 function deleteItemReview(reviewId) {
@@ -4498,16 +4596,38 @@ function openItemReviewModal(productId) {
     const nameInput = document.getElementById("itemReviewName");
     const phoneInput = document.getElementById("itemReviewPhone");
     const errEl = document.getElementById("itemReviewError");
+    const submitBtn = document.querySelector("#itemReviewForm .item-review-submit");
 
     if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
     if (titleEl) titleEl.textContent = product.name;
     if (imgEl) imgEl.src = product.image || "images/home.jpeg";
-    try {
-        const savedProfile = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
-        if (nameInput && !nameInput.value && savedProfile?.name) nameInput.value = savedProfile.name;
-        const savedPhone = localStorage.getItem("sheetalReviewPhone") || savedProfile?.phone || "";
-        if (phoneInput && !phoneInput.value && savedPhone) phoneInput.value = savedPhone;
-    } catch (error) { /* ignore */ }
+
+    const profile = getProfileForReview();
+    if (profile) {
+        if (nameInput) {
+            nameInput.value = profile.name;
+            nameInput.readOnly = true;
+        }
+        if (phoneInput) {
+            phoneInput.value = profile.phone;
+            phoneInput.readOnly = true;
+        }
+        if (submitBtn) submitBtn.disabled = false;
+    } else {
+        if (nameInput) {
+            nameInput.value = "";
+            nameInput.readOnly = true;
+        }
+        if (phoneInput) {
+            phoneInput.value = "";
+            phoneInput.readOnly = true;
+        }
+        if (submitBtn) submitBtn.disabled = true;
+        if (errEl) {
+            errEl.innerHTML = 'Please save your Profile (Name &amp; Mobile Number) first to write a review. <button type="button" class="item-review-profile-link" onclick="closeItemReviewModal(); openProfileFromMenu();">Open Profile</button>';
+            errEl.hidden = false;
+        }
+    }
 
     renderItemReviewList(product);
     modal?.classList.add("active");
@@ -4540,19 +4660,18 @@ function setupItemReviews() {
         event.preventDefault();
         if (!activeReviewProductId) return;
 
-        const name = document.getElementById("itemReviewName")?.value.trim();
-        const rawPhone = document.getElementById("itemReviewPhone")?.value.trim() || "";
-        const phone = rawPhone.replace(/\D/g, "").slice(-10);
         const errEl = document.getElementById("itemReviewError");
-
-        if (!name) return;
-        if (phone.length !== 10) {
+        const profile = getProfileForReview();
+        if (!profile) {
             if (errEl) {
-                errEl.textContent = "Please enter a valid 10-digit mobile number.";
+                errEl.innerHTML = 'Please save your Profile (Name &amp; Mobile Number) first to write a review. <button type="button" class="item-review-profile-link" onclick="closeItemReviewModal(); openProfileFromMenu();">Open Profile</button>';
                 errEl.hidden = false;
             }
             return;
         }
+
+        const name = profile.name;
+        const phone = profile.phone;
 
         const store = readAllSavedItemReviews();
         const list = Array.isArray(store[activeReviewProductId]) ? store[activeReviewProductId] : [];
@@ -4562,14 +4681,13 @@ function setupItemReviews() {
 
         if (alreadyReviewed) {
             if (errEl) {
-                errEl.textContent = "You have already submitted a review for this item with this mobile number.";
+                errEl.textContent = "You have already submitted a review for this item with your profile mobile number.";
                 errEl.hidden = false;
             }
             return;
         }
 
         if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
-        try { localStorage.setItem("sheetalReviewPhone", phone); } catch (e) { /* ignore */ }
 
         list.unshift({
             id: "rev-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
@@ -4681,7 +4799,7 @@ function setupConfirmOrderSlider() {
         slider.classList.remove("is-confirmed", "is-sliding");
         thumb.disabled = false;
         thumb.textContent = "→";
-        if (text) text.textContent = "Click or Slide to Confirm";
+        if (text) text.textContent = "Slide to Confirm Order";
         applyPosition(0, true);
     }
 
@@ -4716,9 +4834,9 @@ function setupConfirmOrderSlider() {
     thumb.addEventListener("pointermove", function (event) {
         if (!dragging || confirmed) return;
         const nextX = event.clientX - startX;
-        if (Math.abs(nextX - currentX) > 4) moved = true;
+        if (Math.abs(nextX) > 10) moved = true;
         applyPosition(nextX, false);
-        if (currentX >= maxTravel() * 0.78) {
+        if (moved && currentX >= maxTravel() * 0.82) {
             triggerConfirm();
         }
     });
@@ -4726,9 +4844,7 @@ function setupConfirmOrderSlider() {
     function finishDrag() {
         if (!dragging || confirmed) return;
         dragging = false;
-        if (!moved) {
-            triggerConfirm();
-        } else if (currentX >= maxTravel() * 0.65) {
+        if (moved && currentX >= maxTravel() * 0.72) {
             triggerConfirm();
         } else {
             applyPosition(0, true);
@@ -4738,14 +4854,9 @@ function setupConfirmOrderSlider() {
     thumb.addEventListener("pointerup", finishDrag);
     thumb.addEventListener("pointercancel", finishDrag);
 
-    slider.addEventListener("click", function (event) {
-        if (confirmed || thumb.disabled || event.target === thumb) return;
-        triggerConfirm();
-    });
-
     thumb.addEventListener("keydown", function (event) {
         if (confirmed || thumb.disabled) return;
-        if (event.key === "Enter" || event.key === " " || event.key === "ArrowRight") {
+        if (event.key === "ArrowRight") {
             event.preventDefault();
             triggerConfirm();
         }
@@ -4812,7 +4923,43 @@ function openProfileFromMenu(event) {
     document.getElementById("profileOverlay")?.classList.add("active");
 }
 
+function closeAllSpaOverlays(exceptId) {
+    [
+        "cartOverlay",
+        "checkoutOverlay",
+        "reviewOverlay",
+        "successOverlay",
+        "wishlistOverlay",
+        "orderTrackingOverlay",
+        "policyOverlay",
+        "cakeStudioOverlay",
+        "profileOverlay",
+        "productModal",
+        "itemReviewModal",
+        "sheetalComingSoon"
+    ].forEach(function (id) {
+        if (id && id !== exceptId) {
+            document.getElementById(id)?.classList.remove("active");
+        }
+    });
+}
+
+function goHomeFromNav(event) {
+    if (event) event.preventDefault();
+    closeAllSpaOverlays();
+    if (typeof window.setActiveBottomNav === "function") {
+        window.setActiveBottomNav("home");
+    }
+    const homeEl = document.getElementById("home");
+    if (homeEl) {
+        homeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+}
+
 function openWishlistModal() {
+    closeAllSpaOverlays("wishlistOverlay");
     renderSpaWishlist();
     document.getElementById("wishlistOverlay")?.classList.add("active");
     if (typeof window.setActiveBottomNav === "function") {
@@ -5074,7 +5221,7 @@ function trackSavedOrder(orderId, phone) {
             if (resultEl) resultEl.hidden = true;
             if (msgEl) { msgEl.hidden = true; msgEl.textContent = ""; }
 
-            const orderId = orderIdInput.value.trim().toUpperCase();
+            const orderId = orderIdInput.value.replace(/\s+/g, "").toUpperCase();
             const phone = phoneInput.value.trim();
             const normalizedPhone = phone.replace(/\D/g, "").slice(-10);
 
@@ -5087,13 +5234,22 @@ function trackSavedOrder(orderId, phone) {
                 return;
             }
 
+            const localMatch = getSavedOrders().find(function (entry) {
+                const entryPhone = String(entry.phone || "").replace(/\D/g, "").slice(-10);
+                return String(entry.orderId || "").replace(/\s+/g, "").toUpperCase() === orderId && entryPhone === normalizedPhone;
+            });
+
+            if (localMatch) {
+                renderTrackedOrder(localMatch);
+            }
+
             if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Checking..."; }
 
             try {
                 let data = null;
                 if (window.SheetalFirebase?.trackOrder) {
                     try {
-                        data = await window.SheetalFirebase.trackOrder(orderId, phone);
+                        data = await window.SheetalFirebase.trackOrder(orderId, normalizedPhone);
                     } catch (err) {
                         data = null;
                     }
@@ -5101,16 +5257,11 @@ function trackSavedOrder(orderId, phone) {
 
                 if (data && data.found === true) {
                     renderTrackedOrder(data);
+                    saveOrderLocally({ ...(localMatch || {}), ...data, phone: normalizedPhone });
                     return;
                 }
 
-                const localMatch = getSavedOrders().find(function (entry) {
-                    const entryPhone = String(entry.phone || "").replace(/\D/g, "").slice(-10);
-                    return String(entry.orderId || "").toUpperCase() === orderId && entryPhone === normalizedPhone;
-                });
-
                 if (localMatch) {
-                    renderTrackedOrder(localMatch);
                     return;
                 }
 

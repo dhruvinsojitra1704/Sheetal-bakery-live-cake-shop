@@ -83,7 +83,7 @@
 <header class="premium-header">
     <div class="premium-header-top">
         <a href="#home" class="premium-brand" aria-label="Sheetal Bakery home">
-            <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="async" loading="eager" onerror="this.onerror=null;this.src='./images/icon-192.png'">
+            <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="async" loading="eager" onerror="this.onerror=null;if(window.SHEETAL_LOGO_DATA_URI){this.src=window.SHEETAL_LOGO_DATA_URI;}else{this.src='./images/icon-192.png';}">
             <strong>SHEETAL BAKERY &amp; LIVE CAKE SHOP</strong>
         </a>
         <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel" onclick="toggleHeaderMenu()">
@@ -92,6 +92,10 @@
     </div>
 
     <nav id="menuPanel" class="premium-menu-panel" aria-label="Quick links" hidden>
+        <div class="menu-drawer-topbar">
+            <button type="button" class="menu-drawer-back" onclick="toggleHeaderMenu()" aria-label="Close menu">‹</button>
+            <span>Menu</span>
+        </div>
         <a class="menu-drawer-profile" href="#profile" data-menu-profile onclick="openProfileFromMenu(event)">
             <span class="menu-profile-avatar" data-menu-profile-avatar aria-hidden="true">S</span>
             <span class="menu-profile-copy">
@@ -145,6 +149,16 @@
             <a class="menu-contact-num" href="tel:+917874131575">📞 <span>7874131575</span></a>
             <a class="menu-contact-num" href="tel:+919723687308">📞 <span>9723687308</span></a>
         </div>
+        <div class="menu-drawer-contact-panel menu-drawer-details-panel" id="menuDetailsPanel" hidden>
+            <div class="menu-detail-row">
+                <strong>Opening Time</strong>
+                <span>8:00 AM – 10:00 PM (Open Daily)</span>
+            </div>
+            <div class="menu-detail-row">
+                <strong>FSSAI No.</strong>
+                <span>Verified Bakery (Displayed at Shop)</span>
+            </div>
+        </div>
         <div class="menu-drawer-social-bar" aria-label="Social and contact links">
             <a class="menu-social-icon-btn menu-social-whatsapp" href="https://wa.me/917874131575" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp">
                 <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-3.9Z"/><path d="M8.4 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4 0 .5l-.5.7c-.2.2-.2.4-.1.6.4.7 1 1.4 1.7 1.9.6.4 1.2.7 1.5.8.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.8.6-.6-.1-1.3-.3-2.2-.7-1.1-.5-2.1-1.4-2.9-2.3-.8-.9-1.3-1.9-1.5-2.7-.2-.7 0-1.6.4-2.1Z"/></svg>
@@ -157,6 +171,10 @@
             <button type="button" class="menu-social-icon-btn menu-social-contact" onclick="toggleMenuContact()" aria-expanded="false" aria-controls="menuContactPanel" title="Contact numbers">
                 <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-7-7l3-2-2-5Z"/></svg>
                 <span>Contact</span>
+            </button>
+            <button type="button" class="menu-social-icon-btn menu-social-details" onclick="toggleMenuDetails()" aria-expanded="false" aria-controls="menuDetailsPanel" title="Bakery details">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>
+                <span>Bakery Details</span>
             </button>
         </div>
     </nav>
@@ -692,7 +710,7 @@
 </section>
 
 <nav class="app-bottom-nav app-bottom-nav-compact" aria-label="Mobile navigation">
-    <a href="index.html#home" class="app-nav-item active" data-nav="home">
+    <a href="index.html#home" class="app-nav-item active" data-nav="home" onclick="goHomeFromNav(event)">
         <span class="app-nav-icon">
             <svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4.5A1.5 1.5 0 0 1 3 20v-9.5Z"/>
@@ -888,30 +906,47 @@
             <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5.3 0-9 2.6-9 6v2h18v-2c0-3.4-3.7-6-9-6z"/></svg>
         </div>
 
-        <p class="profile-kicker">YOUR DETAILS</p>
+        <p class="profile-kicker">
+            <svg class="profile-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-3V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v3H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a1 1 0 0 0-1-1ZM9 5h6v2H9V5Z"/></svg>
+            DELIVERY DETAILS
+        </p>
         <h2 id="profileTitle">Create Customer Profile</h2>
         <p class="profile-subtitle">Save your details for faster checkout.</p>
 
         <form id="customerProfileForm" class="customer-profile-form">
             <div class="form-group">
-                <label for="profileName">Full Name *</label>
+                <label for="profileName">
+                    <svg class="profile-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6"/></svg>
+                    Full Name *
+                </label>
                 <input type="text" id="profileName" maxlength="60" autocomplete="name" placeholder="Enter your name" required>
             </div>
 
             <div class="form-group">
-                <label for="profilePhone">Mobile Number *</label>
-                <input type="tel" id="profilePhone" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number" required>
+                <label for="profilePhone">
+                    <svg class="profile-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                    Mobile Number *
+                </label>
+                <input type="tel" id="profilePhone" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number (starts with 6-9)" required>
             </div>
 
             <div class="form-group">
-                <label for="profileAddress">Delivery Address *</label>
+                <label for="profileAddress">
+                    <svg class="profile-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    Delivery Address *
+                </label>
                 <textarea id="profileAddress" maxlength="300" autocomplete="street-address" placeholder="Enter complete delivery address" required></textarea>
             </div>
 
             <div class="form-group">
-                <label for="profilePincode">Pincode *</label>
+                <label for="profilePincode">
+                    <svg class="profile-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    Pincode *
+                </label>
                 <input type="text" id="profilePincode" maxlength="6" inputmode="numeric" autocomplete="postal-code" placeholder="394210" required>
             </div>
+
+            <p id="profileFormError" class="profile-form-error" role="alert" hidden></p>
 
             <button type="submit" class="profile-save-button">Save Profile</button>
         </form>
@@ -997,12 +1032,22 @@
       </div>
 
       <section class="checkout-section checkout-order-section">
-        <h3><span class="checkout-section-icon">▤</span> Order details</h3>
+        <h3>
+          <span class="checkout-section-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+          </span>
+          Order details
+        </h3>
         <div id="checkoutOrderItems" class="checkout-order-items"></div>
       </section>
 
       <section class="checkout-section checkout-shipping-section">
-        <h3><span class="checkout-section-icon">⌖</span> Shipping methods</h3>
+        <h3>
+          <span class="checkout-section-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          </span>
+          Shipping methods
+        </h3>
         <div class="checkout-method-switch">
           <label class="checkout-method-option">
             <input type="radio" name="orderType" value="Home Delivery" checked>
@@ -1016,7 +1061,12 @@
       </section>
 
       <section class="checkout-section checkout-payment-method">
-        <h3><span class="checkout-section-icon">₹</span> Payment</h3>
+        <h3>
+          <span class="checkout-section-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>
+          </span>
+          Payment
+        </h3>
         <label class="checkout-cod-option">
           <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
           <span class="checkout-cod-dot"></span>
@@ -1045,7 +1095,12 @@
     </div>
 
     <section class="checkout-section receipt-section">
-      <h3><span class="checkout-section-icon">▧</span> Receipt</h3>
+      <h3>
+        <span class="checkout-section-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        </span>
+        Receipt
+      </h3>
      <div class="review-receipt">
 
     <div class="receipt-row">
@@ -1058,7 +1113,7 @@
         <strong id="reviewDelivery">₹0</strong>
     </div>
 
-    <div class="receipt-row">
+    <div class="receipt-row" id="reviewDiscountRow" hidden>
         <span>Discount</span>
         <strong id="reviewDiscount">₹0</strong>
     </div>
@@ -1072,17 +1127,32 @@
     </section>
 
     <section class="checkout-section receipt-customer-section">
-      <h3><span class="checkout-section-icon">⌖</span> Delivery details</h3>
+      <h3>
+        <span class="checkout-section-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+        </span>
+        Delivery details
+      </h3>
       <div id="reviewCustomer" class="review-customer"></div>
     </section>
 
     <section class="checkout-section receipt-items-section">
-      <h3><span class="checkout-section-icon">▤</span> Order details</h3>
+      <h3>
+        <span class="checkout-section-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+        </span>
+        Order details
+      </h3>
       <div id="reviewItems" class="review-items"></div>
     </section>
 
     <section class="checkout-section receipt-payment-section">
-      <h3><span class="checkout-section-icon">₹</span> Payment</h3>
+      <h3>
+        <span class="checkout-section-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>
+        </span>
+        Payment
+      </h3>
       <div class="receipt-cod"><span class="receipt-cod-radio"></span><strong>Cash on Delivery</strong><small>Pay at the time of delivery / pickup.</small></div>
     </section>
 
@@ -1097,10 +1167,10 @@
     </section>
 
     <div class="checkout-sticky-action receipt-sticky-action">
-      <div class="confirm-slider" id="confirmOrderSlider" role="group" aria-label="Click or slide to confirm order">
+      <div class="confirm-slider" id="confirmOrderSlider" role="group" aria-label="Slide right to confirm order">
         <div class="confirm-slider-fill" id="confirmSliderFill" aria-hidden="true"></div>
-        <span class="confirm-slider-text" id="confirmSliderText">Click or Slide to Confirm</span>
-        <button type="button" id="placeOrderBtn" class="confirm-slider-thumb" aria-label="Slide right or click to confirm order">→</button>
+        <span class="confirm-slider-text" id="confirmSliderText">Slide to Confirm Order</span>
+        <button type="button" id="placeOrderBtn" class="confirm-slider-thumb" aria-label="Slide right to confirm order">→</button>
       </div>
     </div>
   </div>
@@ -1259,8 +1329,14 @@
 </section>
 
 <marquee>
-    THANKS FOR VISITING SHEETAL BAKERY & LIVE CAKE SHOP.
+    We appreciate your visit to Sheetal Bakery & Live Cake Shop.
 </marquee>
+<marquee>
+   ❤️Made with Love, Freshness & Happiness!
+   </marquee>
+   <marquee>
+    🏆 Serving Quality Cakes & Bakery Products Since 2015!
+    </marquee>
 
 <!-- =====================================================
      FOOTER

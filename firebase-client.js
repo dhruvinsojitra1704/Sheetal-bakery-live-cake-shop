@@ -24,7 +24,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const trackOrderCallable = httpsCallable(getFunctions(app), "trackOrder");
+const trackOrderCallable = httpsCallable(getFunctions(app, "us-central1"), "trackOrder");
 
 function normalizeImageUrl(rawUrl) {
   let url = String(rawUrl || "").trim();
