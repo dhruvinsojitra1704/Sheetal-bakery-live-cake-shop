@@ -21,13 +21,13 @@ const message = document.getElementById("trackOrderMessage");
 const result = document.getElementById("orderTrackingResult");
 
 const statusLabels = {
-    New: "ઓર્ડર મળ્યો",
-    Accepted: "ઓર્ડર કન્ફર્મ થયો",
-    Preparing: "ઓર્ડર તૈયાર થઈ રહ્યો છે",
-    Ready: "ઓર્ડર તૈયાર છે",
-    "Out for Delivery": "ઓર્ડર ડિલિવરી માટે નીકળ્યો છે",
-    Completed: "ઓર્ડર પૂર્ણ થયો",
-    Cancelled: "ઓર્ડર રદ થયો"
+    New: "Order Received",
+    Accepted: "Order Confirmed",
+    Preparing: "Preparing Your Order",
+    Ready: "Order Ready",
+    "Out for Delivery": "Out for Delivery",
+    Completed: "Order Completed",
+    Cancelled: "Order Cancelled"
 };
 
 const progressStatuses = ["New", "Accepted", "Preparing", "Ready", "Out for Delivery", "Completed"];
@@ -41,7 +41,7 @@ function formatDate(value) {
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-    return "છેલ્લું અપડેટ: " + new Intl.DateTimeFormat("gu-IN", {
+    return "Last updated: " + new Intl.DateTimeFormat("en-IN", {
         dateStyle: "medium",
         timeStyle: "short"
     }).format(date);
@@ -79,7 +79,7 @@ function renderOrder(order) {
     const cancelled = document.getElementById("trackedOrderCancelled");
     cancelled.hidden = status !== "Cancelled";
     cancelled.textContent = status === "Cancelled"
-        ? "આ order રદ થયો છે. વધુ માહિતી માટે bakeryનો સંપર્ક કરો."
+        ? "This order has been cancelled. Please contact the bakery for details."
         : "";
 
     if (status !== "Cancelled") {
@@ -92,7 +92,7 @@ function renderOrder(order) {
     items.replaceChildren();
     if (Array.isArray(order.items) && order.items.length) {
         const heading = document.createElement("strong");
-        heading.textContent = "ઓર્ડરની વસ્તુઓ";
+        heading.textContent = "Order Items";
         items.append(heading);
         order.items.forEach(function (product) {
             const line = document.createElement("div");
@@ -117,28 +117,28 @@ form.addEventListener("submit", async function (event) {
     const normalizedPhone = phone.replace(/\D/g, "").slice(-10);
 
     if (!/^SB[A-Z0-9]{6,20}$/.test(orderId)) {
-        showMessage("કૃપા કરીને સાચો Order ID દાખલ કરો (ઉદાહરણ: SB...).");
+        showMessage("Please enter a valid Order ID (e.g. SB...).");
         orderIdInput.focus();
         return;
     }
     if (normalizedPhone.length !== 10) {
-        showMessage("કૃપા કરીને 10 અંકનો સાચો mobile number દાખલ કરો.");
+        showMessage("Please enter a valid 10-digit mobile number.");
         phoneInput.focus();
         return;
     }
 
     submitButton.disabled = true;
-    submitButton.textContent = "તપાસી રહ્યા છીએ...";
+    submitButton.textContent = "Checking...";
     try {
         const response = await trackOrder({ orderId: orderId, phone: phone });
         if (!response.data || response.data.found !== true) {
-            showMessage("આ Order ID અને phone number મળતા નથી. વિગતો ચકાસીને ફરી પ્રયાસ કરો.");
+            showMessage("No order found matching this Order ID and mobile number. Please check your details and try again.");
             return;
         }
         renderOrder(response.data);
     } catch (error) {
         console.error("Order status lookup failed:", error);
-        showMessage("હાલ order status મેળવી શકાતી નથી. થોડા સમય પછી ફરી પ્રયાસ કરો અથવા WhatsApp પર સંપર્ક કરો.");
+        showMessage("Unable to fetch order status right now. Please try again later or contact us on WhatsApp.");
     } finally {
         submitButton.disabled = false;
         submitButton.textContent = "Check Order";

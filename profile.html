@@ -18,7 +18,7 @@
     <header class="premium-header">
         <div class="premium-header-top">
             <a href="index.html#home" class="premium-brand" aria-label="Sheetal Bakery home">
-                <img src="images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./images/icon-192.png'">
+                <img src="images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="async" loading="eager" onerror="this.onerror=null;this.src='./images/icon-192.png'">
                 <strong>SHEETAL BAKERY &amp; LIVE CAKE SHOP</strong>
             </a>
             <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel" onclick="toggleHeaderMenu()">
@@ -129,20 +129,29 @@
 
    <nav class="app-bottom-nav app-bottom-nav-compact" aria-label="Mobile navigation">
     <a href="index.html#home" class="app-nav-item" data-nav="home">
-        <span class="app-nav-icon">⌂</span>
+        <span class="app-nav-icon">
+            <svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4.5A1.5 1.5 0 0 1 3 20v-9.5Z"/>
+            </svg>
+        </span>
         <span>Home</span>
     </a>
 
     <a href="wishlist.html" class="app-nav-item" data-nav="wishlist">
-        <span class="app-nav-icon">♡</span>
+        <span class="app-nav-icon">
+            <svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20.4s-7-4.5-9.2-8.8C1.2 8.5 2.9 4.5 6.8 4.2c2.1-.2 4 .9 5.2 2.6 1.2-1.7 3.1-2.8 5.2-2.6 3.9.3 5.6 4.3 4 7.4C19 15.9 12 20.4 12 20.4Z"/>
+            </svg>
+        </span>
         <span>Wishlist</span>
     </a>
 
     <a href="index.html?openCart=1" class="app-nav-item" data-nav="cart" aria-label="Open cart">
         <span class="app-nav-icon app-cart-icon">
-            <svg class="bottom-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 3h2l2.2 10.1a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4l1.4-5.8H6.1"/>
-                <path d="M9 20a1.3 1.3 0 100-2.6A1.3 1.3 0 009 20zm8 0a1.3 1.3 0 100-2.6A1.3 1.3 0 0017 20z"/>
+            <svg class="bottom-cart-logo nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h2.2l1.9 9.5a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 7H6.2"/>
+                <circle cx="9.5" cy="19.5" r="1.5"/>
+                <circle cx="17.5" cy="19.5" r="1.5"/>
             </svg>
             <span id="bottomCartCount">0</span>
         </span>

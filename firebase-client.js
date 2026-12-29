@@ -1,6 +1,7 @@
 // SHEETAL BAKERY - Firebase public website connection
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
 
 import {
   getFirestore,
@@ -23,6 +24,28 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const trackOrderCallable = httpsCallable(getFunctions(app), "trackOrder");
+
+function normalizeImageUrl(rawUrl) {
+  let url = String(rawUrl || "").trim();
+  if (!url) return "";
+  if (url.startsWith("data:") || url.startsWith("blob:")) return url;
+
+  url = url.replace(/\\/g, "/");
+
+  const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
+  const driveIdMatch = url.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([^&#]+)/i);
+  const driveId = (driveFileMatch && driveFileMatch[1]) || (driveIdMatch && driveIdMatch[1]);
+  if (driveId) {
+    return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(driveId) + "&sz=w1000";
+  }
+
+  if (typeof window !== "undefined" && window.location && window.location.protocol === "https:" && /^http:\/\//i.test(url)) {
+    url = url.replace(/^http:\/\//i, "https://");
+  }
+
+  return url;
+}
 
 function normalizeProduct(id, data) {
   const sizePrices = data.prices || data.sz || {};
@@ -30,21 +53,20 @@ function normalizeProduct(id, data) {
     .map(Number)
     .find(n => Number.isFinite(n) && n > 0);
 
+  const normalizedImages = Array.from(new Set(
+    (Array.isArray(data.images) ? data.images : [])
+      .concat(data.image || data.img || [])
+      .map(normalizeImageUrl)
+      .filter(Boolean)
+  ));
+
   return {
     id: String(data.id || id),
     name: String(data.name || "Product"),
     category: String(data.category || data.cat || "Cakes"),
     description: String(data.description || data.desc || ""),
-    images: Array.from(new Set(
-      (Array.isArray(data.images) ? data.images : [])
-        .concat(data.image || data.img || [])
-        .map(value => String(value || "").trim())
-        .filter(Boolean)
-    )),
-    image: String(
-      (Array.isArray(data.images) && data.images.find(Boolean)) ||
-      data.image || data.img || ""
-    ),
+    images: normalizedImages,
+    image: normalizedImages[0] || "",
     price: Number(data.price || firstPrice || 0),
    hidden: data.hidden === true || data.avail === false || data.active === false,
     prices: sizePrices
@@ -103,8 +125,8 @@ async function saveOrder(order) {
       },
       body: JSON.stringify({
         orderId: orderRef.id,
-        title: "નવી Order મળી છે!",
-        body: "તમારી Bakery Website પર નવી Order આવી છે."
+        title: "New Order Received!",
+        body: "A new order has been placed on your bakery website."
       })
     });
 
@@ -129,8 +151,14 @@ async function saveCustomCake(details) {
   });
 }
 
+async function trackOrder(orderId, phone) {
+  const response = await trackOrderCallable({ orderId: orderId, phone: phone });
+  return response && response.data ? response.data : { found: false };
+}
+
 window.SheetalFirebase = {
   db,
   saveOrder,
-  saveCustomCake
+  saveCustomCake,
+  trackOrder
 };

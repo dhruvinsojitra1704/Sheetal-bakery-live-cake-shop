@@ -83,7 +83,7 @@
 <header class="premium-header">
     <div class="premium-header-top">
         <a href="#home" class="premium-brand" aria-label="Sheetal Bakery home">
-            <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./images/icon-192.png'">
+            <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="async" loading="eager" onerror="this.onerror=null;this.src='./images/icon-192.png'">
             <strong>SHEETAL BAKERY &amp; LIVE CAKE SHOP</strong>
         </a>
         <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel" onclick="toggleHeaderMenu()">
@@ -92,7 +92,7 @@
     </div>
 
     <nav id="menuPanel" class="premium-menu-panel" aria-label="Quick links" hidden>
-        <a class="menu-drawer-profile" href="profile.html" data-menu-profile>
+        <a class="menu-drawer-profile" href="#profile" data-menu-profile onclick="openProfileFromMenu(event)">
             <span class="menu-profile-avatar" data-menu-profile-avatar aria-hidden="true">S</span>
             <span class="menu-profile-copy">
                 <strong data-menu-profile-name>Welcome to Sheetal Bakery</strong>
@@ -100,32 +100,40 @@
             </span>
         </a>
         <div class="menu-drawer-links">
-            <a class="menu-order-link" href="profile.html">
-                <span class="menu-order-icon" aria-hidden="true">◎</span>
+            <a class="menu-order-link" href="#profile" onclick="openProfileFromMenu(event)">
+                <span class="menu-order-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6"/></svg>
+                </span>
                 <span>
                     <strong>PROFILE</strong>
                     <small>Manage your saved details</small>
                 </span>
                 <span class="menu-order-arrow" aria-hidden="true">›</span>
             </a>
-            <a class="menu-order-link" href="order-status.html">
-                <span class="menu-order-icon" aria-hidden="true">📦</span>
+            <a class="menu-order-link" href="#order-tracking" onclick="openOrderTrackingModal(); return false;">
+                <span class="menu-order-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8Z"/><path d="M3.3 8.2L12 13l8.7-4.8M12 13v9"/></svg>
+                </span>
                 <span>
                     <strong>ORDER TRACKING</strong>
-                    <small>Track your order status</small>
+                    <small>Track your order &amp; saved orders</small>
                 </span>
                 <span class="menu-order-arrow" aria-hidden="true">›</span>
             </a>
             <a class="menu-order-link" href="Cake%20Manual%201.pdf" target="_blank" rel="noopener" aria-label="Open Cake Manual">
-                <span class="menu-order-icon" aria-hidden="true">☰</span>
+                <span class="menu-order-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 1 2.5 1V5.5Z"/></svg>
+                </span>
                 <span>
                     <strong>CAKE MANUAL</strong>
                     <small>Browse our cake catalogue</small>
                 </span>
                 <span class="menu-order-arrow" aria-hidden="true">›</span>
             </a>
-            <a class="menu-order-link" href="custom-cake.html" aria-label="Open Cake Studio">
-                <span class="menu-order-icon" aria-hidden="true">✦</span>
+            <a class="menu-order-link" href="#cake-studio" onclick="openCakeStudioModal(); return false;" aria-label="Open Cake Studio">
+                <span class="menu-order-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/><path d="M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>
+                </span>
                 <span>
                     <strong>CAKE STUDIO</strong>
                     <small>Design a custom cake</small>
@@ -158,6 +166,13 @@
     <div class="premium-search" role="search">
         <span class="premium-search-icon" aria-hidden="true">⌕</span>
         <input type="text" id="heroSearchInput" placeholder="Cakes" aria-label="Search products" autocomplete="off">
+        <button type="button" class="premium-search-voice" id="productVoiceSearchButton" aria-label="Search products by voice" title="Voice search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+                <path d="M5 10a7 7 0 0 0 14 0"></path>
+                <path d="M12 17v4M8.5 21h7"></path>
+            </svg>
+        </button>
         <button type="button" class="premium-search-camera" id="productPhotoSearchButton" aria-label="Open camera to search products" aria-haspopup="dialog" aria-controls="photoCameraDialog photoSearchStatus" title="Open camera">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 7.5h3l1.5-2h5l1.5 2h3A2 2 0 0 1 20 9.5v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"></path>
@@ -211,7 +226,7 @@
                     Shop Now <span>→</span>
                 </button>
             </div>
-            <div class="offer-image"><img src="./images/home.jpeg" alt="Fresh celebration cake" width="740" height="493" decoding="sync" loading="eager" onerror="this.onerror=null;this.src='./images/icon-512.png'"></div>
+            <div class="offer-image"><img src="./images/home.jpeg" alt="Fresh celebration cake" width="740" height="493" decoding="async" loading="eager" onerror="this.onerror=null;this.src='./images/icon-512.png'"></div>
         </article>
         <article class="offer-slide">
             <div class="offer-copy">
@@ -257,75 +272,75 @@
         <h2>Categories</h2>
 
         <button class="category active" data-category="All" onclick="filterProducts('All', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>All Products</b>
         </button>
         <button class="category" data-category="Cakes" onclick="filterProducts('Cakes', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Cake</b>
         </button>
         <button class="category" data-category="Chocolates" onclick="filterProducts('Chocolates', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Chocolate</b>
         </button>
         <button class="category" data-category="Milk products" onclick="filterProducts('Milk products', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Milk products</b>
         </button>
         <button class="category" data-category="Namkeen" onclick="filterProducts('Namkeen', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Namkeen</b>
         </button>
         <button class="category" data-category="Snacks" onclick="filterProducts('Snacks', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Snacks</b>
         </button>
         <button class="category" data-category="Masala" onclick="filterProducts('Masala', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Masala</b>
         </button>
         <button class="category" data-category="Dry Fruits" onclick="filterProducts('Dry Fruits', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Dryfruits</b>
         </button>
         <button class="category" data-category="Biscuits" onclick="filterProducts('Biscuits', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Biscuits</b>
         </button>
         <button class="category" data-category="Nankhatai" onclick="filterProducts('Nankhatai', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Nankhatai</b>
         </button>
         <button class="category" data-category="Decoration" onclick="filterProducts('Decoration', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Decoration</b>
         </button>
         <button class="category" data-category="Cold Drinks" onclick="filterProducts('Cold Drinks', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Colddrink</b>
         </button>
         <button class="category" data-category="Ketchup" onclick="filterProducts('Ketchup', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Ketchup</b>
         </button>
         <button class="category" data-category="Bread" onclick="filterProducts('Bread', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Bread</b>
         </button>
         <button class="category" data-category="Toppings" onclick="filterProducts('Toppings', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Toppings</b>
         </button>
         <button class="category" data-category="Coffee" onclick="filterProducts('Coffee', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Coffee</b>
         </button>
         <button class="category" data-category="Bakery" onclick="filterProducts('Bakery', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Bakery product</b>
         </button>
         <button class="category" data-category="Grocery" onclick="filterProducts('Grocery', this)">
-            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="lazy"></span>
+            <span aria-hidden="true"><img class="category-image" src="images/home.jpeg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'"></span>
             <b>Grocery</b>
         </button>
 
@@ -489,7 +504,7 @@
     </div>
 
     <p class="photo-cake-info">
-        Custom Photo Cake પસંદ કર્યું છે, તેથી તમારો પોતાનો photo upload કરવો જરૂરી છે.
+        You selected Custom Photo Cake, so please upload your own photo below.
     </p>
 
     <!-- Customer Self Photo - REQUIRED -->
@@ -505,7 +520,7 @@
             accept="image/*"
         >
 
-        <small>તમારો photo અહીં upload કરો. Maximum 5 MB.</small>
+        <small>Upload your photo here. Maximum 5 MB.</small>
 
         <div id="customerPhotoPreview">
             
@@ -590,7 +605,7 @@
     >
 
     <div id="cakePhotoPreview"></div>
-    <small>Order confirm કરતાં WhatsApp સીધું bakeryના નંબર પર ખુલશે. Photo ત્યાં attach કરીને Send દબાવો.</small>
+    <small>Confirming the order will open WhatsApp directly to the bakery number. Please attach your photo there and press Send.</small>
 </div>
 
 
@@ -678,20 +693,29 @@
 
 <nav class="app-bottom-nav app-bottom-nav-compact" aria-label="Mobile navigation">
     <a href="index.html#home" class="app-nav-item active" data-nav="home">
-        <span class="app-nav-icon">⌂</span>
+        <span class="app-nav-icon">
+            <svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4.5A1.5 1.5 0 0 1 3 20v-9.5Z"/>
+            </svg>
+        </span>
         <span>Home</span>
     </a>
 
-    <a href="wishlist.html" class="app-nav-item" data-nav="wishlist">
-        <span class="app-nav-icon">♡</span>
+    <button type="button" class="app-nav-item" data-nav="wishlist" onclick="openWishlistModal()">
+        <span class="app-nav-icon">
+            <svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20.4s-7-4.5-9.2-8.8C1.2 8.5 2.9 4.5 6.8 4.2c2.1-.2 4 .9 5.2 2.6 1.2-1.7 3.1-2.8 5.2-2.6 3.9.3 5.6 4.3 4 7.4C19 15.9 12 20.4 12 20.4Z"/>
+            </svg>
+        </span>
         <span>Wishlist</span>
-    </a>
+    </button>
 
     <button type="button" class="app-nav-item" data-nav="cart" onclick="openCart()">
         <span class="app-nav-icon app-cart-icon">
-            <svg class="bottom-cart-logo" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 3h2l2.2 10.1a2 2 0 002 1.6h7.8a2 2 0 001.9-1.4l1.4-5.8H6.1"/>
-                <path d="M9 20a1.3 1.3 0 100-2.6A1.3 1.3 0 009 20zm8 0a1.3 1.3 0 100-2.6A1.3 1.3 0 0017 20z"/>
+            <svg class="bottom-cart-logo nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 3.5h2.4l2.2 10.2a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.7-1.3l1.6-6.3H6.1"/>
+                <circle cx="9.5" cy="19.5" r="1.5"/>
+                <circle cx="17.5" cy="19.5" r="1.5"/>
             </svg>
             <span id="bottomCartCount">0</span>
         </span>
@@ -825,7 +849,7 @@
     <div class="item-review-dialog">
         <button type="button" class="modal-close" aria-label="Close reviews" onclick="closeItemReviewModal()">×</button>
         <div class="item-review-header">
-            <img id="itemReviewImage" src="images/home.jpeg" alt="">
+            <img id="itemReviewImage" src="images/home.jpeg" alt="" decoding="async" onerror="this.onerror=null;this.src='./images/icon-192.png'">
             <div>
                 <small id="itemReviewSummary">No reviews yet</small>
                 <h2 id="itemReviewTitle">Item Reviews</h2>
@@ -842,6 +866,8 @@
                 <button type="button" data-star="5" aria-label="5 stars" class="active">★</button>
             </div>
             <input type="text" id="itemReviewName" maxlength="60" placeholder="Your name *" required>
+            <input type="tel" id="itemReviewPhone" maxlength="10" inputmode="numeric" placeholder="Mobile number (10 digits) *" required>
+            <p id="itemReviewError" class="item-review-error" role="alert" hidden></p>
             <div class="item-review-actions">
                 <button type="submit" class="item-review-submit">Submit Review</button>
                 <a class="item-review-google" href="https://maps.app.goo.gl/myKn36fq3SijcxV27" target="_blank" rel="noopener noreferrer">Google Reviews</a>
@@ -1144,8 +1170,9 @@
         <a
             id="trackOrderLink"
             class="track-order-success-link"
-            href="order-status.html">
-            ઓર્ડરની સ્થિતિ જુઓ
+            href="#order-tracking"
+            onclick="const oid = document.getElementById('orderId')?.textContent || ''; closeSuccess(); openOrderTrackingModal(oid); return false;">
+            Track Order Status
         </a>
 
 
@@ -1243,12 +1270,12 @@
 
     <div class="footer-item">
 
-     <a href="policy.html" class="policy-btn">
+     <a href="#policy" class="policy-btn" onclick="openPolicyModal(); return false;">
            Privacy Policy
      </a>
 
-     <a href="terms-conditions.html" class="conditions-btn">
-           Terms & Conditions
+     <a href="#policy" class="conditions-btn" onclick="openPolicyModal(); return false;">
+           Terms &amp; Conditions
      </a>
 
 </div>
@@ -1262,6 +1289,119 @@
 
 
 <!-- ================= END RETURN POLICY ================= -->
+
+<!-- =====================================================
+     MERGED VIEWS: WISHLIST, ORDER TRACKING, POLICY, CAKE STUDIO
+===================================================== -->
+
+<div class="modal-overlay" id="wishlistOverlay">
+  <div class="cart-modal spa-page-modal">
+    <div class="my-cart-header">
+      <button type="button" class="cart-back-button" onclick="closeWishlistModal()" aria-label="Back">←</button>
+      <h2>My Wishlist</h2>
+      <span style="width:40px"></span>
+    </div>
+    <div id="spaWishlistEmpty" class="wishlist-empty" hidden>
+      <div class="wishlist-empty-icon">♡</div>
+      <h2>Your wishlist is empty</h2>
+      <p>Tap the heart icon on any item to save it here.</p>
+      <button type="button" class="wishlist-browse-button" onclick="closeWishlistModal()">Browse Bakery</button>
+    </div>
+    <div id="spaWishlistGrid" class="wishlist-grid" style="padding:0 16px 24px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="orderTrackingOverlay">
+  <div class="cart-modal spa-page-modal">
+    <div class="my-cart-header">
+      <button type="button" class="cart-back-button" onclick="closeOrderTrackingModal()" aria-label="Back">←</button>
+      <h2>Order Tracking</h2>
+      <span style="width:40px"></span>
+    </div>
+    <div class="spa-modal-scroll" style="padding:0 16px 24px;overflow-y:auto;">
+      <section class="order-tracking-card" aria-labelledby="orderTrackingHeading">
+        <p class="order-tracking-kicker">ORDER STATUS</p>
+        <h3 id="orderTrackingHeading" style="margin:4px 0 6px;">Track Your Order</h3>
+        <p class="order-tracking-subtitle">Enter your Order ID and mobile number, or select from your saved orders below.</p>
+
+        <form id="trackOrderForm" class="order-tracking-form">
+          <div class="form-group">
+            <label for="trackOrderId">Order ID *</label>
+            <input type="text" id="trackOrderId" maxlength="32" autocomplete="off" placeholder="SB..." required>
+          </div>
+          <div class="form-group">
+            <label for="trackOrderPhone">Mobile Number *</label>
+            <input type="tel" id="trackOrderPhone" maxlength="15" inputmode="numeric" autocomplete="tel" placeholder="10 digit mobile number" required>
+          </div>
+          <button type="submit" id="trackOrderSubmit" class="order-tracking-submit">Check Order</button>
+        </form>
+
+        <p id="trackOrderMessage" class="order-tracking-message" role="alert" hidden></p>
+
+        <div id="orderTrackingResult" class="order-tracking-result" hidden>
+          <div class="order-tracking-summary">
+            <div>
+              <h3 id="trackedOrderHeading">Order</h3>
+              <p id="trackedOrderDate" class="order-tracking-date"></p>
+            </div>
+            <span id="trackedOrderStatus" class="order-tracking-badge"></span>
+          </div>
+          <p id="trackedOrderCancelled" class="order-tracking-cancelled" hidden></p>
+          <ol id="orderTrackingTimeline" class="order-tracking-timeline"></ol>
+          <div id="trackedOrderItems" class="order-tracking-items"></div>
+        </div>
+      </section>
+
+      <section class="saved-orders-section" id="savedOrdersSection" style="margin-top:16px;">
+        <h3 style="margin:0 0 10px;font-size:15px;color:#4f2814;">Your Saved Orders</h3>
+        <div id="savedOrdersList" class="saved-orders-list"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="policyOverlay">
+  <div class="cart-modal spa-page-modal">
+    <div class="my-cart-header">
+      <button type="button" class="cart-back-button" onclick="closePolicyModal()" aria-label="Back">←</button>
+      <h2>Return &amp; Privacy Policy</h2>
+      <span style="width:40px"></span>
+    </div>
+    <div class="spa-modal-scroll" style="padding:0 16px 28px;overflow-y:auto;">
+      <div class="policy-card" style="margin-bottom:12px;">
+        <div class="policy-card-icon">🍰</div>
+        <h2>Fresh Cakes &amp; Bakery Items</h2>
+        <p>Fresh cakes, bakery products and other perishable food items cannot normally be returned after delivery because of their freshness and food-safety requirements.</p>
+      </div>
+      <div class="policy-card" style="margin-bottom:12px;">
+        <div class="policy-card-icon">📦</div>
+        <h2>Wrong Item Received</h2>
+        <p>If you receive an item different from what you ordered, please contact us immediately. We will verify the order and arrange a suitable replacement or refund.</p>
+      </div>
+      <div class="policy-card" style="margin-bottom:12px;">
+        <div class="policy-card-icon">📸</div>
+        <h2>Proof of Issue</h2>
+        <p>For damaged, wrong or defective products, please provide clear photos or videos of the product and packaging within 24 hours.</p>
+      </div>
+      <div class="policy-card" style="margin-bottom:12px;">
+        <div class="policy-card-icon">💰</div>
+        <h2>Refund &amp; Privacy</h2>
+        <p>Your name, mobile number, and address are used only to process and deliver your bakery orders. We never sell your personal information.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cakeStudioOverlay">
+  <div class="cart-modal spa-page-modal" style="padding-top:0;">
+    <div class="my-cart-header" style="padding:12px 16px;">
+      <button type="button" class="cart-back-button" onclick="closeCakeStudioModal()" aria-label="Back">←</button>
+      <h2>Cake Studio</h2>
+      <span style="width:40px"></span>
+    </div>
+    <iframe id="cakeStudioFrame" title="Sheetal Bakery Cake Studio" style="width:100%;height:100%;border:0;flex:1;"></iframe>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1281,7 +1421,10 @@
     <img
       src="images/logo.jpeg"
       alt="Sheetal Bakery Logo"
-      class="sheetal-coming-logo">
+      class="sheetal-coming-logo"
+      loading="eager"
+      decoding="async"
+      onerror="this.onerror=null;this.src='./images/icon-192.png'">
 
     <h2>SHEETAL BAKERY</h2>
 

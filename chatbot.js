@@ -1,5 +1,5 @@
 (function addChatbotNavigationButton() {
-    const chatIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>';
+    const chatIcon = '<svg class="nav-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.5 0 9.5 3.6 9.5 8s-4 8-9.5 8c-1.4 0-2.7-.2-3.9-.7L3.5 20.5l1.2-4.1A7.4 7.4 0 0 1 2.5 11c0-4.4 4-8 9.5-8Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
 
     document.querySelectorAll(".app-bottom-nav").forEach(function (nav) {
         const cartItem = nav.querySelector('[data-nav="cart"]');
@@ -19,14 +19,20 @@
 function openSheetalComingSoon() {
   document.getElementById("sheetalComingSoon")
     ?.classList.add("active");
+  if (typeof window.setActiveBottomNav === "function") {
+    window.setActiveBottomNav("chatbot");
+  }
 }
 
 function closeSheetalComingSoon() {
   document.getElementById("sheetalComingSoon")
     ?.classList.remove("active");
+  if (typeof window.restoreActiveBottomNav === "function") {
+    window.restoreActiveBottomNav();
+  }
 }
 
-// Popup બહાર ક્લિક કરવાથી બંધ થશે
+// Clicking outside the popup closes it
 document.addEventListener("click", function(e) {
   const popup = document.getElementById("sheetalComingSoon");
 
