@@ -68,7 +68,11 @@ function normalizeProduct(id, data) {
     images: normalizedImages,
     image: normalizedImages[0] || "",
     price: Number(data.price || firstPrice || 0),
-   hidden: data.hidden === true || data.avail === false || data.active === false,
+    hidden: data.hidden === true || data.active === false,
+    // Unavailable products stay visible, with Add to Cart disabled.
+    available: ![data.available, data.avail, data.isAvailable, data.inStock, data.availability]
+      .some(v => ["false", "0", "no", "unavailable", "not available", "out of stock"]
+        .includes(String(v).trim().toLowerCase())),
     prices: sizePrices
   };
 }

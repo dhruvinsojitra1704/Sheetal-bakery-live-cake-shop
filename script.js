@@ -22,9 +22,25 @@ let photoSearchModelPromise = null;
 
 // Receives live product updates from firebase-client.js without replacing
 // the existing cart, checkout, filters, or product-card implementation.
+// Admin data may store availability as a boolean, a string or a number,
+// possibly under a different field name. Convert it to one boolean.
+function isProductAvailable(product) {
+    const offValues = ["false", "0", "no", "unavailable", "not available", "notavailable", "out of stock"];
+    return ![product.available, product.isAvailable, product.inStock, product.availability]
+        .some(function (value) {
+            return value !== undefined && value !== null &&
+                offValues.includes(String(value).trim().toLowerCase());
+        });
+}
+
 window.setSheetalLiveProducts = function (nextProducts) {
     if (!Array.isArray(nextProducts)) return;
-    products = nextProducts;
+    products = nextProducts.map(function (product) {
+        return { ...product, available: isProductAvailable(product) };
+    });
+    console.log("Live products received:", products.map(function (p) {
+        return p.name + " = " + (p.available ? "Available" : "Unavailable");
+    }));
     cart = cart.map(function (item) {
         const liveProduct = products.find(function (product) {
             return String(product.id) === String(item.productId);
@@ -4856,6 +4872,10 @@ function renderSpaWishlist() {
 function addProductDirectlyToCart(productId, triggerBtn) {
     const product = products.find(function (p) { return String(p.id) === String(productId); });
     if (!product) return;
+    if (product.available === false) {
+        alert("This product is currently unavailable.");
+        return;
+    }
 
     const cartId = `${product.id}-Medium`;
     const existing = cart.find(function (item) { return item.cartId === cartId; });
