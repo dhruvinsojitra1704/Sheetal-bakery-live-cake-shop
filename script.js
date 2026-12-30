@@ -826,6 +826,11 @@ let customCakePaymentDetails = null;
 
 window.setSheetalDeliverySettings = function (settings) {
     if (!settings || typeof settings !== "object") return;
+    window.sheetalBakerySettings = settings;
+
+    if (typeof renderBakeryDetailsModal === "function") {
+        renderBakeryDetailsModal();
+    }
 
     const rawCharge = settings.deliveryCharge
         ?? settings.delivery_charge
@@ -958,8 +963,27 @@ function setupCustomerProfile() {
         if (checkoutPincode) checkoutPincode.value = pincode;
 
         if (typeof updateMenuProfileHeader === "function") updateMenuProfileHeader();
+        const delBtn = document.getElementById("deleteProfileBtn");
+        if (delBtn) delBtn.hidden = false;
         closeCustomerProfile();
     });
+}
+
+function deleteCustomerProfile() {
+    try {
+        localStorage.removeItem("sheetalBakeryCustomerProfile");
+    } catch (e) { /* ignore */ }
+
+    ["profileName", "profilePhone", "profileAddress", "profilePincode",
+     "customerName", "customerPhone", "customerAddress", "customerPincode"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+
+    const delBtn = document.getElementById("deleteProfileBtn");
+    if (delBtn) delBtn.hidden = true;
+    if (typeof updateMenuProfileHeader === "function") updateMenuProfileHeader();
+    closeCustomerProfile();
 }
 
 function getWishlist() {
@@ -968,6 +992,19 @@ function getWishlist() {
         return Array.isArray(saved) ? saved.map(String) : [];
     } catch (error) {
         return [];
+    }
+}
+
+function updateWishlistCount() {
+    const count = getWishlist().length;
+    const navBadge = document.getElementById("bottomWishlistCount");
+    const headerBadge = document.getElementById("wishlistHeaderCount");
+    if (navBadge) {
+        navBadge.textContent = count;
+        navBadge.hidden = count === 0;
+    }
+    if (headerBadge) {
+        headerBadge.textContent = count;
     }
 }
 
@@ -985,6 +1022,7 @@ function toggleWishlist(productId, button) {
     }
 
     localStorage.setItem("sheetalBakeryWishlist", JSON.stringify(wishlist));
+    updateWishlistCount();
 
     if (button) {
         button.classList.toggle("active", wishlist.includes(id));
@@ -1009,6 +1047,7 @@ document.addEventListener("DOMContentLoaded", function () {
     installProductSliderStyles();
 
     renderProducts();
+    updateWishlistCount();
 
     updateCartUI();
 
@@ -1458,20 +1497,29 @@ function filterProducts(category, button) {
    SEARCH
 ===================================================== */
 
+let offerSliderTimer = null;
+let offerSliderVisibilityBound = false;
+
 function setupOfferSlider() {
     const slides = Array.from(document.querySelectorAll(".offer-slide"));
     const dots = Array.from(document.querySelectorAll(".offer-dots button"));
+    if (offerSliderTimer) {
+        clearInterval(offerSliderTimer);
+        offerSliderTimer = null;
+    }
     if (slides.length === 0) return;
 
     let activeIndex = 0;
-    let timer = null;
 
     function showSlide(index) {
-        activeIndex = (index + slides.length) % slides.length;
-        slides.forEach(function (slide, slideIndex) {
+        const currentSlides = Array.from(document.querySelectorAll(".offer-slide"));
+        const currentDots = Array.from(document.querySelectorAll(".offer-dots button"));
+        if (!currentSlides.length) return;
+        activeIndex = (index + currentSlides.length) % currentSlides.length;
+        currentSlides.forEach(function (slide, slideIndex) {
             slide.classList.toggle("active", slideIndex === activeIndex);
         });
-        dots.forEach(function (dot, dotIndex) {
+        currentDots.forEach(function (dot, dotIndex) {
             dot.classList.toggle("active", dotIndex === activeIndex);
         });
     }
@@ -1484,20 +1532,95 @@ function setupOfferSlider() {
 
     showSlide(0);
 
-    timer = setInterval(function () {
-        showSlide(activeIndex + 1);
-    }, 8000);
+    if (slides.length > 1) {
+        offerSliderTimer = setInterval(function () {
+            showSlide(activeIndex + 1);
+        }, 8000);
+    }
 
-    document.addEventListener("visibilitychange", function () {
-        if (document.hidden && timer) {
-            clearInterval(timer);
-            timer = null;
-        } else if (!document.hidden && !timer) {
-            timer = setInterval(function () {
-                showSlide(activeIndex + 1);
-            }, 4500);
+    if (!offerSliderVisibilityBound) {
+        offerSliderVisibilityBound = true;
+        document.addEventListener("visibilitychange", function () {
+            const slideCount = document.querySelectorAll(".offer-slide").length;
+            if (document.hidden && offerSliderTimer) {
+                clearInterval(offerSliderTimer);
+                offerSliderTimer = null;
+            } else if (!document.hidden && !offerSliderTimer && slideCount > 1) {
+                offerSliderTimer = setInterval(function () {
+                    showSlide(activeIndex + 1);
+                }, 4500);
+            }
+        });
+    }
+}
+
+window.handleHeroSlideAction = function (btnLink) {
+    const link = String(btnLink || "").trim();
+    if (!link) {
+        document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+        return;
+    }
+    if (link.startsWith("#")) {
+        const targetId = link.slice(1);
+        const catMatch = document.querySelector(`.category[data-category="${CSS.escape(targetId)}"]`)
+            || Array.from(document.querySelectorAll(".category")).find(el => (el.dataset.category || "").toLowerCase() === targetId.toLowerCase());
+        if (catMatch && typeof filterProducts === "function") {
+            filterProducts(catMatch.dataset.category, catMatch);
+            catMatch.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            return;
         }
-    });
+        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+        return;
+    }
+    if (/^https?:\/\//i.test(link)) {
+        window.open(link, "_blank", "noopener,noreferrer");
+    }
+};
+
+window.setSheetalHeroSlides = function (slides) {
+    if (!Array.isArray(slides)) return;
+    const track = document.getElementById("offerTrack");
+    const dotsEl = document.getElementById("offerDots");
+    if (!track || !dotsEl) return;
+
+    const activeSlides = slides.filter(s => s && s.visible !== false && (s.title || s.image));
+    if (!activeSlides.length) return;
+
+    track.innerHTML = activeSlides.map((s, idx) => {
+        const align = ["left", "center", "right"].includes(s.align) ? s.align : "left";
+        const bgStyle = s.bgColor ? `background:${escapeHtml(String(s.bgColor))};` : "";
+        const textStyle = s.textColor ? `color:${escapeHtml(String(s.textColor))};` : "";
+        const titleSize = s.fontSize ? `font-size:${escapeHtml(String(s.fontSize))};` : "";
+        const titleWeight = s.bold === false ? "font-weight:500;" : "font-weight:800;";
+        const btnHtml = s.btnText
+            ? `<button type="button" onclick="window.handleHeroSlideAction(${escapeHtml(JSON.stringify(String(s.btnLink || "")))})">${escapeHtml(String(s.btnText))} <span>→</span></button>`
+            : "";
+        const mediaHtml = s.image
+            ? `<div class="offer-image"><img src="${escapeHtml(String(s.image))}" alt="${escapeHtml(String(s.title || "Offer"))}" decoding="async"></div>`
+            : (s.emoji ? `<div class="offer-image offer-emoji" aria-hidden="true">${escapeHtml(String(s.emoji))}</div>` : "");
+        return `
+            <article class="offer-slide ${idx === 0 ? "active" : ""}" style="${bgStyle}${textStyle}">
+                <div class="offer-copy" style="text-align:${align};${textStyle}">
+                    ${s.badge ? `<small style="${textStyle}">${escapeHtml(String(s.badge))}</small>` : ""}
+                    ${s.title ? `<h2 style="${textStyle}${titleSize}${titleWeight}">${escapeHtml(String(s.title))}</h2>` : ""}
+                    ${s.subtitle ? `<p style="margin:6px 0 12px;opacity:.92;${textStyle}">${escapeHtml(String(s.subtitle))}</p>` : ""}
+                    ${btnHtml}
+                </div>
+                ${mediaHtml}
+            </article>
+        `;
+    }).join("");
+
+    dotsEl.innerHTML = activeSlides.map((_, idx) =>
+        `<button type="button" class="${idx === 0 ? "active" : ""}" aria-label="Slide ${idx + 1}"></button>`
+    ).join("");
+
+    setupOfferSlider();
+};
+
+if (window.SHEETAL_HERO_SLIDES_PENDING) {
+    window.setSheetalHeroSlides(window.SHEETAL_HERO_SLIDES_PENDING);
+    delete window.SHEETAL_HERO_SLIDES_PENDING;
 }
 
 function setupVoiceSearch(heroInput, input) {
@@ -3026,6 +3149,10 @@ function continueToReview() {
         .getElementById("reviewOverlay")
         .classList.add("active");
 
+    if (typeof window.resetConfirmSlider === "function") {
+        window.resetConfirmSlider();
+    }
+
 }
 
 
@@ -3616,7 +3743,116 @@ function setupCustomCakeForm() {
 }
 
 
-function sendCustomCakeOrder() {
+function readFileAsDataUrlForPdf(file) {
+    return new Promise(function (resolve) {
+        if (!file) { resolve(null); return; }
+        const reader = new FileReader();
+        reader.onload = function () {
+            const img = new Image();
+            img.onload = function () {
+                const canvas = document.createElement("canvas");
+                const maxSide = 700;
+                const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+                canvas.width = Math.max(1, Math.round(img.width * scale));
+                canvas.height = Math.max(1, Math.round(img.height * scale));
+                const ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", 0.85));
+            };
+            img.onerror = function () { resolve(null); };
+            img.src = reader.result;
+        };
+        reader.onerror = function () { resolve(null); };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function generateCustomCakeBillPdf(details, customerPhoto, referencePhoto) {
+    if (!window.jspdf || !window.jspdf.jsPDF) return null;
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+    const [logoData, custPhotoData, refPhotoData] = await Promise.all([
+        loadPdfImageData("./images/logo.jpeg"),
+        readFileAsDataUrlForPdf(customerPhoto),
+        readFileAsDataUrlForPdf(referencePhoto)
+    ]);
+
+    pdf.setFillColor(255, 248, 238);
+    pdf.rect(0, 0, 210, 52, "F");
+    pdf.setFillColor(153, 42, 43);
+    pdf.rect(0, 48, 210, 6, "F");
+
+    if (logoData) {
+        pdf.addImage(logoData, "JPEG", 12, 6, 36, 36);
+    }
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setTextColor(153, 42, 43);
+    pdf.setFontSize(22);
+    pdf.text("SHEETAL BAKERY & LIVE CAKE SHOP", 54, 21);
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(11);
+    pdf.setTextColor(83, 55, 40);
+    pdf.text("Custom Cake Order Bill", 54, 30);
+    pdf.text(`Date: ${new Date().toLocaleString("en-IN")}`, 54, 38);
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setTextColor(55, 39, 28);
+    pdf.setFontSize(13);
+    pdf.text("Customer & Cake Details", 14, 66);
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(11);
+    const lines = [
+        `Customer Name: ${details.name}`,
+        `Mobile Number: ${details.phone}`,
+        `Cake Flavour: ${details.flavour}`,
+        `Cake Size: ${details.size}`,
+        `Required Date: ${details.formattedDate}`,
+        `Required Time: ${details.formattedTime}`,
+        `Payment Method: ${details.paymentMethod}`,
+        `Message / Design: ${details.message}`
+    ];
+
+    let y = 76;
+    lines.forEach(function (line) {
+        const wrapped = pdf.splitTextToSize(line, 180);
+        pdf.text(wrapped, 14, y);
+        y += wrapped.length * 7;
+    });
+
+    y += 6;
+    if (refPhotoData || custPhotoData) {
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(12);
+        pdf.text("Uploaded Cake / Customer Photos", 14, y);
+        y += 6;
+
+        let x = 14;
+        if (refPhotoData) {
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(10);
+            pdf.text("Reference Cake Photo", x, y + 4);
+            pdf.addImage(refPhotoData, "JPEG", x, y + 7, 82, 82);
+            x += 94;
+        }
+        if (custPhotoData) {
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(10);
+            pdf.text("Customer Photo", x, y + 4);
+            pdf.addImage(custPhotoData, "JPEG", x, y + 7, 82, 82);
+        }
+    }
+
+    const fileName = `Sheetal-Custom-Cake-${Date.now()}.pdf`;
+    pdf.save(fileName);
+    return fileName;
+}
+
+async function sendCustomCakeOrder() {
 
     const name = document.getElementById("customName")?.value.trim() || "";
     const phone = document.getElementById("customPhone")?.value.trim() || "";
@@ -3689,11 +3925,13 @@ function sendCustomCakeOrder() {
         referencePhotoName: referencePhoto?.name || ""
     };
 
-    // Save the custom cake request to Firestore; photos are still attached in WhatsApp.
+    // Save the custom cake request to Firestore; photos are embedded in the generated bill.
     if (window.SheetalFirebase?.saveCustomCake) {
         window.SheetalFirebase.saveCustomCake(customCakePaymentDetails)
             .catch(error => console.error("Firestore custom cake save failed:", error));
     }
+
+    await generateCustomCakeBillPdf(customCakePaymentDetails, customerPhoto, referencePhoto);
 
     const whatsappMessage = createCustomCakeWhatsAppMessage(
         customCakePaymentDetails,
@@ -4907,6 +5145,8 @@ function openProfileFromMenu(event) {
     }
     try {
         const saved = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
+        const delBtn = document.getElementById("deleteProfileBtn");
+        if (delBtn) delBtn.hidden = !(saved && saved.name && saved.phone);
         if (saved) {
             const pName = document.getElementById("profileName");
             const pPhone = document.getElementById("profilePhone");
@@ -4933,6 +5173,7 @@ function closeAllSpaOverlays(exceptId) {
         "orderTrackingOverlay",
         "policyOverlay",
         "cakeStudioOverlay",
+        "bakeryDetailsOverlay",
         "profileOverlay",
         "productModal",
         "itemReviewModal",
@@ -4979,6 +5220,7 @@ function renderSpaWishlist() {
     const empty = document.getElementById("spaWishlistEmpty");
     if (!grid || !empty) return;
 
+    updateWishlistCount();
     const wishlistIds = typeof getWishlist === "function" ? getWishlist() : [];
     const wishedProducts = products.filter(function (product) {
         return wishlistIds.includes(String(product.id));
@@ -5071,6 +5313,41 @@ function openCakeStudioModal() {
 
 function closeCakeStudioModal() {
     document.getElementById("cakeStudioOverlay")?.classList.remove("active");
+}
+
+function openBakeryDetailsModal() {
+    const panel = document.getElementById("menuPanel");
+    if (panel && !panel.hidden && typeof window.toggleHeaderMenu === "function") {
+        window.toggleHeaderMenu();
+    }
+    closeAllSpaOverlays("bakeryDetailsOverlay");
+    renderBakeryDetailsModal();
+    document.getElementById("bakeryDetailsOverlay")?.classList.add("active");
+}
+
+function closeBakeryDetailsModal() {
+    document.getElementById("bakeryDetailsOverlay")?.classList.remove("active");
+}
+
+function renderBakeryDetailsModal() {
+    const infoEl = document.getElementById("bakeryDetailsInfo");
+    const settings = window.sheetalBakerySettings || {};
+
+    if (infoEl) {
+        const openTime = settings.hours || settings.openingTime || settings.openingHours || "8:00 AM – 10:00 PM (Open Daily)";
+        const fssai = settings.fssai || settings.fssaiNumber || "Verified Bakery (Displayed at Shop)";
+        const trademark = settings.trademark || settings.trademarkNumber || "Registered Trademark";
+        const showPureVeg = settings.pureVeg !== false;
+        const pureVegLabel = settings.pureVegLabel || "100% Pure Veg";
+        const vegIcon = `<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:middle;margin-right:6px;flex-shrink:0"><rect x="1" y="1" width="18" height="18" rx="3" fill="#fff" stroke="#16794b" stroke-width="2"/><circle cx="10" cy="10" r="5" fill="#16794b"/></svg>`;
+        const tmIcon = `<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#f2e7de;color:#7b351f;font-size:11px;font-weight:800;margin-right:6px;vertical-align:middle">®</span>`;
+        infoEl.innerHTML = `
+            <div class="bakery-info-item"><strong>Opening Time</strong><span>${escapeHtml(String(openTime))}</span></div>
+            <div class="bakery-info-item"><strong>FSSAI Number</strong><span>${escapeHtml(String(fssai))}</span></div>
+            <div class="bakery-info-item"><strong>Registered Trademark</strong><span style="display:inline-flex;align-items:center">${tmIcon}${escapeHtml(String(trademark))}</span></div>
+            ${showPureVeg ? `<div class="bakery-info-item"><strong>Pure Veg</strong><span style="display:inline-flex;align-items:center;color:#16794b;font-weight:700">${vegIcon}${escapeHtml(String(pureVegLabel))}</span></div>` : ""}
+        `;
+    }
 }
 
 function openOrderTrackingModal(prefillOrderId) {

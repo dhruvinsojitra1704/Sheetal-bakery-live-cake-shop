@@ -105,6 +105,17 @@ onSnapshot(doc(db, "settings", "general"), snapshot => {
   }
 }, error => console.error("Sheetal delivery settings sync error:", error));
 
+onSnapshot(doc(db, "settings", "hero"), snapshot => {
+  if (!snapshot.exists()) return;
+  const slides = Array.isArray(snapshot.data()?.slides) ? snapshot.data().slides : [];
+
+  if (typeof window.setSheetalHeroSlides === "function") {
+    window.setSheetalHeroSlides(slides);
+  } else {
+    window.SHEETAL_HERO_SLIDES_PENDING = slides;
+  }
+}, error => console.error("Sheetal hero slides sync error:", error));
+
 
 // Cloudflare Worker URL
 const ORDER_NOTIFY_WORKER_URL =

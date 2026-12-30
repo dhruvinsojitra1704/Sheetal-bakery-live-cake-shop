@@ -14598,36 +14598,50 @@ body.menu-drawer-open .menu-btn {
     text-overflow: ellipsis;
 }
 
+#confirmOrderSlider #placeOrderBtn,
 .confirm-slider-thumb {
-    position: absolute;
-    left: 5px;
-    top: 5px;
-    z-index: 3;
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    border: 0;
+    position: absolute !important;
+    left: 5px !important;
+    top: 5px !important;
+    z-index: 3 !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
     border-radius: 50% !important;
-    background: #fff9f4;
-    color: #8b4b20;
-    font-size: 22px;
-    font-weight: 800;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+    background: #fff9f4 !important;
+    color: #8b4b20 !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24) !important;
     cursor: grab;
     touch-action: none;
 }
 
+#confirmOrderSlider #placeOrderBtn:hover,
+#confirmOrderSlider #placeOrderBtn:active,
 .confirm-slider-thumb:active {
     cursor: grabbing;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24) !important;
 }
 
+.confirm-slider.is-confirmed #placeOrderBtn,
 .confirm-slider.is-confirmed .confirm-slider-thumb {
-    background: #fff;
-    color: #1b7f46;
+    background: #fff !important;
+    color: #1b7f46 !important;
+}
+
+#checkoutOverlay .checkout-fields-grid label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .confirm-slider {
@@ -14671,69 +14685,80 @@ body.menu-drawer-open .menu-btn {
     font-weight: 600;
 }
 
-/* Aesthetic, Smooth & Professional Header & Bottom Nav Animation */
-@keyframes aestheticAmbientFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-}
-
-@keyframes aestheticHeaderEnter {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes aestheticNavEnter {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+/* Cake Studio Header & Bottom Nav Animation Parity */
+@keyframes cakeStudioHeaderEnter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cakeStudioLogoEnter { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes cakeStudioControlEnter { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes cakeStudioMenuWave { from { opacity: 0.55; transform: scale(0.96); } to { opacity: 0; transform: scale(1.24); } }
+@keyframes cakeStudioHeaderAccentSweep { from { background-position: 100% 100%; } to { background-position: 0 100%; } }
 
 .premium-header {
     background: linear-gradient(105deg, #4f2814 0%, #7d4524 38%, #c99563 72%, #f1dcc4 100%) !important;
-    background-size: 140% 100% !important;
-    border-bottom: 1.5px solid rgba(232, 195, 158, 0.72) !important;
-    box-shadow: 0 6px 20px rgba(72, 38, 18, 0.18) !important;
-    animation: aestheticHeaderEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both, aestheticAmbientFlow 14s ease-in-out infinite !important;
+    background-size: 160% 100% !important;
+    border-bottom: 2px solid rgba(232, 195, 158, 0.78) !important;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.22) !important;
+    animation: cakeStudioHeaderEnter 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both, headerTwoToneFlow 10s ease-in-out infinite !important;
 }
 
-.premium-header::before,
-.premium-header::after {
+.premium-header::before {
     display: none !important;
-    animation: none !important;
+}
+
+.premium-header::after {
+    display: block !important;
+    position: absolute;
+    inset: 0 !important;
+    height: auto !important;
+    border-radius: inherit !important;
+    background: linear-gradient(90deg, transparent 42%, rgba(232, 195, 158, 0.45) 47%, #fff5df 50%, rgba(232, 195, 158, 0.45) 53%, transparent 58%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 220% 2px !important;
+    background-position: 100% 100% !important;
+    content: "";
+    pointer-events: none;
+    animation: cakeStudioHeaderAccentSweep 5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate !important;
 }
 
 .premium-brand img {
-    animation: none !important;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
-}
-
-.premium-brand:hover img {
-    transform: scale(1.04);
+    animation: cakeStudioLogoEnter 560ms 80ms cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
 }
 
 .menu-btn {
-    animation: none !important;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
+    animation: cakeStudioControlEnter 440ms 120ms cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
 }
 
 .menu-btn::after {
-    display: none !important;
-    animation: none !important;
+    display: block !important;
+    animation: cakeStudioMenuWave 2.8s 700ms ease-out infinite !important;
 }
 
 .app-bottom-nav,
 .app-bottom-nav-compact,
 .profile-bottom-nav {
     background: linear-gradient(105deg, #4f2814 0%, #7d4524 38%, #c99563 72%, #f1dcc4 100%) !important;
-    background-size: 140% 100% !important;
-    border-top: 1.5px solid rgba(232, 195, 158, 0.72) !important;
-    box-shadow: 0 -6px 20px rgba(72, 38, 18, 0.18) !important;
-    animation: aestheticNavEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both, aestheticAmbientFlow 14s ease-in-out infinite !important;
+    background-size: 160% 100% !important;
+    border-top: 2px solid rgba(232, 195, 158, 0.78) !important;
+    box-shadow: 0 -8px 22px rgba(72, 38, 18, 0.22) !important;
+    animation: cakeStudioHeaderEnter 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both, headerTwoToneFlow 10s ease-in-out infinite !important;
 }
 
-.app-bottom-nav::before,
+.app-bottom-nav::before {
+    display: block !important;
+    position: absolute;
+    inset: 0 !important;
+    height: auto !important;
+    border-radius: inherit !important;
+    background: linear-gradient(90deg, transparent 42%, rgba(232, 195, 158, 0.45) 47%, #fff5df 50%, rgba(232, 195, 158, 0.45) 53%, transparent 58%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 220% 2px !important;
+    background-position: 100% 0 !important;
+    content: "";
+    pointer-events: none;
+    animation: cakeStudioHeaderAccentSweep 5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate !important;
+}
+
 .app-bottom-nav::after {
     display: none !important;
-    animation: none !important;
 }
 
 /* 15% Blur on Unavailable Products */
@@ -15041,14 +15066,19 @@ body.menu-drawer-open .menu-btn {
 }
 
 .spa-page-modal .my-cart-header {
+    width: calc(100% - 24px) !important;
+    max-width: 936px;
+    margin: 6px auto 0 !important;
+    padding: 10px 14px !important;
+    border-radius: 18px !important;
     background: linear-gradient(105deg, #4f2814 0%, #7d4524 55%, #a35a2b 100%) !important;
-    border-bottom: 1.5px solid rgba(232, 195, 158, 0.55) !important;
-    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.18);
+    border: 1px solid rgba(232, 195, 158, 0.48) !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.2);
 }
 
 .spa-page-modal .my-cart-header h2 {
     font-family: Georgia, serif;
-    font-size: 20px;
+    font-size: 19px;
     color: #fffaf3 !important;
     text-shadow: 0 1px 4px rgba(45, 20, 10, 0.35);
 }
@@ -15178,69 +15208,80 @@ body {
     font-weight: 600;
 }
 
-/* Aesthetic, Smooth & Professional Header & Bottom Nav Animation */
-@keyframes aestheticAmbientFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-}
-
-@keyframes aestheticHeaderEnter {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes aestheticNavEnter {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+/* Cake Studio Header & Bottom Nav Animation Parity */
+@keyframes cakeStudioHeaderEnter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cakeStudioLogoEnter { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes cakeStudioControlEnter { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes cakeStudioMenuWave { from { opacity: 0.55; transform: scale(0.96); } to { opacity: 0; transform: scale(1.24); } }
+@keyframes cakeStudioHeaderAccentSweep { from { background-position: 100% 100%; } to { background-position: 0 100%; } }
 
 .premium-header {
     background: linear-gradient(105deg, #4f2814 0%, #7d4524 38%, #c99563 72%, #f1dcc4 100%) !important;
-    background-size: 140% 100% !important;
-    border-bottom: 1.5px solid rgba(232, 195, 158, 0.72) !important;
-    box-shadow: 0 6px 20px rgba(72, 38, 18, 0.18) !important;
-    animation: aestheticHeaderEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both, aestheticAmbientFlow 14s ease-in-out infinite !important;
+    background-size: 160% 100% !important;
+    border-bottom: 2px solid rgba(232, 195, 158, 0.78) !important;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.22) !important;
+    animation: cakeStudioHeaderEnter 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both, headerTwoToneFlow 10s ease-in-out infinite !important;
 }
 
-.premium-header::before,
-.premium-header::after {
+.premium-header::before {
     display: none !important;
-    animation: none !important;
+}
+
+.premium-header::after {
+    display: block !important;
+    position: absolute;
+    inset: 0 !important;
+    height: auto !important;
+    border-radius: inherit !important;
+    background: linear-gradient(90deg, transparent 42%, rgba(232, 195, 158, 0.45) 47%, #fff5df 50%, rgba(232, 195, 158, 0.45) 53%, transparent 58%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 220% 2px !important;
+    background-position: 100% 100% !important;
+    content: "";
+    pointer-events: none;
+    animation: cakeStudioHeaderAccentSweep 5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate !important;
 }
 
 .premium-brand img {
-    animation: none !important;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
-}
-
-.premium-brand:hover img {
-    transform: scale(1.04);
+    animation: cakeStudioLogoEnter 560ms 80ms cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
 }
 
 .menu-btn {
-    animation: none !important;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
+    animation: cakeStudioControlEnter 440ms 120ms cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
 }
 
 .menu-btn::after {
-    display: none !important;
-    animation: none !important;
+    display: block !important;
+    animation: cakeStudioMenuWave 2.8s 700ms ease-out infinite !important;
 }
 
 .app-bottom-nav,
 .app-bottom-nav-compact,
 .profile-bottom-nav {
     background: linear-gradient(105deg, #4f2814 0%, #7d4524 38%, #c99563 72%, #f1dcc4 100%) !important;
-    background-size: 140% 100% !important;
-    border-top: 1.5px solid rgba(232, 195, 158, 0.72) !important;
-    box-shadow: 0 -6px 20px rgba(72, 38, 18, 0.18) !important;
-    animation: aestheticNavEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) both, aestheticAmbientFlow 14s ease-in-out infinite !important;
+    background-size: 160% 100% !important;
+    border-top: 2px solid rgba(232, 195, 158, 0.78) !important;
+    box-shadow: 0 -8px 22px rgba(72, 38, 18, 0.22) !important;
+    animation: cakeStudioHeaderEnter 480ms cubic-bezier(0.22, 0.61, 0.36, 1) both, headerTwoToneFlow 10s ease-in-out infinite !important;
 }
 
-.app-bottom-nav::before,
+.app-bottom-nav::before {
+    display: block !important;
+    position: absolute;
+    inset: 0 !important;
+    height: auto !important;
+    border-radius: inherit !important;
+    background: linear-gradient(90deg, transparent 42%, rgba(232, 195, 158, 0.45) 47%, #fff5df 50%, rgba(232, 195, 158, 0.45) 53%, transparent 58%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 220% 2px !important;
+    background-position: 100% 0 !important;
+    content: "";
+    pointer-events: none;
+    animation: cakeStudioHeaderAccentSweep 5s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate !important;
+}
+
 .app-bottom-nav::after {
     display: none !important;
-    animation: none !important;
 }
 
 /* 15% Blur on Unavailable Products */
@@ -15643,7 +15684,12 @@ body {
     background: #fff !important;
 }
 
-/* Center Product Slide Arrows on Mobile & Desktop */
+/* Center Product Slide Arrows on Mobile & Desktop with color & animation */
+@keyframes sliderArrowPulse {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.07); }
+}
+
 .product-photo-nav,
 .modal-photo-nav {
     top: 50% !important;
@@ -15653,6 +15699,20 @@ body {
     justify-content: center !important;
     padding: 0 !important;
     line-height: 1 !important;
+    background: linear-gradient(145deg, #fffaf3, #f3ddc4) !important;
+    color: #5d2f16 !important;
+    border: 1.5px solid rgba(139, 75, 32, 0.28) !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.2) !important;
+    animation: sliderArrowPulse 2.6s ease-in-out infinite;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease !important;
+}
+
+.product-photo-nav:hover,
+.modal-photo-nav:hover {
+    animation: none;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fff !important;
+    transform: translateY(-50%) scale(1.1) !important;
 }
 
 /* Enhanced Centered & Animated Back Arrow Buttons */
@@ -15826,6 +15886,180 @@ body {
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+}
+
+/* Wishlist Counter Badge + Profile Delete + Bakery Details Overlay */
+.app-wishlist-icon {
+    position: relative;
+    overflow: visible;
+}
+
+.app-nav-badge,
+#bottomWishlistCount {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    box-sizing: border-box;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #c85a46 !important;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.app-nav-badge[hidden],
+#bottomWishlistCount[hidden] {
+    display: none !important;
+}
+
+.wishlist-header-count {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(255, 250, 243, 0.22);
+    border: 1px solid rgba(255, 250, 243, 0.45);
+    color: #fffaf3;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-delete-button {
+    width: 100%;
+    min-height: 44px;
+    border: 1.5px solid rgba(181, 56, 44, 0.35);
+    border-radius: 14px;
+    background: #fdeceb;
+    color: #b5382c;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-delete-button[hidden] {
+    display: none !important;
+}
+
+#bakeryDetailsOverlay {
+    padding: 0 !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    z-index: 10010 !important;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-card h3 {
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: #4f2814;
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 520px) {
+    .bakery-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bakery-info-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fff9f2, #f8ead9);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.bakery-info-item strong {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+.bakery-details-products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bakery-detail-product-row {
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #eadfd5;
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.bakery-detail-product-row img,
+.bakery-detail-product-row > span {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #faf3ec;
+    display: grid;
+    place-items: center;
+}
+
+.bakery-detail-product-row strong {
+    display: block;
+    font-size: 14px;
+    color: #3f2416;
+}
+
+.bakery-detail-product-row small {
+    display: block;
+    font-size: 11.5px;
+    color: #776d66;
+}
+
+.bakery-detail-product-row em {
+    font-style: normal;
+    font-weight: 700;
+    color: #8b4b20;
+    font-size: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {
