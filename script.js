@@ -1,16 +1,16 @@
 let pendingOrderId = "";
-window.SHEETAL_LOGO_DATA_URI = "data:image/jpeg;base64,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";
 
 function ensureBakeryLogosLoaded() {
-    document.querySelectorAll('img[src*="logo.jpeg"], .empty-cart-logo, .sheetal-coming-logo').forEach(function (img) {
+    const primaryUrl = window.SHEETAL_BAKERY_LOGO_URL || "./images/logo.jpeg";
+    document.querySelectorAll('img[src*="logo.jpeg"], .empty-cart-logo, .sheetal-coming-logo, .bakery-details-logo').forEach(function (img) {
         img.addEventListener("error", function () {
             if (img.dataset.logoFbDone === "1") return;
             img.dataset.logoFbDone = "1";
-            img.src = window.SHEETAL_LOGO_DATA_URI;
+            if (window.SHEETAL_LOGO_DATA_URI) img.src = window.SHEETAL_LOGO_DATA_URI;
         });
         if (img.complete && img.naturalWidth === 0 && img.dataset.logoFbDone !== "1") {
             img.dataset.logoFbDone = "1";
-            img.src = window.SHEETAL_LOGO_DATA_URI;
+            if (window.SHEETAL_LOGO_DATA_URI) img.src = window.SHEETAL_LOGO_DATA_URI;
         }
     });
 }
@@ -542,9 +542,9 @@ async function findProductByPhoto(file, onProgress) {
 
     const bestMatch = rankedProducts[0];
     const secondMatch = rankedProducts[1];
-    if (bestMatch.distance > 0.3) return { kind: "not-confident", failed: failed };
+    if (bestMatch.distance > 0.52) return { kind: "not-confident", failed: failed };
     if (
-        bestMatch.distance > 0.12 ||
+        bestMatch.distance > 0.18 ||
         (secondMatch && secondMatch.distance - bestMatch.distance < 0.035)
     ) {
         return {
@@ -570,7 +570,8 @@ function installProductSliderStyles() {
       .product-image .product-card-photo {
         width:100%;
         height:100%;
-        object-fit:cover;
+        object-fit:contain;
+        object-position:center;
         display:block;
       }
 
@@ -600,15 +601,15 @@ function installProductSliderStyles() {
 
       .product-photo-count {
         position:absolute;
-        left:50%;
-        bottom:9px;
-        transform:translateX(-50%);
+        right:10px;
+        bottom:10px;
         z-index:3;
         padding:3px 9px;
         border-radius:20px;
         color:#fff;
-        background:rgba(0,0,0,.55);
-        font-size:11px;
+        background:rgba(0,0,0,.62);
+        font-size:10px;
+        font-weight:700;
       }
 
       .modal-product-image { position:relative; overflow:hidden; }
@@ -2551,6 +2552,7 @@ function updateCartUI() {
 
     if (bottomCartCount) {
         bottomCartCount.textContent = count;
+        bottomCartCount.hidden = count === 0;
     }
 
 
@@ -2631,7 +2633,7 @@ function renderCartItems() {
             <div class="empty-cart">
 
                 <div style="font-size:45px;">
-                    <img class="empty-cart-logo" src="images/logo.jpeg" alt="Sheetal Bakery" onerror="this.onerror=null;this.src='./images/icon-192.png'">
+                    <img class="empty-cart-logo" src="./images/logo.jpeg" alt="Sheetal Bakery" loading="eager" decoding="async" onerror="this.onerror=null;if(window.SHEETAL_LOGO_DATA_URI)this.src=window.SHEETAL_LOGO_DATA_URI;">
                 </div>
 
                 <h3>Your cart is empty</h3>
@@ -3708,6 +3710,17 @@ function closeSuccess() {
    CUSTOM CAKE FORM
 ===================================================== */
 
+function fillCustomCakeFromProfile() {
+    try {
+        const profile = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
+        if (!profile) return;
+        const nameEl = document.getElementById("customName");
+        const phoneEl = document.getElementById("customPhone");
+        if (nameEl && !nameEl.value && profile.name) nameEl.value = profile.name;
+        if (phoneEl && !phoneEl.value && profile.phone) phoneEl.value = profile.phone;
+    } catch (e) { /* ignore */ }
+}
+
 function setupCustomCakeForm() {
 
     const form =
@@ -3719,6 +3732,9 @@ function setupCustomCakeForm() {
         return;
 
     }
+
+    fillCustomCakeFromProfile();
+    window.addEventListener("storage", fillCustomCakeFromProfile);
 
 
     form.addEventListener(
@@ -3847,9 +3863,8 @@ async function generateCustomCakeBillPdf(details, customerPhoto, referencePhoto)
         }
     }
 
-    const fileName = `Sheetal-Custom-Cake-${Date.now()}.pdf`;
-    pdf.save(fileName);
-    return fileName;
+    const fileName = `Sheetal-Custom-Cake-Bill-${Date.now()}.pdf`;
+    return { pdf, fileName };
 }
 
 async function sendCustomCakeOrder() {
@@ -3872,8 +3887,8 @@ async function sendCustomCakeOrder() {
         return;
     }
 
-    if (!/^[0-9]{10}$/.test(phone)) {
-        alert("Please enter a valid 10-digit mobile number.");
+    if (!isValidIndianMobile(phone)) {
+        alert("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.");
         return;
     }
 
@@ -3925,23 +3940,38 @@ async function sendCustomCakeOrder() {
         referencePhotoName: referencePhoto?.name || ""
     };
 
-    // Save the custom cake request to Firestore; photos are embedded in the generated bill.
     if (window.SheetalFirebase?.saveCustomCake) {
         window.SheetalFirebase.saveCustomCake(customCakePaymentDetails)
             .catch(error => console.error("Firestore custom cake save failed:", error));
     }
 
-    await generateCustomCakeBillPdf(customCakePaymentDetails, customerPhoto, referencePhoto);
+    const result = await generateCustomCakeBillPdf(customCakePaymentDetails, customerPhoto, referencePhoto);
+    if (result && result.pdf) {
+        const pdfBlob = result.pdf.output("blob");
+        const pdfFile = new File([pdfBlob], result.fileName, { type: "application/pdf" });
+        const targetWhatsAppUrl = "https://wa.me/917874131575";
 
-    const whatsappMessage = createCustomCakeWhatsAppMessage(
-        customCakePaymentDetails,
-        false
-    );
-
-    const whatsappURL =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-
-    window.open(whatsappURL, "_blank");
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+            try {
+                await navigator.share({
+                    title: "Sheetal Bakery Custom Cake Bill",
+                    files: [pdfFile]
+                });
+                window.open(targetWhatsAppUrl, "_blank");
+                showBillSendNotice();
+            } catch (error) {
+                if (error && error.name !== "AbortError") {
+                    result.pdf.save(result.fileName);
+                    window.open(targetWhatsAppUrl, "_blank");
+                    showBillSendNotice();
+                }
+            }
+        } else {
+            result.pdf.save(result.fileName);
+            window.open(targetWhatsAppUrl, "_blank");
+            showBillSendNotice();
+        }
+    }
 
     const paymentSection =
         document.getElementById("customCakePaymentSection");
@@ -4709,8 +4739,26 @@ document.addEventListener("DOMContentLoaded", updateMenuProfileHeader);
 window.addEventListener("storage", updateMenuProfileHeader);
 
 const ITEM_REVIEWS_KEY = "sheetalItemReviews";
+let remoteItemReviewsByProduct = {};
 let activeReviewProductId = null;
 let selectedReviewRating = 5;
+
+window.setSheetalLiveReviews = function (byProduct) {
+    if (!byProduct || typeof byProduct !== "object") return;
+    remoteItemReviewsByProduct = byProduct;
+    if (activeReviewProductId) {
+        const product = products.find(function (p) { return String(p.id) === activeReviewProductId; });
+        if (product) renderItemReviewList(product);
+    }
+    if (typeof renderProducts === "function") {
+        renderProducts(document.getElementById("searchInput")?.value || "");
+    }
+};
+
+if (window.SHEETAL_LIVE_REVIEWS_PENDING) {
+    window.setSheetalLiveReviews(window.SHEETAL_LIVE_REVIEWS_PENDING);
+    delete window.SHEETAL_LIVE_REVIEWS_PENDING;
+}
 
 function readAllSavedItemReviews() {
     try {
@@ -4724,8 +4772,19 @@ function readAllSavedItemReviews() {
 function getItemReviews(product) {
     const id = String(product?.id ?? product ?? "");
     const localList = Array.isArray(readAllSavedItemReviews()[id]) ? readAllSavedItemReviews()[id] : [];
+    const firestoreList = Array.isArray(remoteItemReviewsByProduct[id]) ? remoteItemReviewsByProduct[id] : [];
     const remoteList = Array.isArray(product?.reviews) ? product.reviews : [];
-    return localList.concat(remoteList);
+
+    const merged = [];
+    const seen = new Set();
+    firestoreList.concat(localList, remoteList).forEach(function (rev) {
+        if (!rev || typeof rev !== "object") return;
+        const key = rev.phone ? `p:${rev.phone}` : (rev.id ? `id:${rev.id}` : `n:${rev.name}:${rev.rating}`);
+        if (seen.has(key)) return;
+        seen.add(key);
+        merged.push(rev);
+    });
+    return merged;
 }
 
 function getItemReviewStats(product) {
@@ -4771,14 +4830,27 @@ function deleteItemReview(reviewId) {
     if (!activeReviewProductId || !reviewId) return;
     const currentPhone = getCurrentReviewerPhone();
     const store = readAllSavedItemReviews();
-    const list = Array.isArray(store[activeReviewProductId]) ? store[activeReviewProductId] : [];
-    const target = list.find(function (r) { return String(r.id) === String(reviewId); });
+    const localList = Array.isArray(store[activeReviewProductId]) ? store[activeReviewProductId] : [];
+    const firestoreList = Array.isArray(remoteItemReviewsByProduct[activeReviewProductId]) ? remoteItemReviewsByProduct[activeReviewProductId] : [];
+
+    const target = firestoreList.concat(localList).find(function (r) { return String(r.id) === String(reviewId); });
     if (!target || !target.phone || target.phone !== currentPhone) return;
 
-    store[activeReviewProductId] = list.filter(function (r) {
+    store[activeReviewProductId] = localList.filter(function (r) {
         return String(r.id) !== String(reviewId);
     });
     localStorage.setItem(ITEM_REVIEWS_KEY, JSON.stringify(store));
+
+    if (target.docId && window.SheetalFirebase?.deleteReview) {
+        window.SheetalFirebase.deleteReview(target.docId).catch(function (err) {
+            console.error("Firestore review delete failed:", err);
+        });
+    }
+    if (Array.isArray(remoteItemReviewsByProduct[activeReviewProductId])) {
+        remoteItemReviewsByProduct[activeReviewProductId] = remoteItemReviewsByProduct[activeReviewProductId].filter(function (r) {
+            return String(r.id) !== String(reviewId);
+        });
+    }
 
     const product = products.find(function (p) { return String(p.id) === activeReviewProductId; });
     if (product) renderItemReviewList(product);
@@ -4850,22 +4922,15 @@ function openItemReviewModal(productId) {
             phoneInput.value = profile.phone;
             phoneInput.readOnly = true;
         }
-        if (submitBtn) submitBtn.disabled = false;
     } else {
         if (nameInput) {
-            nameInput.value = "";
-            nameInput.readOnly = true;
+            nameInput.readOnly = false;
         }
         if (phoneInput) {
-            phoneInput.value = "";
-            phoneInput.readOnly = true;
-        }
-        if (submitBtn) submitBtn.disabled = true;
-        if (errEl) {
-            errEl.innerHTML = 'Please save your Profile (Name &amp; Mobile Number) first to write a review. <button type="button" class="item-review-profile-link" onclick="closeItemReviewModal(); openProfileFromMenu();">Open Profile</button>';
-            errEl.hidden = false;
+            phoneInput.readOnly = false;
         }
     }
+    if (submitBtn) submitBtn.disabled = false;
 
     renderItemReviewList(product);
     modal?.classList.add("active");
@@ -4900,20 +4965,45 @@ function setupItemReviews() {
 
         const errEl = document.getElementById("itemReviewError");
         const profile = getProfileForReview();
-        if (!profile) {
+        const name = profile ? profile.name : (document.getElementById("itemReviewName")?.value.trim() || "");
+        const rawPhone = profile ? profile.phone : (document.getElementById("itemReviewPhone")?.value.trim() || "");
+        const phone = rawPhone.replace(/\D/g, "").slice(-10);
+
+        if (!name) {
             if (errEl) {
-                errEl.innerHTML = 'Please save your Profile (Name &amp; Mobile Number) first to write a review. <button type="button" class="item-review-profile-link" onclick="closeItemReviewModal(); openProfileFromMenu();">Open Profile</button>';
+                errEl.textContent = "Please enter your name.";
+                errEl.hidden = false;
+            }
+            return;
+        }
+        if (!isValidIndianMobile(phone)) {
+            if (errEl) {
+                errEl.textContent = "Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.";
                 errEl.hidden = false;
             }
             return;
         }
 
-        const name = profile.name;
-        const phone = profile.phone;
+        if (!profile) {
+            try {
+                localStorage.setItem("sheetalBakeryCustomerProfile", JSON.stringify({
+                    name: name,
+                    phone: phone,
+                    address: "",
+                    pincode: ""
+                }));
+                if (typeof updateMenuProfileHeader === "function") updateMenuProfileHeader();
+                const nameEl = document.getElementById("itemReviewName");
+                const phoneEl = document.getElementById("itemReviewPhone");
+                if (nameEl) nameEl.readOnly = true;
+                if (phoneEl) phoneEl.readOnly = true;
+            } catch (e) { /* ignore */ }
+        }
 
         const store = readAllSavedItemReviews();
-        const list = Array.isArray(store[activeReviewProductId]) ? store[activeReviewProductId] : [];
-        const alreadyReviewed = list.some(function (r) {
+        const localList = Array.isArray(store[activeReviewProductId]) ? store[activeReviewProductId] : [];
+        const firestoreList = Array.isArray(remoteItemReviewsByProduct[activeReviewProductId]) ? remoteItemReviewsByProduct[activeReviewProductId] : [];
+        const alreadyReviewed = localList.concat(firestoreList).some(function (r) {
             return r && r.phone === phone;
         });
 
@@ -4927,14 +5017,23 @@ function setupItemReviews() {
 
         if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
 
-        list.unshift({
+        const newReview = {
             id: "rev-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+            productId: activeReviewProductId,
             name: name,
             phone: phone,
             rating: selectedReviewRating
-        });
-        store[activeReviewProductId] = list.slice(0, 50);
+        };
+
+        localList.unshift(newReview);
+        store[activeReviewProductId] = localList.slice(0, 50);
         localStorage.setItem(ITEM_REVIEWS_KEY, JSON.stringify(store));
+
+        if (window.SheetalFirebase?.saveReview) {
+            window.SheetalFirebase.saveReview(newReview).catch(function (err) {
+                console.error("Firestore review save failed:", err);
+            });
+        }
 
         const product = products.find(function (p) {
             return String(p.id) === activeReviewProductId;
@@ -5339,13 +5438,43 @@ function renderBakeryDetailsModal() {
         const trademark = settings.trademark || settings.trademarkNumber || "Registered Trademark";
         const showPureVeg = settings.pureVeg !== false;
         const pureVegLabel = settings.pureVegLabel || "100% Pure Veg";
-        const vegIcon = `<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" style="vertical-align:middle;margin-right:6px;flex-shrink:0"><rect x="1" y="1" width="18" height="18" rx="3" fill="#fff" stroke="#16794b" stroke-width="2"/><circle cx="10" cy="10" r="5" fill="#16794b"/></svg>`;
-        const tmIcon = `<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#f2e7de;color:#7b351f;font-size:11px;font-weight:800;margin-right:6px;vertical-align:middle">®</span>`;
+        const vegIcon = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" fill="#fff" stroke="#16794b" stroke-width="2"/><circle cx="10" cy="10" r="4.5" fill="#16794b"/></svg>`;
         infoEl.innerHTML = `
-            <div class="bakery-info-item"><strong>Opening Time</strong><span>${escapeHtml(String(openTime))}</span></div>
-            <div class="bakery-info-item"><strong>FSSAI Number</strong><span>${escapeHtml(String(fssai))}</span></div>
-            <div class="bakery-info-item"><strong>Registered Trademark</strong><span style="display:inline-flex;align-items:center">${tmIcon}${escapeHtml(String(trademark))}</span></div>
-            ${showPureVeg ? `<div class="bakery-info-item"><strong>Pure Veg</strong><span style="display:inline-flex;align-items:center;color:#16794b;font-weight:700">${vegIcon}${escapeHtml(String(pureVegLabel))}</span></div>` : ""}
+            <div class="bakery-info-item">
+                <span class="bakery-info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                </span>
+                <div>
+                    <strong>Opening Time</strong>
+                    <span>${escapeHtml(String(openTime))}</span>
+                </div>
+            </div>
+            <div class="bakery-info-item">
+                <span class="bakery-info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div>
+                    <strong>FSSAI Number</strong>
+                    <span>${escapeHtml(String(fssai))}</span>
+                </div>
+            </div>
+            <div class="bakery-info-item">
+                <span class="bakery-info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 15V9h2.8a2 2 0 0 1 0 4H9.5m2.3 0 2.7 2"/></svg>
+                </span>
+                <div>
+                    <strong>Registered Trademark</strong>
+                    <span>${escapeHtml(String(trademark))}</span>
+                </div>
+            </div>
+            ${showPureVeg ? `
+            <div class="bakery-info-item">
+                <span class="bakery-info-icon bakery-info-veg" aria-hidden="true">${vegIcon}</span>
+                <div>
+                    <strong>Pure Veg</strong>
+                    <span style="color:#16794b;">${escapeHtml(String(pureVegLabel))}</span>
+                </div>
+            </div>` : ""}
         `;
     }
 }

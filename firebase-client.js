@@ -9,6 +9,7 @@ import {
   doc,
   onSnapshot,
   addDoc,
+  deleteDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
@@ -166,6 +167,51 @@ async function saveCustomCake(details) {
   });
 }
 
+onSnapshot(collection(db, "reviews"), snapshot => {
+  const byProduct = {};
+  snapshot.docs.forEach(d => {
+    const data = d.data() || {};
+    const pid = String(data.productId || "").trim();
+    if (!pid) return;
+    if (!byProduct[pid]) byProduct[pid] = [];
+    byProduct[pid].push({
+      docId: d.id,
+      id: String(data.id || d.id),
+      productId: pid,
+      name: String(data.name || "Customer"),
+      phone: String(data.phone || ""),
+      rating: Number(data.rating) || 5,
+      createdAtMs: data.createdAt && typeof data.createdAt.toMillis === "function" ? data.createdAt.toMillis() : 0
+    });
+  });
+
+  Object.keys(byProduct).forEach(pid => {
+    byProduct[pid].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+  });
+
+  if (typeof window.setSheetalLiveReviews === "function") {
+    window.setSheetalLiveReviews(byProduct);
+  } else {
+    window.SHEETAL_LIVE_REVIEWS_PENDING = byProduct;
+  }
+}, error => console.error("Sheetal reviews sync error:", error));
+
+async function saveReview(review) {
+  return addDoc(collection(db, "reviews"), {
+    productId: String(review.productId || ""),
+    id: String(review.id || ""),
+    name: String(review.name || "Customer"),
+    phone: String(review.phone || ""),
+    rating: Number(review.rating) || 5,
+    createdAt: serverTimestamp()
+  });
+}
+
+async function deleteReview(docId) {
+  if (!docId) return;
+  return deleteDoc(doc(db, "reviews", String(docId)));
+}
+
 async function trackOrder(orderId, phone) {
   const response = await trackOrderCallable({ orderId: orderId, phone: phone });
   return response && response.data ? response.data : { found: false };
@@ -175,5 +221,7 @@ window.SheetalFirebase = {
   db,
   saveOrder,
   saveCustomCake,
+  saveReview,
+  deleteReview,
   trackOrder
 };

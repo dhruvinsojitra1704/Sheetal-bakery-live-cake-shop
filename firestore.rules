@@ -33,6 +33,16 @@ service cloud.firestore {
         && request.resource.data.size is string;
       allow read, update, delete: if isOwner();
     }
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['productId','name','phone','rating'])
+        && request.resource.data.productId is string
+        && request.resource.data.name is string
+        && request.resource.data.phone is string
+        && request.resource.data.rating is number;
+      allow delete: if true;
+      allow update: if isOwner();
+    }
     match /admins/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow write: if false;

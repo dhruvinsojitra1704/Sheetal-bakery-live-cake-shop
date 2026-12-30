@@ -5178,6 +5178,237 @@ header {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     #successOverlay .success-modal,
     #successOverlay .success-icon {
@@ -8550,6 +8781,237 @@ body {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .profile-identity,
     .profile-page-avatar,
@@ -9065,6 +9527,237 @@ body {
 @keyframes modalCartGlow {
     0%, 100% { box-shadow: 0 7px 18px rgba(74, 33, 22, 0.22); }
     50% { box-shadow: 0 9px 22px rgba(116, 56, 33, 0.34); }
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -10052,6 +10745,237 @@ body {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .premium-header,
     .premium-brand img,
@@ -10247,6 +11171,237 @@ body {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .premium-header::after {
         animation: none;
@@ -10353,6 +11508,237 @@ body {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .product-bottom .add-button,
     .product-bottom .add-button .add-cart-logo,
@@ -10426,6 +11812,237 @@ body {
     0% { transform: scale(0.82); }
     65% { transform: scale(1.16); }
     100% { transform: scale(1); }
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -10556,6 +12173,237 @@ body.welcome-intro-complete .category-sidebar .category {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .category-sidebar .category {
         animation: none;
@@ -10634,6 +12482,237 @@ body.welcome-intro-complete .category-sidebar .category {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .custom-cake-section,
     .custom-cake-section::before {
@@ -10692,6 +12771,237 @@ body.welcome-intro-complete .category-sidebar .category {
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
+    }
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
     }
 }
 
@@ -10861,6 +13171,237 @@ body.welcome-intro-complete .category-sidebar .category {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .offer-slide,
     .offer-copy button,
@@ -10986,6 +13527,237 @@ body.welcome-intro-complete .category-sidebar .category {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
     }
 }
 
@@ -11187,6 +13959,237 @@ body.welcome-intro-complete .category-sidebar .category {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     #cartOverlay.active .cart-modal,
     .cart-item {
@@ -11315,6 +14318,237 @@ body.welcome-intro-complete .category-sidebar .category {
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
+    }
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
     }
 }
 
@@ -11463,6 +14697,237 @@ body.welcome-intro-complete .category-sidebar .category {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     #reviewOverlay.active,
     #reviewOverlay.active .review-modal,
@@ -11577,6 +15042,237 @@ body.welcome-intro-complete .category-sidebar .category {
 
     .confirm-order-row {
         gap: 9px;
+    }
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
     }
 }
 
@@ -11723,6 +15419,237 @@ body.welcome-intro-complete .category-sidebar .category {
 
 .search-box .search-submit:active {
     transform: translateY(-50%) scale(0.92);
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -12016,6 +15943,237 @@ body.welcome-intro-complete .category-sidebar .category {
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .premium-search-camera,
     .premium-search-camera svg {
@@ -12233,6 +16391,237 @@ body.welcome-intro-complete .category-sidebar .category {
   .checkout-fields-grid { grid-template-columns: 1fr; }
   .checkout-fields-grid .form-group { grid-column: 1 / -1; }
 }
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .checkout-method-option span { transition: none; }
 }
@@ -13412,6 +17801,237 @@ button:active{filter:brightness(.94)}
     }
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     #custom-cake.custom-cake-section,
     #custom-cake.custom-cake-section::before,
@@ -14534,6 +19154,237 @@ body.menu-drawer-open .menu-btn {
     text-decoration: none;
 }
 
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .offer-slide::before,
     .offer-image img {
@@ -15036,6 +19887,17 @@ body.menu-drawer-open .menu-btn {
     cursor: pointer;
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease !important;
     animation: backArrowNudge 0.32s ease-out both;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .cart-back-button:hover,
@@ -15744,6 +20606,17 @@ body {
     animation: backArrowNudge 0.32s ease-out both, backArrowFloat 2.8s ease-in-out 0.4s infinite !important;
 }
 
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .cart-back-button:hover,
 .checkout-back:hover {
     animation: none !important;
@@ -16060,6 +20933,237 @@ body {
     font-weight: 700;
     color: #8b4b20;
     font-size: 14px;
+}
+
+.empty-cart-logo {
+    display: block !important;
+    width: 74px !important;
+    height: 74px !important;
+    margin: 0 auto 12px !important;
+    border-radius: 50%;
+    object-fit: cover !important;
+    border: 2px solid #e8c39e;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14);
+}
+
+/* Aesthetic Back Arrow Buttons */
+.cart-back-button,
+.checkout-back,
+.menu-drawer-back {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(232, 195, 158, 0.72) !important;
+    background: linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(244, 224, 200, 0.92)) !important;
+    color: #5d2f16 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-shadow: 0 4px 12px rgba(72, 38, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.back-arrow-svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cart-back-button:hover,
+.checkout-back:hover,
+.menu-drawer-back:hover {
+    transform: translateX(-2px) scale(1.06) !important;
+    background: linear-gradient(135deg, #6d3616, #a35a2b) !important;
+    color: #fffaf3 !important;
+    box-shadow: 0 6px 16px rgba(72, 38, 18, 0.24) !important;
+}
+
+.cart-back-button:active,
+.checkout-back:active,
+.menu-drawer-back:active {
+    transform: scale(0.94) !important;
+}
+
+/* Aesthetic Bakery Details Page */
+.bakery-details-scroll {
+    padding: 16px 16px 28px !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bakery-details-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid rgba(201, 147, 98, 0.38);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #fffaf4 0%, #fceddc 58%, #f5dec4 100%);
+    box-shadow: 0 10px 24px rgba(72, 38, 18, 0.09);
+}
+
+.bakery-details-logo {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(72, 38, 18, 0.16);
+}
+
+.bakery-details-hero-copy {
+    min-width: 0;
+}
+
+.bakery-details-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    margin-bottom: 5px;
+    border-radius: 999px;
+    background: rgba(139, 75, 32, 0.12);
+    color: #8b4b20;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.bakery-details-hero-copy h3 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.25;
+    color: #4f2814;
+}
+
+.bakery-details-hero-copy p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: #775c4d;
+}
+
+.bakery-details-card {
+    background: #fff;
+    border: 1px solid #eadfd5;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 8px 22px rgba(72, 38, 18, 0.06);
+}
+
+.bakery-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bakery-info-item {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px;
+    border: 1px solid rgba(201, 147, 98, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fffcf8, #faefe3);
+}
+
+.bakery-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin: 0 auto 2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fff0df, #f1d4b6);
+    color: #8b4b20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bakery-info-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bakery-info-item strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8b4b20;
+}
+
+.bakery-info-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3f2416;
+}
+
+/* Match Product Modal Image Size to Homepage Product Card & Fit Centered Without Cropping */
+.product-image,
+.modal-product-image,
+#spaWishlistGrid .wishlist-product-image {
+    background: #fffaf4 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.product-image .product-card-photo,
+.product-image img,
+#productModal .modal-product-image > img#modalProductImage,
+#spaWishlistGrid .wishlist-product-image img,
+.wishlist-product-image img,
+.cart-item-image img,
+.co-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+#productModal .modal-product-image > img#modalProductImage {
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 700px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 200px !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    #productModal .modal-product-image > img#modalProductImage {
+        height: 215px !important;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
