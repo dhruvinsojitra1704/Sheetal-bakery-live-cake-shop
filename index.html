@@ -86,7 +86,8 @@
 <header class="premium-header">
     <div class="premium-header-top">
         <a href="#home" class="premium-brand" aria-label="Sheetal Bakery home">
-            <img src="./images/logo.jpeg" alt="Sheetal Bakery" width="42" height="42" decoding="async" loading="eager" onerror="this.onerror=null;if(window.SHEETAL_LOGO_DATA_URI)this.src=window.SHEETAL_LOGO_DATA_URI;">
+            <img id="headerBakeryLogo" alt="Sheetal Bakery" width="42" height="42" decoding="sync" loading="eager">
+            <script>if(window.SHEETAL_LOGO_DATA_URI)document.getElementById("headerBakeryLogo").src=window.SHEETAL_LOGO_DATA_URI;</script>
             <strong>SHEETAL BAKERY &amp; LIVE CAKE SHOP</strong>
         </a>
         <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel" onclick="toggleHeaderMenu()">

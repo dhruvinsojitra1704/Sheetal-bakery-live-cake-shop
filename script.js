@@ -1,16 +1,17 @@
 let pendingOrderId = "";
 
 function ensureBakeryLogosLoaded() {
-    const primaryUrl = window.SHEETAL_BAKERY_LOGO_URL || "./images/logo.jpeg";
-    document.querySelectorAll('img[src*="logo.jpeg"], .empty-cart-logo, .sheetal-coming-logo, .bakery-details-logo').forEach(function (img) {
-        img.addEventListener("error", function () {
-            if (img.dataset.logoFbDone === "1") return;
-            img.dataset.logoFbDone = "1";
-            if (window.SHEETAL_LOGO_DATA_URI) img.src = window.SHEETAL_LOGO_DATA_URI;
-        });
-        if (img.complete && img.naturalWidth === 0 && img.dataset.logoFbDone !== "1") {
-            img.dataset.logoFbDone = "1";
-            if (window.SHEETAL_LOGO_DATA_URI) img.src = window.SHEETAL_LOGO_DATA_URI;
+    document.querySelectorAll('img[src*="logo.jpeg"], .premium-brand img, .empty-cart-logo, .sheetal-coming-logo, .bakery-details-logo').forEach(function (img) {
+        if (window.SHEETAL_LOGO_DATA_URI && (!img.getAttribute("src") || img.getAttribute("src").indexOf("logo.jpeg") !== -1)) {
+            img.addEventListener("error", function () {
+                if (img.dataset.logoFbDone === "1") return;
+                img.dataset.logoFbDone = "1";
+                img.src = window.SHEETAL_LOGO_DATA_URI;
+            });
+            if (img.complete && img.naturalWidth === 0 && img.dataset.logoFbDone !== "1") {
+                img.dataset.logoFbDone = "1";
+                img.src = window.SHEETAL_LOGO_DATA_URI;
+            }
         }
     });
 }

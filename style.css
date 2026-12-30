@@ -5389,23 +5389,109 @@ header {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -8992,23 +9078,109 @@ body {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -9740,23 +9912,109 @@ body {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -10956,23 +11214,109 @@ body {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -11382,23 +11726,109 @@ body {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -11719,23 +12149,109 @@ body {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -12025,23 +12541,109 @@ body {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -12384,23 +12986,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -12693,23 +13381,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -12985,23 +13759,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -13382,23 +14242,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -13741,23 +14687,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -14170,23 +15202,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -14532,23 +15650,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -14908,23 +16112,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -15256,23 +16546,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -15632,23 +17008,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -16154,23 +17616,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -16602,23 +18150,109 @@ body.welcome-intro-complete .category-sidebar .category {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -18012,23 +19646,109 @@ button:active{filter:brightness(.94)}
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -19365,23 +21085,109 @@ body.menu-drawer-open .menu-btn {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
@@ -21146,23 +22952,109 @@ body {
     display: block;
 }
 
+#productModal .modal-product-image {
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fffaf4 !important;
+    border-radius: 14px;
+}
+
 #productModal .modal-product-image > img#modalProductImage {
     width: 100% !important;
     height: 155px !important;
     object-fit: contain !important;
     object-position: center !important;
-    display: block;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+#productModal .modal-photo-nav {
+    top: 77px !important;
+    transform: translateY(-50%) !important;
+}
+
+#productModal .modal-photo-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    position: static !important;
+    transform: none !important;
+    margin: 8px auto 0 !important;
+}
+
+#productModal .modal-photo-thumbnails {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 8px 4px 2px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
 }
 
 @media (min-width: 700px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 200px !important;
     }
+
+    #productModal .modal-photo-nav {
+        top: 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
     #productModal .modal-product-image > img#modalProductImage {
         height: 215px !important;
+    }
+
+    #productModal .modal-photo-nav {
+        top: 107px !important;
+    }
+}
+
+/* Force Center Alignment for Bakery Details Icons */
+#bakeryDetailsOverlay .bakery-details-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 16px 12px !important;
+}
+
+#bakeryDetailsOverlay .bakery-info-icon {
+    margin: 0 auto 2px !important;
+}
+
+/* Ensure Bakery Logo is always visible on Mobile & Desktop */
+.premium-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+}
+
+@media (min-width: 700px) {
+    .premium-brand img {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        flex: 0 0 50px !important;
     }
 }
 
