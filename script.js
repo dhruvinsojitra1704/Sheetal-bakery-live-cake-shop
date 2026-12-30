@@ -576,29 +576,18 @@ function installProductSliderStyles() {
         display:block;
       }
 
-      .product-photo-nav, .modal-photo-nav {
-        position:absolute;
-        top:50%;
-        transform:translateY(-50%);
-        z-index:3;
-        width:32px;
-        height:32px;
-        padding:0;
-        border:0;
-        border-radius:50%;
-        background:rgba(255,255,255,.92);
-        color:#5b2c18;
-        font-size:20px;
-        line-height:1;
-        display:inline-flex;
-        align-items:center;
-        justify-content:center;
-        box-shadow:0 2px 8px rgba(0,0,0,.16);
-        cursor:pointer;
+      .product-image[data-has-slider="1"],
+      .modal-product-image[data-has-slider="1"] {
+        touch-action:pan-y;
+        user-select:none;
+        -webkit-user-select:none;
+        cursor:grab;
       }
 
-      .product-photo-nav.prev, .modal-photo-nav.prev { left:8px; }
-      .product-photo-nav.next, .modal-photo-nav.next { right:8px; }
+      .product-image[data-has-slider="1"]:active,
+      .modal-product-image[data-has-slider="1"]:active {
+        cursor:grabbing;
+      }
 
       .product-photo-count {
         position:absolute;
@@ -619,6 +608,11 @@ function installProductSliderStyles() {
         width:100%;
         display:block;
         object-fit:contain;
+        -webkit-user-drag:none;
+      }
+
+      .product-image .product-card-photo {
+        -webkit-user-drag:none;
       }
 
       .modal-photo-thumbnails {
@@ -654,42 +648,6 @@ function installProductSliderStyles() {
         object-fit:cover;
       }
 
-      .modal-photo-dots {
-        position:absolute;
-        left:50%;
-        bottom:84px;
-        transform:translateX(-50%);
-        z-index:4;
-        display:flex;
-        align-items:center;
-        gap:7px;
-        padding:6px 9px;
-        border:1px solid rgba(139,74,31,.12);
-        border-radius:20px;
-        background:rgba(255,255,255,.92);
-        box-shadow:0 3px 10px rgba(67,34,20,.14);
-      }
-
-      .modal-photo-dot {
-        flex:0 0 9px;
-        width:9px;
-        height:9px;
-        padding:0;
-        border:0;
-        border-radius:10px;
-        background:#d8c6b7;
-        cursor:pointer;
-        transition:flex-basis 220ms ease, background 220ms ease, transform 220ms ease, box-shadow 220ms ease;
-      }
-
-      .modal-photo-dot.active {
-        flex-basis:20px;
-        background:linear-gradient(100deg,#d89b42,#a94f38);
-        box-shadow:0 0 0 3px rgba(216,155,66,.16);
-      }
-
-      .modal-photo-dot:hover { transform:scale(1.14); }
-
       @keyframes modalThumbBorderGlow {
         0%,100% {
           border-color:#8b4a1f;
@@ -702,17 +660,101 @@ function installProductSliderStyles() {
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .modal-photo-thumb, .modal-photo-dot { transition:none; animation:none; }
+        .modal-photo-thumb { transition:none; animation:none; }
         .modal-photo-thumb.active { animation:none; }
-        .modal-photo-thumb:hover, .modal-photo-dot:hover { transform:none; }
+        .modal-photo-thumb:hover { transform:none; }
       }
     `;
 
     document.head.appendChild(style);
 }
 
-function changeProductCardImage(productId, change, button) {
-    const card = button.closest(".product-image");
+function bindHorizontalSwipe(element, onSwipeLeft, onSwipeRight) {
+    if (!element || element.dataset.swipeBound === "1") return;
+    element.dataset.swipeBound = "1";
+
+    let startX = 0;
+    let startY = 0;
+    let trackingTouch = false;
+    let trackingMouse = false;
+
+    function markSwiped() {
+        element.dataset.justSwiped = "1";
+        window.setTimeout(() => {
+            delete element.dataset.justSwiped;
+        }, 320);
+    }
+
+    element.addEventListener("dragstart", event => {
+        event.preventDefault();
+    });
+
+    element.addEventListener("touchstart", event => {
+        if (event.touches.length !== 1 || event.target.closest("button")) return;
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+        trackingTouch = true;
+    }, { passive: true });
+
+    element.addEventListener("touchend", event => {
+        if (!trackingTouch) return;
+        trackingTouch = false;
+        const touch = event.changedTouches && event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+        if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy)) {
+            markSwiped();
+            if (dx < 0) onSwipeLeft();
+            else onSwipeRight();
+        }
+    }, { passive: true });
+
+    element.addEventListener("touchcancel", () => {
+        trackingTouch = false;
+    }, { passive: true });
+
+    element.addEventListener("mousedown", event => {
+        if (event.button !== 0 || event.target.closest("button")) return;
+        startX = event.clientX;
+        startY = event.clientY;
+        trackingMouse = true;
+    });
+
+    element.addEventListener("mouseup", event => {
+        if (!trackingMouse) return;
+        trackingMouse = false;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        if (Math.abs(dx) >= 28 && Math.abs(dx) > Math.abs(dy)) {
+            markSwiped();
+            if (dx < 0) onSwipeLeft();
+            else onSwipeRight();
+        }
+    });
+
+    element.addEventListener("mouseleave", () => {
+        trackingMouse = false;
+    });
+}
+
+function initProductCardSwipes(container) {
+    if (!container) return;
+    container.querySelectorAll('.product-image[data-has-slider="1"]').forEach(card => {
+        bindHorizontalSwipe(
+            card,
+            () => changeProductCardImage(card.dataset.productId, 1, card),
+            () => changeProductCardImage(card.dataset.productId, -1, card)
+        );
+    });
+}
+
+function changeProductCardImage(productId, change, sourceEl) {
+    const card = sourceEl && sourceEl.classList && sourceEl.classList.contains("product-image")
+        ? sourceEl
+        : sourceEl && sourceEl.closest
+            ? sourceEl.closest(".product-image")
+            : null;
     if (!card) return;
 
     const product = products.find(p =>
@@ -748,11 +790,6 @@ function showModalProductImage(index) {
         thumb.classList.toggle("active", i === modalImageIndex);
         thumb.setAttribute("aria-pressed", String(i === modalImageIndex));
     });
-
-    document.querySelectorAll(".modal-photo-dot").forEach((dot, i) => {
-        dot.classList.toggle("active", i === modalImageIndex);
-        dot.setAttribute("aria-pressed", String(i === modalImageIndex));
-    });
 }
 
 function renderModalProductImages(product) {
@@ -761,10 +798,18 @@ function renderModalProductImages(product) {
 
     const images = getProductImages(product);
     modalImageIndex = 0;
+    delete holder.dataset.swipeBound;
 
     if (!images.length) {
+        holder.removeAttribute("data-has-slider");
         holder.innerHTML = '<img id="modalProductImage" alt="Product" style="display:none">';
         return;
+    }
+
+    if (images.length > 1) {
+        holder.setAttribute("data-has-slider", "1");
+    } else {
+        holder.removeAttribute("data-has-slider");
     }
 
     holder.innerHTML = `
@@ -773,30 +818,11 @@ function renderModalProductImages(product) {
            alt="${escapeHtml(product.name || "Product")}"
            loading="eager"
            decoding="async"
+           draggable="false"
            data-fallbacks="${escapeHtml(images.slice(1).join("|"))}"
            onerror="handleSheetalImageError(this)">
 
       ${images.length > 1 ? `
-        <button type="button"
-          class="modal-photo-nav prev"
-          aria-label="Previous product image"
-          onclick="showModalProductImage(modalImageIndex - 1)">‹</button>
-
-        <button type="button"
-          class="modal-photo-nav next"
-          aria-label="Next product image"
-          onclick="showModalProductImage(modalImageIndex + 1)">›</button>
-
-        <div class="modal-photo-dots" role="group" aria-label="Product image indicators">
-          ${images.map((url, i) => `
-            <button type="button"
-              class="modal-photo-dot${i === 0 ? " active" : ""}"
-              aria-label="Show product image ${i + 1}"
-              aria-pressed="${i === 0}"
-              onclick="showModalProductImage(${i})"></button>
-          `).join("")}
-        </div>
-
         <div class="modal-photo-thumbnails">
           ${images.map((url, i) => `
             <button type="button"
@@ -810,6 +836,14 @@ function renderModalProductImages(product) {
         </div>
       ` : ""}
     `;
+
+    if (images.length > 1) {
+        bindHorizontalSwipe(
+            holder,
+            () => showModalProductImage(modalImageIndex + 1),
+            () => showModalProductImage(modalImageIndex - 1)
+        );
+    }
 }
 
 let modalQuantity = 1;
@@ -1313,6 +1347,7 @@ function renderProducts(searchTerm = "") {
             .map(createProductCard)
             .join("");
 
+    initProductCardSwipes(grid);
 }
 
 
@@ -1333,20 +1368,11 @@ function createProductCard(product) {
                  alt="${escapeHtml(product.name)}"
                  loading="eager"
                  decoding="async"
+                 draggable="false"
                  data-fallbacks="${escapeHtml(productImages.slice(1).join("|"))}"
                  onerror="handleSheetalImageError(this)">
 
             ${productImages.length > 1 ? `
-                <button type="button"
-                  class="product-photo-nav prev"
-                  aria-label="Previous product image"
-                  onclick="event.stopPropagation(); changeProductCardImage('${escapeHtml(String(product.id))}', -1, this)">‹</button>
-
-                <button type="button"
-                  class="product-photo-nav next"
-                  aria-label="Next product image"
-                  onclick="event.stopPropagation(); changeProductCardImage('${escapeHtml(String(product.id))}', 1, this)">›</button>
-
                 <span class="product-photo-count">
                   1 / ${productImages.length}
                 </span>
@@ -1366,8 +1392,10 @@ function createProductCard(product) {
             <div
                 class="product-image"
                 data-category="${escapeHtml(normalizeCategory(product.category))}"
+                data-product-id="${escapeHtml(String(product.id))}"
+                data-has-slider="${productImages.length > 1 ? "1" : "0"}"
                 data-image-index="0"
-                onclick="openProductModal('${escapeHtml(String(product.id))}')">
+                onclick="if(this.dataset.justSwiped==='1'){event.stopPropagation();return;} openProductModal('${escapeHtml(String(product.id))}')">
 
                 ${imageMarkup}
                 <button
