@@ -198,6 +198,7 @@
                 detailsCard.hidden = true;
                 formCard.hidden = false;
                 document.getElementById("profileFormTitle").textContent = "Create Profile";
+                document.querySelector("#standaloneProfileForm .profile-save-button").textContent = "Save Profile";
                 return;
             }
 
@@ -210,6 +211,7 @@
             document.getElementById("profileDetailPhone").textContent = profile.phone;
             document.getElementById("profileDetailAddress").textContent = profile.address;
             document.getElementById("profileDetailPincode").textContent = profile.pincode;
+            document.querySelector("#standaloneProfileForm .profile-save-button").textContent = "Update Profile";
         }
 
         function showEditForm() {
@@ -237,13 +239,17 @@
 
         document.getElementById("standaloneProfileForm").onsubmit = function (event) {
             event.preventDefault();
-            const name = document.getElementById("standaloneProfileName").value.trim();
-            const phone = document.getElementById("standaloneProfilePhone").value.trim();
-            const address = document.getElementById("standaloneProfileAddress").value.trim();
-            const pincode = document.getElementById("standaloneProfilePincode").value.trim();
+            const name = document.getElementById("standaloneProfileName").value.trim().replace(/\s+/g, " ");
+            const phone = document.getElementById("standaloneProfilePhone").value.replace(/\D/g, "");
+            const address = document.getElementById("standaloneProfileAddress").value.trim().replace(/\s+/g, " ");
+            const pincode = document.getElementById("standaloneProfilePincode").value.replace(/\D/g, "");
 
             if (!name || !/^[0-9]{10}$/.test(phone) || !address || !/^[0-9]{6}$/.test(pincode)) {
                 alert("Please enter valid profile details.");
+                return;
+            }
+            if (!/^[6-9][0-9]{9}$/.test(phone) || /^(\d)\1{9}$/.test(phone)) {
+                alert("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.");
                 return;
             }
 

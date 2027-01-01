@@ -56,6 +56,7 @@ window.setSheetalLiveProducts = function (nextProducts) {
     products = nextProducts.map(function (product) {
         return { ...product, available: isProductAvailable(product) };
     });
+    updateWishlistCount();
     console.log("Live products received:", products.map(function (p) {
         return p.name + " = " + (p.available ? "Available" : "Unavailable");
     }));
@@ -858,7 +859,6 @@ let lastOrderMessage = "";
 let lastOrderDetails = null;
 
 let upiQrTimer = null;
-let customCakePaymentDetails = null;
 
 window.setSheetalDeliverySettings = function (settings) {
     if (!settings || typeof settings !== "object") return;
@@ -899,6 +899,11 @@ function openCustomerProfile() {
     const overlay = document.getElementById("profileOverlay");
     if (!overlay) return;
 
+    loadCustomerProfileForm();
+    overlay.classList.add("active");
+}
+
+function loadCustomerProfileForm() {
     let profile = null;
     try {
         profile = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
@@ -906,17 +911,35 @@ function openCustomerProfile() {
         profile = null;
     }
 
-    if (profile) {
-        document.getElementById("profileName").value = profile.name || "";
-        document.getElementById("profilePhone").value = profile.phone || "";
-        document.getElementById("profileAddress").value = profile.address || "";
-        document.getElementById("profilePincode").value = profile.pincode || "";
-        document.getElementById("profileTitle").textContent = "Edit Customer Profile";
-    } else {
-        document.getElementById("profileTitle").textContent = "Create Customer Profile";
-    }
+    const fields = ["profileName", "profilePhone", "profileAddress", "profilePincode"];
+    const values = profile
+        ? [profile.name || "", profile.phone || "", profile.address || "", profile.pincode || ""]
+        : ["", "", "", ""];
+    fields.forEach(function (id, index) {
+        const field = document.getElementById(id);
+        if (!field) return;
+        field.value = values[index];
+        field.readOnly = Boolean(profile);
+    });
 
-    overlay.classList.add("active");
+    const saveButton = document.querySelector("#customerProfileForm .profile-save-button");
+    const editButton = document.getElementById("editCustomerProfileBtn");
+    const deleteButton = document.getElementById("deleteProfileBtn");
+    const error = document.getElementById("profileFormError");
+    if (saveButton) {
+        saveButton.hidden = Boolean(profile);
+        saveButton.textContent = profile ? "Update Profile" : "Save Profile";
+    }
+    if (editButton) editButton.hidden = !profile;
+    if (deleteButton) deleteButton.hidden = !profile;
+    if (error) {
+        error.hidden = true;
+        error.textContent = "";
+    }
+    document.getElementById("profileTitle").textContent = profile
+        ? "Customer Profile"
+        : "Create Customer Profile";
+    return profile;
 }
 
 function closeCustomerProfile() {
@@ -933,32 +956,43 @@ function setupCustomerProfile() {
     if (!form) return;
 
     const errEl = document.getElementById("profileFormError");
-
-    let profile = null;
-    try {
-        profile = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
-    } catch (error) {
-        profile = null;
+    const savedProfile = loadCustomerProfileForm();
+    if (savedProfile) {
+        const checkoutFields = [
+            ["customerName", savedProfile.name],
+            ["customerPhone", savedProfile.phone],
+            ["customerAddress", savedProfile.address],
+            ["customerPincode", savedProfile.pincode]
+        ];
+        checkoutFields.forEach(function (entry) {
+            const field = document.getElementById(entry[0]);
+            if (field && entry[1]) field.value = entry[1];
+        });
     }
 
-    if (profile) {
-        const checkoutName = document.getElementById("customerName");
-        const checkoutPhone = document.getElementById("customerPhone");
-        const checkoutAddress = document.getElementById("customerAddress");
-        const checkoutPincode = document.getElementById("customerPincode");
-        if (checkoutName) checkoutName.value = profile.name || "";
-        if (checkoutPhone) checkoutPhone.value = profile.phone || "";
-        if (checkoutAddress) checkoutAddress.value = profile.address || "";
-        if (checkoutPincode) checkoutPincode.value = profile.pincode || "";
-    }
+    document.getElementById("editCustomerProfileBtn")?.addEventListener("click", function () {
+        ["profileName", "profilePhone", "profileAddress", "profilePincode"].forEach(function (id) {
+            const field = document.getElementById(id);
+            if (field) field.readOnly = false;
+        });
+        const saveButton = form.querySelector(".profile-save-button");
+        if (saveButton) {
+            saveButton.hidden = false;
+            saveButton.textContent = "Update Profile";
+        }
+        this.hidden = true;
+        document.getElementById("profileTitle").textContent = "Edit Customer Profile";
+    });
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
+        const saveButton = form.querySelector(".profile-save-button");
+        if (!saveButton || saveButton.hidden) return;
 
-        const name = document.getElementById("profileName").value.trim();
-        const phone = document.getElementById("profilePhone").value.trim();
-        const address = document.getElementById("profileAddress").value.trim();
-        const pincode = document.getElementById("profilePincode").value.trim();
+        const name = document.getElementById("profileName").value.trim().replace(/\s+/g, " ");
+        const phone = document.getElementById("profilePhone").value.replace(/\D/g, "");
+        const address = document.getElementById("profileAddress").value.trim().replace(/\s+/g, " ");
+        const pincode = document.getElementById("profilePincode").value.replace(/\D/g, "");
 
         if (!name) {
             if (errEl) { errEl.textContent = "Please enter your full name."; errEl.hidden = false; }
@@ -1025,14 +1059,24 @@ function deleteCustomerProfile() {
 function getWishlist() {
     try {
         const saved = JSON.parse(localStorage.getItem("sheetalBakeryWishlist") || "[]");
-        return Array.isArray(saved) ? saved.map(String) : [];
+        if (!Array.isArray(saved)) return [];
+        const ids = saved
+            .filter(value => typeof value === "string" || typeof value === "number")
+            .map(value => String(value).trim())
+            .filter(id => id && id !== "undefined" && id !== "null");
+        return [...new Set(ids)];
     } catch (error) {
         return [];
     }
 }
 
 function updateWishlistCount() {
-    const count = getWishlist().length;
+    const wishlist = getWishlist();
+    const count = wishlist.filter(function (id) {
+        return products.some(function (product) {
+            return String(product.id) === id;
+        });
+    }).length;
     const navBadge = document.getElementById("bottomWishlistCount");
     const headerBadge = document.getElementById("wishlistHeaderCount");
     if (navBadge) {
@@ -1046,7 +1090,8 @@ function updateWishlistCount() {
 
 function toggleWishlist(productId, button) {
     const wishlist = getWishlist();
-    const id = String(productId);
+    const id = String(productId ?? "").trim();
+    if (!id || id === "undefined" || id === "null") return;
     const index = wishlist.indexOf(id);
     let added = false;
 
@@ -1529,6 +1574,22 @@ function filterProducts(category, button) {
 
 let offerSliderTimer = null;
 let offerSliderVisibilityBound = false;
+let offerSliderSwipeBound = false;
+let offerSliderIndex = 0;
+let offerSliderShowSlide = null;
+
+function restartOfferSliderTimer() {
+    if (offerSliderTimer) {
+        clearInterval(offerSliderTimer);
+        offerSliderTimer = null;
+    }
+
+    if (document.hidden || document.querySelectorAll(".offer-slide").length < 2 || !offerSliderShowSlide) return;
+
+    offerSliderTimer = setInterval(function () {
+        offerSliderShowSlide(offerSliderIndex + 1);
+    }, 8000);
+}
 
 function setupOfferSlider() {
     const slides = Array.from(document.querySelectorAll(".offer-slide"));
@@ -1539,46 +1600,255 @@ function setupOfferSlider() {
     }
     if (slides.length === 0) return;
 
-    let activeIndex = 0;
-
     function showSlide(index) {
         const currentSlides = Array.from(document.querySelectorAll(".offer-slide"));
         const currentDots = Array.from(document.querySelectorAll(".offer-dots button"));
         if (!currentSlides.length) return;
-        activeIndex = (index + currentSlides.length) % currentSlides.length;
+        offerSliderIndex = (index + currentSlides.length) % currentSlides.length;
         currentSlides.forEach(function (slide, slideIndex) {
-            slide.classList.toggle("active", slideIndex === activeIndex);
+            slide.classList.toggle("active", slideIndex === offerSliderIndex);
         });
         currentDots.forEach(function (dot, dotIndex) {
-            dot.classList.toggle("active", dotIndex === activeIndex);
+            dot.classList.toggle("active", dotIndex === offerSliderIndex);
         });
     }
+
+    offerSliderShowSlide = showSlide;
 
     dots.forEach(function (dot, index) {
         dot.addEventListener("click", function () {
             showSlide(index);
+            restartOfferSliderTimer();
         });
     });
 
     showSlide(0);
+    restartOfferSliderTimer();
 
-    if (slides.length > 1) {
-        offerSliderTimer = setInterval(function () {
-            showSlide(activeIndex + 1);
-        }, 8000);
+    const slider = document.querySelector(".offer-slider");
+    if (slider && !offerSliderSwipeBound) {
+        offerSliderSwipeBound = true;
+        const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const springTransition = reducedMotion
+            ? "transform 1ms linear, filter 1ms linear"
+            : "transform 520ms cubic-bezier(.34, 1.56, .64, 1), filter 360ms ease";
+        const settleDuration = reducedMotion ? 20 : 560;
+        let gesture = null;
+        let settleTimer = null;
+        let suppressClickTarget = null;
+        let suppressClickTimer = null;
+
+        function clearSlideGestureStyles(slide) {
+            if (!slide) return;
+            slide.classList.remove("hero-gesture-preview");
+            slide.style.removeProperty("transition");
+            slide.style.removeProperty("transform");
+            slide.style.removeProperty("filter");
+        }
+
+        function setPreview(state, targetIndex, direction, visualX, width, progress) {
+            if (state.previewSlide && state.previewIndex !== targetIndex) {
+                clearSlideGestureStyles(state.previewSlide);
+                state.previewSlide = null;
+            }
+
+            if (targetIndex < 0 || targetIndex >= document.querySelectorAll(".offer-slide").length) return;
+            const currentSlides = Array.from(document.querySelectorAll(".offer-slide"));
+            const preview = currentSlides[targetIndex];
+            state.previewSlide = preview;
+            state.previewIndex = targetIndex;
+            state.previewDirection = direction;
+            preview.classList.add("hero-gesture-preview");
+            preview.style.transition = "none";
+            preview.style.transform = "translate3d(" + (direction * width + visualX) + "px, 0, 0)";
+            preview.style.filter = "blur(" + ((1 - progress) * 5).toFixed(2) + "px)";
+        }
+
+        function renderGesture(state, deltaX) {
+            const width = Math.max(slider.clientWidth, 1);
+            const currentSlides = Array.from(document.querySelectorAll(".offer-slide"));
+            const currentSlide = currentSlides[offerSliderIndex];
+            if (!currentSlide) return;
+
+            const direction = deltaX < 0 ? 1 : -1;
+            const targetIndex = offerSliderIndex + direction;
+            const atEdge = targetIndex < 0 || targetIndex >= currentSlides.length;
+            let visualX = Math.max(-width, Math.min(width, deltaX));
+
+            if (atEdge) {
+                const resistance = width * 0.32;
+                visualX = Math.sign(deltaX) * resistance * Math.abs(deltaX) / (resistance + Math.abs(deltaX));
+            }
+
+            const progress = Math.min(Math.abs(visualX) / width, 1);
+            state.activeSlide = currentSlide;
+            state.deltaX = deltaX;
+            currentSlide.style.transition = "none";
+            currentSlide.style.transform = "translate3d(" + visualX + "px, 0, 0)";
+            currentSlide.style.filter = "blur(" + (progress * 5).toFixed(2) + "px)";
+
+            if (!atEdge) {
+                setPreview(state, targetIndex, direction, visualX, width, progress);
+            } else if (state.previewSlide) {
+                clearSlideGestureStyles(state.previewSlide);
+                state.previewSlide = null;
+                state.previewIndex = null;
+            }
+        }
+
+        function settleGesture(state, targetIndex) {
+            if (settleTimer) clearTimeout(settleTimer);
+            const currentSlide = state.activeSlide;
+            const width = Math.max(slider.clientWidth, 1);
+            const hasTarget = targetIndex !== null && state.previewSlide && state.previewIndex === targetIndex;
+
+            if (hasTarget) {
+                const direction = targetIndex > offerSliderIndex ? 1 : -1;
+                currentSlide.style.transition = springTransition;
+                currentSlide.style.transform = "translate3d(" + (-direction * width) + "px, 0, 0)";
+                currentSlide.style.filter = "blur(5px)";
+                state.previewSlide.style.transition = springTransition;
+                state.previewSlide.style.transform = "translate3d(0, 0, 0)";
+                state.previewSlide.style.filter = "blur(0px)";
+            } else {
+                if (currentSlide) {
+                    currentSlide.style.transition = springTransition;
+                    currentSlide.style.transform = "translate3d(0, 0, 0)";
+                    currentSlide.style.filter = "blur(0px)";
+                }
+                if (state.previewSlide) {
+                    state.previewSlide.style.transition = springTransition;
+                    state.previewSlide.style.transform = "translate3d(" + (state.previewDirection * width) + "px, 0, 0)";
+                    state.previewSlide.style.filter = "blur(5px)";
+                }
+            }
+
+            settleTimer = window.setTimeout(function () {
+                settleTimer = null;
+                clearSlideGestureStyles(currentSlide);
+                clearSlideGestureStyles(state.previewSlide);
+                if (hasTarget && offerSliderShowSlide) {
+                    offerSliderShowSlide(targetIndex);
+                }
+                slider.classList.remove("is-dragging");
+                restartOfferSliderTimer();
+            }, hasTarget ? Math.min(settleDuration, 540) : settleDuration);
+        }
+
+        slider.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            if (settleTimer) {
+                clearTimeout(settleTimer);
+                settleTimer = null;
+                slider.querySelectorAll(".offer-slide").forEach(clearSlideGestureStyles);
+                slider.classList.remove("is-dragging");
+            }
+            clearSlideGestureStyles(slider.querySelector(".offer-slide.active"));
+            if (offerSliderTimer) {
+                clearInterval(offerSliderTimer);
+                offerSliderTimer = null;
+            }
+            gesture = {
+                startX: event.clientX,
+                startY: event.clientY,
+                deltaX: 0,
+                horizontal: false,
+                samples: [{ x: event.clientX, time: performance.now() }],
+                activeSlide: slider.querySelector(".offer-slide.active"),
+                previewSlide: null,
+                previewIndex: null,
+                startTarget: event.target.closest("button, a")
+            };
+        });
+
+        slider.addEventListener("pointermove", function (event) {
+            if (!gesture) return;
+            const deltaX = event.clientX - gesture.startX;
+            const deltaY = event.clientY - gesture.startY;
+
+            if (!gesture.horizontal) {
+                if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) return;
+                if (Math.abs(deltaY) > Math.abs(deltaX)) {
+                    gesture = null;
+                    restartOfferSliderTimer();
+                    return;
+                }
+                gesture.horizontal = true;
+                slider.classList.add("is-dragging");
+            }
+
+            gesture.samples.push({ x: event.clientX, time: performance.now() });
+            while (gesture.samples.length > 2 && gesture.samples[0].time < performance.now() - 140) {
+                gesture.samples.shift();
+            }
+            renderGesture(gesture, deltaX);
+            event.preventDefault();
+        });
+
+        slider.addEventListener("pointerup", function (event) {
+            if (!gesture) return;
+            const state = gesture;
+            gesture = null;
+            const deltaX = event.clientX - state.startX;
+            if (!state.horizontal) {
+                restartOfferSliderTimer();
+                return;
+            }
+
+            renderGesture(state, deltaX);
+            const width = Math.max(slider.clientWidth, 1);
+            const firstSample = state.samples[0];
+            const lastSample = state.samples[state.samples.length - 1];
+            const elapsed = Math.max(lastSample.time - firstSample.time, 1);
+            const velocity = (lastSample.x - firstSample.x) / elapsed;
+            const projectedDistance = deltaX + velocity * 190;
+            const direction = projectedDistance < 0 ? 1 : -1;
+            const targetIndex = offerSliderIndex + direction;
+            const projectionPassed = Math.abs(deltaX) >= width * 0.2 || Math.abs(projectedDistance) >= width * 0.28;
+            const validTarget = targetIndex >= 0 && targetIndex < document.querySelectorAll(".offer-slide").length;
+            const finalTarget = projectionPassed && validTarget ? targetIndex : null;
+
+            if (state.startTarget && Math.abs(deltaX) > 10) {
+                suppressClickTarget = state.startTarget;
+                if (suppressClickTimer) clearTimeout(suppressClickTimer);
+                suppressClickTimer = window.setTimeout(function () {
+                    suppressClickTarget = null;
+                }, 450);
+            }
+
+            if (finalTarget !== null && state.previewIndex !== finalTarget) {
+                const previewDirection = finalTarget > offerSliderIndex ? 1 : -1;
+                setPreview(state, finalTarget, previewDirection, deltaX, width, Math.min(Math.abs(deltaX) / width, 1));
+            }
+            settleGesture(state, finalTarget);
+        });
+
+        slider.addEventListener("pointercancel", function () {
+            if (!gesture) return;
+            const state = gesture;
+            gesture = null;
+            if (state.horizontal) settleGesture(state, null);
+            else restartOfferSliderTimer();
+        });
+
+        slider.addEventListener("click", function (event) {
+            if (!suppressClickTarget || !event.target.closest("button, a")) return;
+            if (event.target.closest("button, a") !== suppressClickTarget) return;
+            suppressClickTarget = null;
+            if (suppressClickTimer) clearTimeout(suppressClickTimer);
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
     }
 
     if (!offerSliderVisibilityBound) {
         offerSliderVisibilityBound = true;
         document.addEventListener("visibilitychange", function () {
-            const slideCount = document.querySelectorAll(".offer-slide").length;
             if (document.hidden && offerSliderTimer) {
                 clearInterval(offerSliderTimer);
                 offerSliderTimer = null;
-            } else if (!document.hidden && !offerSliderTimer && slideCount > 1) {
-                offerSliderTimer = setInterval(function () {
-                    showSlide(activeIndex + 1);
-                }, 4500);
+            } else if (!document.hidden) {
+                restartOfferSliderTimer();
             }
         });
     }
@@ -2620,7 +2890,7 @@ function updateCartUI() {
 
     document.getElementById(
         "cartTotal"
-    ).textContent = `₹${subtotal}`;
+    ).textContent = `₹${subtotal + delivery}`;
 
     const selectAllCheckbox = document.getElementById("cartSelectAll");
     if (selectAllCheckbox) {
@@ -2935,7 +3205,6 @@ async function placeDirectOrder() {
         alert(cart.length === 0 ? "Your cart is empty." : "Please select at least one item.");
         return;
     }
-
     const name = document.getElementById("customerName")?.value.trim() || "";
     const phone = document.getElementById("customerPhone")?.value.trim() || "";
     const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "Home Delivery";
@@ -2995,6 +3264,8 @@ async function placeDirectOrder() {
     });
 
     message +=
+        "\nSubtotal: ₹" + subtotal +
+        "\nDelivery charge: ₹" + deliveryCharge +
         "\n💰 *TOTAL AMOUNT: ₹" + total + "*" +
         "\n💵 Payment: " + paymentMethod +
         "\n\n🙏 Thank you for ordering!" +
@@ -3232,7 +3503,7 @@ function renderReview() {
         "₹" + subtotal;
 
     document.getElementById("reviewDelivery").textContent =
-        delivery ? "₹" + delivery : "Free";
+        "₹" + delivery;
 
     const discountRow = document.getElementById("reviewDiscountRow");
     const discountEl = document.getElementById("reviewDiscount");
@@ -3616,12 +3887,12 @@ function showBillSendNotice() {
             <div class="bill-send-notice-icon" aria-hidden="true">!</div>
             <p class="bill-send-notice-label" id="billSendNoticeTitle">IMPORTANT NOTICE</p>
             <p class="bill-send-notice-red">
-                <strong>Note:</strong> Please send this generated bill to
+                <strong>Note:</strong> WhatsApp will open with your bill and order details ready. Press Send to
                 <strong>+91 7874131575</strong>
-                on WhatsApp to confirm your order.
+                to confirm your order.
             </p>
             <p class="bill-send-notice-small">
-                Please send the bill to +91 7874131575 on WhatsApp for order confirmation.
+                If you selected a photo, attach that photo in WhatsApp before sending.
             </p>
             <button type="button" class="bill-send-notice-ok">OK</button>
         </div>
@@ -3777,14 +4048,6 @@ function setupCustomCakeForm() {
         }
     );
 
-    document
-        .getElementById("customCakeGenerateQr")
-        ?.addEventListener("click", generateCustomCakePaymentQr);
-
-    document
-        .getElementById("customCakePaidButton")
-        ?.addEventListener("click", sendCustomCakePaidOrder);
-
 }
 
 
@@ -3841,7 +4104,7 @@ async function generateCustomCakeBillPdf(details, customerPhoto, referencePhoto)
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(11);
     pdf.setTextColor(83, 55, 40);
-    pdf.text("Custom Cake Order Bill", 54, 30);
+    pdf.text("Custom Cake Order / Quote", 54, 30);
     pdf.text(`Date: ${new Date().toLocaleString("en-IN")}`, 54, 38);
 
     pdf.setFont("helvetica", "bold");
@@ -3858,7 +4121,7 @@ async function generateCustomCakeBillPdf(details, customerPhoto, referencePhoto)
         `Cake Size: ${details.size}`,
         `Required Date: ${details.formattedDate}`,
         `Required Time: ${details.formattedTime}`,
-        `Payment Method: ${details.paymentMethod}`,
+        "Price: Final price to be confirmed by the bakery",
         `Message / Design: ${details.message}`
     ];
 
@@ -3905,9 +4168,6 @@ async function sendCustomCakeOrder() {
     const cakeDate = document.getElementById("cakeDate")?.value || "";
     const cakeTime = document.getElementById("cakeTime")?.value || "";
     const message = document.getElementById("customMessage")?.value.trim() || "No special message";
-    const paymentMethod =
-        document.querySelector('input[name="customPaymentMethod"]:checked')?.value ||
-        "Cash on Delivery";
     const photoInput = document.getElementById("cakePhoto");
     const customerPhotoInput = document.getElementById("customerPhoto");
 
@@ -3954,7 +4214,7 @@ async function sendCustomCakeOrder() {
     const [hours, minutes] = cakeTime.split(":").map(Number);
     const formattedTime = `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours >= 12 ? "PM" : "AM"}`;
 
-    customCakePaymentDetails = {
+    const customCakeOrderDetails = {
         name,
         phone,
         flavour,
@@ -3962,7 +4222,6 @@ async function sendCustomCakeOrder() {
         formattedDate,
         formattedTime,
         message,
-        paymentMethod,
         hasCustomerPhoto: Boolean(customerPhoto),
         hasReferencePhoto: Boolean(referencePhoto),
         customerPhotoName: customerPhoto?.name || "",
@@ -3970,66 +4229,42 @@ async function sendCustomCakeOrder() {
     };
 
     if (window.SheetalFirebase?.saveCustomCake) {
-        window.SheetalFirebase.saveCustomCake(customCakePaymentDetails)
+        window.SheetalFirebase.saveCustomCake(customCakeOrderDetails)
             .catch(error => console.error("Firestore custom cake save failed:", error));
     }
 
-    const result = await generateCustomCakeBillPdf(customCakePaymentDetails, customerPhoto, referencePhoto);
-    if (result && result.pdf) {
-        const pdfBlob = result.pdf.output("blob");
-        const pdfFile = new File([pdfBlob], result.fileName, { type: "application/pdf" });
-        const targetWhatsAppUrl = "https://wa.me/917874131575";
+    const whatsappWindow = window.open("about:blank", "_blank");
+    try {
+        const result = await generateCustomCakeBillPdf(customCakeOrderDetails, customerPhoto, referencePhoto);
+        const billGenerated = Boolean(result && result.pdf);
+        if (billGenerated) result.pdf.save(result.fileName);
 
-        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-            try {
-                await navigator.share({
-                    title: "Sheetal Bakery Custom Cake Bill",
-                    files: [pdfFile]
-                });
-                window.open(targetWhatsAppUrl, "_blank");
-                showBillSendNotice();
-            } catch (error) {
-                if (error && error.name !== "AbortError") {
-                    result.pdf.save(result.fileName);
-                    window.open(targetWhatsAppUrl, "_blank");
-                    showBillSendNotice();
-                }
-            }
+        const whatsappMessage = createCustomCakeWhatsAppMessage(customCakeOrderDetails)
+            + (billGenerated
+                ? "\n📄 Bill PDF generated for your records. The order and bill details are included above."
+                : "\n📄 Bill PDF could not be generated; please confirm the quote from the order details.");
+        const whatsappUrl =
+            `https://wa.me/917874131575?text=${encodeURIComponent(whatsappMessage)}`;
+        if (whatsappWindow) {
+            whatsappWindow.location.href = whatsappUrl;
         } else {
-            result.pdf.save(result.fileName);
-            window.open(targetWhatsAppUrl, "_blank");
-            showBillSendNotice();
+            window.location.href = whatsappUrl;
         }
-    }
-
-    const paymentSection =
-        document.getElementById("customCakePaymentSection");
-
-    if (paymentSection) {
-        paymentSection.hidden = paymentMethod !== "UPI / Online Payment";
-
-        if (paymentMethod === "UPI / Online Payment") {
-            paymentSection.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        showBillSendNotice();
+    } catch (error) {
+        if (whatsappWindow) whatsappWindow.close();
+        console.error("Could not generate the custom cake bill:", error);
+        alert("Could not generate the cake bill. Please try again.");
     }
 }
 
-function createCustomCakeWhatsAppMessage(details, paymentReported) {
+function createCustomCakeWhatsAppMessage(details) {
     const photoInstructions =
-        `${details.hasReferencePhoto ? "\n📸 Reference Photo: Selected. Please attach it in WhatsApp." : "\n📸 Reference Photo: None"}`
-        + `${details.hasCustomerPhoto ? "\n👤 Customer Photo: Selected. Please attach it in WhatsApp." : ""}`
+        `${details.hasReferencePhoto ? `\n📸 Reference Photo: Selected (${details.referencePhotoName || "file selected"}). Please attach in WhatsApp.` : "\n📸 Reference Photo: None"}`
+        + `${details.hasCustomerPhoto ? `\n👤 Customer Photo: Selected (${details.customerPhotoName || "file selected"}). Please attach in WhatsApp.` : ""}`
         + `${details.hasReferencePhoto || details.hasCustomerPhoto
-            ? "\n⚠️ Attach the selected photo(s) in WhatsApp, then press Send."
+            ? "\n⚠️ Attach the selected photo(s), then press Send."
             : ""}`;
-
-    const paymentDetails = paymentReported
-        ? `\n💰 Quoted Amount: ₹${paymentReported.amount}\n💵 Payment Method: UPI / Online Payment\n⚠️ Customer reports payment; please verify it in your UPI account before confirming the order.`
-        : `\n💳 Payment Method: ${details.paymentMethod}`;
-    const nextStep = paymentReported
-        ? "Please verify payment and confirm my custom cake order."
-        : details.paymentMethod === "UPI / Online Payment"
-            ? "Please confirm the final price and availability. I will pay online after you share the quote."
-            : "Please confirm the price and availability.";
 
     return `🎂 *CUSTOM CAKE ORDER*
 
@@ -4044,76 +4279,11 @@ function createCustomCakeWhatsAppMessage(details, paymentReported) {
 💬 Cake Message:
 ${details.message}
 ${photoInstructions}
-${paymentDetails}
 
-${nextStep}
+💰 Price: Please confirm the final price and availability.
 
 Thank you,
 SHEETAL BAKERY & LIVE CAKE SHOP`;
-}
-
-function generateCustomCakePaymentQr() {
-    const amountInput =
-        document.getElementById("customCakeQuotedAmount");
-    const amount = Number(amountInput?.value);
-
-    if (!customCakePaymentDetails ||
-        customCakePaymentDetails.paymentMethod !== "UPI / Online Payment") {
-        alert("Please submit the custom cake request with UPI selected first.");
-        return;
-    }
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Enter the exact price confirmed by the bakery.");
-        amountInput?.focus();
-        return;
-    }
-
-    const paymentSection =
-        document.getElementById("customCakeQrPayment");
-
-    if (paymentSection) {
-        paymentSection.hidden = false;
-    }
-
-    generateUpiPaymentQr(
-        amount,
-        {
-            qr: "customCakeQrCode",
-            amount: "customCakePaymentAmount",
-            countdown: "customCakeQrCountdown",
-            appLink: "customCakeUpiAppLink"
-        },
-        "Sheetal Custom Cake"
-    );
-}
-
-function sendCustomCakePaidOrder() {
-    const amount = Number(
-        document.getElementById("customCakeQuotedAmount")?.value
-    );
-
-    if (!customCakePaymentDetails ||
-        customCakePaymentDetails.paymentMethod !== "UPI / Online Payment" ||
-        !Number.isFinite(amount) ||
-        amount <= 0
-    ) {
-        alert("Generate the UPI QR with the bakery-confirmed amount first.");
-        return;
-    }
-
-    const whatsappMessage = createCustomCakeWhatsAppMessage(
-        customCakePaymentDetails,
-        { amount: amount.toFixed(2) }
-    );
-    const whatsappURL =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
-
-    window.open(whatsappURL, "_blank");
-    alert(
-        "Your custom cake order request is ready. Please send it on WhatsApp; "
-        + "the shop will verify your UPI payment manually."
-    );
 }
 
 
@@ -4491,7 +4661,9 @@ function placeOrder(event) {
         return;
     }
 
-    const total = getTotal();
+    const subtotal = getSubtotal();
+    const deliveryCharge = getDeliveryCharge();
+    const total = subtotal + deliveryCharge;
 
     const confirmButton = document.getElementById("placeOrderBtn");
     const sliderText = document.getElementById("confirmSliderText");
@@ -4540,6 +4712,8 @@ function placeOrder(event) {
         "\n";
 });
             message +=
+                "\nSubtotal: ₹" + subtotal +
+                "\nDelivery charge: ₹" + deliveryCharge +
                 "\n💰 *TOTAL AMOUNT: ₹" +
                 total +
                 "*" +
@@ -4571,8 +4745,8 @@ function placeOrder(event) {
                         unitPrice: Number(item.unitPrice) || 0
                     };
                 }),
-                subtotal: getSubtotal(),
-                deliveryCharge: getDeliveryCharge(),
+                subtotal: subtotal,
+                deliveryCharge: deliveryCharge,
                 total: total
             };
 
@@ -5113,6 +5287,10 @@ function updateCheckoutSummary() {
     });
 
     if (total) total.textContent = "₹" + getTotal();
+    const subtotal = document.getElementById("checkoutSubtotal");
+    const delivery = document.getElementById("checkoutDeliveryCharge");
+    if (subtotal) subtotal.textContent = "₹" + getSubtotal();
+    if (delivery) delivery.textContent = "₹" + getDeliveryCharge();
     if (list) {
         list.innerHTML = getSelectedCartItems().map(function (item) {
             const itemImg = normalizeImageUrl(item.image);
@@ -5271,24 +5449,7 @@ function openProfileFromMenu(event) {
         const panel = document.getElementById("menuPanel");
         if (panel && !panel.hidden) window.toggleHeaderMenu();
     }
-    try {
-        const saved = JSON.parse(localStorage.getItem("sheetalBakeryCustomerProfile") || "null");
-        const delBtn = document.getElementById("deleteProfileBtn");
-        if (delBtn) delBtn.hidden = !(saved && saved.name && saved.phone);
-        if (saved) {
-            const pName = document.getElementById("profileName");
-            const pPhone = document.getElementById("profilePhone");
-            const pAddr = document.getElementById("profileAddress");
-            const pPin = document.getElementById("profilePincode");
-            if (pName && saved.name) pName.value = saved.name;
-            if (pPhone && saved.phone) pPhone.value = saved.phone;
-            if (pAddr && saved.address) pAddr.value = saved.address;
-            if (pPin && saved.pincode) pPin.value = saved.pincode;
-        }
-    } catch (error) {
-        // Ignore
-    }
-    document.getElementById("profileOverlay")?.classList.add("active");
+    openCustomerProfile();
 }
 
 function closeAllSpaOverlays(exceptId) {
@@ -5462,11 +5623,36 @@ function renderBakeryDetailsModal() {
     const settings = window.sheetalBakerySettings || {};
 
     if (infoEl) {
-        const openTime = settings.hours || settings.openingTime || settings.openingHours || "8:00 AM – 10:00 PM (Open Daily)";
-        const fssai = settings.fssai || settings.fssaiNumber || "Verified Bakery (Displayed at Shop)";
-        const trademark = settings.trademark || settings.trademarkNumber || "Registered Trademark";
+        function settingValue(keys, fallback) {
+            for (const key of keys) {
+                const value = settings[key];
+                if (typeof value !== "string" && typeof value !== "number") continue;
+                const text = String(value).trim();
+                if (text && !/^(null|undefined|nan)$/i.test(text)) return text;
+            }
+            return fallback;
+        }
+
+        const rawHours = settingValue(
+            ["hours", "openingTime", "openingHours"],
+            "8:00 AM – 10:00 PM (Open Daily)"
+        );
+        const timeMatches = Array.from(rawHours.matchAll(/(\d{1,2})(?::?(\d{2}))?\s*(AM|PM)/gi));
+        let openTime = rawHours;
+        if (timeMatches.length >= 2) {
+            const formatTime = function (match) {
+                return match[1] + ":" + (match[2] || "00") + " " + match[3].toUpperCase();
+            };
+            const first = timeMatches[0];
+            const second = timeMatches[1];
+            openTime = rawHours.slice(0, first.index) +
+                formatTime(first) + " – " + formatTime(second) +
+                rawHours.slice(second.index + second[0].length);
+        }
+        const fssai = settingValue(["fssai", "fssaiNumber"], "Not provided");
+        const trademark = settingValue(["trademark", "trademarkNumber"], "Not provided");
         const showPureVeg = settings.pureVeg !== false;
-        const pureVegLabel = settings.pureVegLabel || "100% Pure Veg";
+        const pureVegLabel = settingValue(["pureVegLabel"], "100% Pure Veg");
         const vegIcon = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" fill="#fff" stroke="#16794b" stroke-width="2"/><circle cx="10" cy="10" r="4.5" fill="#16794b"/></svg>`;
         infoEl.innerHTML = `
             <div class="bakery-info-item">

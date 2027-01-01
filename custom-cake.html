@@ -326,9 +326,9 @@ input[type=color]{width:52px;height:40px;padding:2px;margin:0}
     <div class="ubox" id="orderPhotoBox"><h4>Cake par moklvano photo * <span class="note">(photo cake mate compulsory)</span></h4>
     <input type="file" id="file2" accept="image/*"><p class="st" id="photoStatus2" role="status">No photo uploaded</p></div>
     <p class="note" id="animStat" role="status"></p>
-    <button class="wa" id="order">WhatsApp par badhu ek sathe moklo (photo + cake + animation)</button>
+    <button class="wa" id="order">Bill generate kari bakery WhatsApp par moklo</button>
     <button class="wa" id="share" hidden>Share</button>
-    <p class="note" id="orderNote">Order list, tamaro photo, cake no full photo ane animation badhu ek sathe j jashe. Button dabavo, WhatsApp khule tyare +91 78741 31575 chat select karo ane Send dabavo. Video banava ~10 sec lagshe, button taiyaar thay tyare dabavo.</p>
+    <p class="note" id="orderNote">Button dabavta bill download thase ane bakery WhatsApp chat order details sathe khulse. Download thayelo bill attach kari Send dabavo. Final price bakery confirm karse.</p>
   </section>
 
   <button id="next">Next →</button>
@@ -924,13 +924,13 @@ $("ombre").onclick=()=>{needCream();if(S.type!=="floor"){S.type="floor";S.weight
 function summary(){const sh=SHAPES.find(s=>s[0]===S.shape)[1],tp=[...TOPPINGS,...OCC_TOPS].filter(t=>S.top[t[0]]).map(t=>t[1]),cn=i=>i?`${i.name||i.base}${i.shade?` ${Math.abs(i.shade)}% ${i.shade<0?"light":"dark"}`:""}`:"";
  const floors=S.type==="floor"&&S.tierCol.some(Boolean)?Array.from({length:S.floors},(_,i)=>`F${i+1} ${S.tierCol[i]||S.cream}`).join(", "):"";
  return[`Type: ${S.photo?"PHOTO CAKE":S.type==="floor"?S.floors+" FLOOR CAKE":S.type==="tall"?"HEIGHT CAKE":"Normal cake"}`,S.theme?`Theme: ${S.theme}`:null,`Shape: ${sh}`,`Weight: ${wTxt(S.weight)}`,`Sponge: ${S.flavour||"-"}`,`Whip cream: ${S.cream?`${cn(C.cream)||S.creamName} (${S.cream})`:"-"}`,floors?`Floor colours: ${floors}`:null,`Finish: ${FINISHES.find(f=>f[0]===S.finish)[1]}`,`Border: ${BORDERS.find(b=>b[0]===S.border)[1]}${S.border!=="none"?" ("+S.col.pipe+")":""}`,`Toppings: ${tp.map(n=>n==="Choco drip"?`Drip (${S.col.drip})`:n==="Ribbon"?`Ribbon (${S.col.ribbon})`:n==="Flower cascade"?`Flower cascade (${S.col.flower})`:n).join(", ")||"-"}`,`Decoration: ${S.items.map(i=>i.name+(i.col?" "+i.col:i.type==="text"?" "+S.col.topper:"")).join(", ")||"-"}`,S.ref?"Reference photo: customer e aa jevi cake mate photo attach karyo chhe":null,`Message: ${S.msg||"-"}`].filter(x=>x!==null).join("\n")}
-function orderText(){return`🎂 *New Cake Order*\n${summary()}\n\nName: ${$("cName").value.trim()}\nMobile: ${$("cPhone").value.trim()}\nDelivery: ${$("cDate").value.replace("T"," ")||"-"}\nNote: ${$("cNote").value.trim()||"-"}${S.photo?"\n\n📷 Photo aa chat ma attach karu chhu.":""}${S.ref?"\n\n📷 Reference cake photo aa chat ma attach karu chhu.":""}`}
+function orderText(){return`🎂 *New Cake Design Order*\n${summary()}\n\nPrice: Bakery confirmation required\nName: ${$("cName").value.trim()}\nMobile: ${$("cPhone").value.trim()}\nDelivery: ${$("cDate").value.replace("T"," ")||"-"}\nNote: ${$("cNote").value.trim()||"-"}${S.photo?"\n📷 Photo cake mate selected; attach karish.":""}${S.ref?"\n📷 Reference cake photo selected; attach karish.":""}\nPlease confirm the final price and availability.`}
 function snapshot(){const a=[yaw,pitch,auto];yaw=0;pitch=S.photo?1.25:S.type==="normal"?.62:.4;auto=false;frame();const c=mkc(cv.width,cv.height),x=c.getContext("2d");x.fillStyle="#f9e6dc";x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);[yaw,pitch,auto]=a;return c.toDataURL("image/jpeg",.92)}
 const toFile=(u,n)=>{const b=atob(u.split(",")[1]);return new File([Uint8Array.from(b,c=>c.charCodeAt(0))],n,{type:"image/jpeg"})};
 /* ---- cake animation video (WhatsApp ma moklva mate) ---- */
 function animMime(){if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return null;return["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||null}
 let animCache=null;
-let animBusy=null,animFail=null;const ORDER_LBL="WhatsApp par badhu ek sathe moklo (photo + cake + animation)";
+let animBusy=null,animFail=null;const ORDER_LBL="Bill generate kari bakery WhatsApp par moklo";
 function recordAnim(){const k=summary();if(animCache&&animCache.key===k)return Promise.resolve(animCache.file);if(animBusy)return animBusy.then(()=>recordAnim());return animBusy=recordAnimRaw().finally(()=>{animBusy=null})}
 async function recordAnimRaw(){
  const key=summary();if(animCache&&animCache.key===key)return animCache.file;
@@ -957,7 +957,7 @@ const canShareVideo=()=>{try{return !!(navigator.canShare&&navigator.canShare({f
 setInterval(()=>{const o=$("order"),st=$("animStat");if(!o||!st||!o.offsetParent||!animMime()||!S.flavour||!S.cream)return;
  if(animFail===summary()){o.disabled=false}
  else if(animBusy){o.disabled=true;o.textContent="⏳ Video ban chhe… rah juo";st.textContent="🎬 Cake animation video ban chhe…";return}
- if(animReady()){o.disabled=false;o.textContent=ORDER_LBL;st.textContent="🎬 Cake animation video taiyaar ✅ (photo + cake + animation order sathe ek j var ma jashe)";return}
+ if(animReady()){o.disabled=false;o.textContent=ORDER_LBL;st.textContent="🎬 Cake animation video taiyaar chhe. Order sathe WhatsApp ma attach kari shako.";return}
  o.disabled=!animFail||animFail!==summary();recordAnim().then(f=>{if(!f)animFail=summary()})},2500);
 function download(u,n){const a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove()}
 function valid(){if(S.photoWant&&!S.photo){toast("Photo cake mate photo upload karvo compulsory chhe");$("photoReq").hidden=false;$("orderPhotoBox").scrollIntoView({block:"center"});return false}if(!S.flavour||!S.cream){toast("Pehla sponge ane whip cream select karo");return false}if(!$("cName").value.trim()||$("cPhone").value.replace(/\D/g,"").length<10){toast("Naam ane sacho mobile number lakho");return false}return true}
@@ -988,7 +988,7 @@ async function generateCakeStudioBillPdf(){
  pdf.setFont("helvetica","bold");pdf.setTextColor(153,42,43);pdf.setFontSize(20);
  pdf.text("SHEETAL BAKERY & LIVE CAKE SHOP",14,20);
  pdf.setFont("helvetica","normal");pdf.setFontSize(11);pdf.setTextColor(83,55,40);
- pdf.text("3D Cake Studio Order Bill",14,29);
+ pdf.text("3D Cake Design Order / Quote",14,29);
  pdf.text("Date: "+new Date().toLocaleString("en-IN"),14,36);
 
  pdf.setFont("helvetica","bold");pdf.setTextColor(55,39,28);pdf.setFontSize(12);
@@ -1021,22 +1021,24 @@ let sending=false;
 $("order").onclick=async()=>{
  if(sending||!valid())return;
  sending=true;
- const targetWhatsAppUrl="https://wa.me/917874131575";
- const res=await generateCakeStudioBillPdf();
- if(res&&res.pdf){
-  const pdfBlob=res.pdf.output("blob");
-  const pdfFile=new File([pdfBlob],res.fileName,{type:"application/pdf"});
-  if(navigator.canShare&&navigator.canShare({files:[pdfFile]})){
-   try{
-    await navigator.share({title:"Sheetal Bakery Cake Studio Bill",files:[pdfFile]});
-    window.open(targetWhatsAppUrl,"_blank");
-    sending=false;return;
-   }catch(e){if(e&&e.name==="AbortError"){sending=false;return}}
-  }
-  res.pdf.save(res.fileName);
+ const whatsappWindow=window.open("about:blank","_blank");
+ try{
+  const res=await generateCakeStudioBillPdf();
+  const billGenerated=Boolean(res&&res.pdf);
+  if(billGenerated)res.pdf.save(res.fileName);
+  const whatsappMessage=orderText()+(billGenerated
+   ?"\n\n📄 Bill PDF download thayo chhe; attach kari Send dabavo."
+   :"\n\n📄 Bill PDF generate na thai shakyo; please confirm quote from design details.");
+  const whatsappUrl=`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`;
+  if(whatsappWindow)whatsappWindow.location.href=whatsappUrl;
+  else window.location.href=whatsappUrl;
+ }catch(error){
+  if(whatsappWindow)whatsappWindow.close();
+  console.error("Could not generate the cake design bill:",error);
+  toast("Bill generate na thai shakyo. Thodi vaar pachi fari try karo.");
+ }finally{
+  sending=false;
  }
- window.open(targetWhatsAppUrl,"_blank");
- sending=false;
 };
 $("share").onclick=async()=>{if(!valid())return;$("order").click();};
 

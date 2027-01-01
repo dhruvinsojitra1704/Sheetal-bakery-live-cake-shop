@@ -1373,29 +1373,6 @@ img {
   color: var(--muted);
 }
 
-#customCakePaymentSection {
-  margin: 20px auto;
-  max-width: 650px;
-}
-
-#customCakeQuotedAmount {
-  display: block;
-  width: 100%;
-  margin: 10px 0;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font: inherit;
-}
-
-#customCakeQrPayment {
-  margin-top: 16px;
-}
-
-#customCakePaidButton {
-  margin-top: 14px;
-}
-
 /* =====================================================
    SUCCESS
 ===================================================== */
@@ -5504,6 +5481,29 @@ header {
     #successOverlay .whatsapp-button,
     #successOverlay .home-button {
         transition: none;
+    }
+}
+
+.wishlist-page-main .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(10px, 2vw, 18px) !important;
+}
+
+@media (max-width: 420px) {
+    .wishlist-page-main .wishlist-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+@media (min-width: 700px) {
+    .wishlist-page-main .wishlist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .wishlist-page-main .wishlist-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     }
 }
 
@@ -17907,7 +17907,11 @@ body.welcome-intro-complete .category-sidebar .category {
 .checkout-cod-option strong { color: #4a352a; font-size: 12px; }
 .checkout-cod-option small { color: #927f72; font-size: 10px; }
 .checkout-sticky-action { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 9px; margin: auto -18px 0; padding: 12px 18px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #f0e8e1; background: rgba(255,253,250,.97); box-shadow: 0 -7px 20px rgba(73, 49, 33, .045); }
+.checkout-total-breakdown { display: grid; gap: 5px; }
+.checkout-total-breakdown > div:not(.checkout-mini-total) { display: flex; justify-content: space-between; color: #8a776a; font-size: 11px; }
+.checkout-total-breakdown > div:not(.checkout-mini-total) strong { color: #3f2c22; font-size: 12px; }
 .checkout-mini-total { display: flex; align-items: center; justify-content: space-between; color: #8a776a; font-size: 11px; }
+.checkout-total-breakdown .checkout-mini-total { margin-top: 3px; padding-top: 6px; border-top: 1px solid #eee5dc; }
 .checkout-mini-total strong { color: #3f2c22; font-size: 18px; }
 #checkoutOverlay .checkout-button, .receipt-sticky-action .place-order-btn { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin: 0; border: 0; border-radius: 13px; background: linear-gradient(110deg, #b9573a, #d97757); color: #fff; font-size: 14px; font-weight: 750; box-shadow: 0 6px 15px rgba(185,87,58,.2); }
 .checkout-receipt-modal { overflow-y: auto !important; padding-bottom: 0 !important; }
@@ -18796,12 +18800,12 @@ body {
     padding-right: 16px;
 }
 
-marquee {
-    display: block;
+.bakery-ticker {
+    overflow: hidden;
     width: 100%;
     max-width: var(--site-max-width);
     margin: 6px auto 0;
-    padding: 8px 14px;
+    padding: 9px 0;
     background: #fff8f0;
     border-top: 1px solid #efe3d6;
     border-bottom: 1px solid #efe3d6;
@@ -18809,6 +18813,47 @@ marquee {
     font-size: 13px;
     font-weight: 600;
     box-sizing: border-box;
+}
+
+.bakery-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: bakeryTickerScroll 34s linear infinite;
+}
+
+.bakery-ticker-group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    padding: 0 18px;
+    white-space: nowrap;
+}
+
+.bakery-ticker:hover .bakery-ticker-track,
+.bakery-ticker:focus-within .bakery-ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes bakeryTickerScroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bakery-ticker {
+        overflow-x: auto;
+    }
+
+    .bakery-ticker-track {
+        animation: none;
+    }
+
+    .bakery-ticker-group[aria-hidden="true"] {
+        display: none;
+    }
 }
 
 .footer {
@@ -19315,6 +19360,17 @@ button:active{filter:brightness(.94)}
     background: #fff;
     box-shadow: 0 0 0 4px rgba(181, 92, 56, 0.13);
     transform: translateY(-1px);
+}
+
+#custom-cake .custom-cake-whatsapp-number {
+    margin: 12px 0;
+    color: #522f20;
+    font-size: 14px;
+}
+
+#custom-cake .custom-cake-whatsapp-number a {
+    color: #16783e;
+    font-weight: 700;
 }
 
 #custom-cake .custom-cake-photo,
@@ -20028,6 +20084,12 @@ body {
     margin-bottom: 6px;
     padding: 0 16px;
     overflow: visible;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.offer-slider.is-dragging {
+    cursor: grabbing;
 }
 
 .offer-track {
@@ -20056,6 +20118,8 @@ body {
     visibility: hidden;
     pointer-events: none;
     z-index: 1;
+    backface-visibility: hidden;
+    will-change: transform, filter;
 }
 
 .offer-slide.active {
@@ -20063,6 +20127,13 @@ body {
     visibility: visible !important;
     pointer-events: auto !important;
     z-index: 2 !important;
+}
+
+.offer-slide.hero-gesture-preview {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
 }
 
 .offer-slide::before {
@@ -21228,8 +21299,8 @@ body.menu-drawer-open .menu-btn {
     bottom: 0;
     width: 58px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #b5603a, #d89b5a, #e8c39e);
-    opacity: 0.92;
+    background: linear-gradient(125deg, #4f2814, #8b4b20 62%, #b5733f);
+    opacity: 1;
     pointer-events: none;
     z-index: 1;
 }
@@ -22634,6 +22705,22 @@ body {
     cursor: pointer;
 }
 
+.profile-edit-button {
+    width: 100%;
+    min-height: 44px;
+    border: 1.5px solid rgba(139, 75, 32, 0.28);
+    border-radius: 14px;
+    background: #fff8ee;
+    color: #8b4b20;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-edit-button[hidden] {
+    display: none !important;
+}
+
 .profile-delete-button[hidden] {
     display: none !important;
 }
@@ -23033,6 +23120,9 @@ body {
 
 #bakeryDetailsOverlay .bakery-info-icon {
     margin: 0 auto 2px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
 /* Ensure Bakery Logo is always visible on Mobile & Desktop */

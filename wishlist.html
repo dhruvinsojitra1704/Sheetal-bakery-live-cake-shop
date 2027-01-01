@@ -125,7 +125,18 @@
         function getWishlistIds() {
             try {
                 const saved = JSON.parse(localStorage.getItem(wishlistKey) || "[]");
-                return Array.isArray(saved) ? saved.map(String) : [];
+                if (!Array.isArray(saved)) return [];
+                const ids = saved
+                    .filter(function (value) {
+                        return typeof value === "string" || typeof value === "number";
+                    })
+                    .map(function (value) {
+                        return String(value).trim();
+                    })
+                    .filter(function (id) {
+                        return id && id !== "undefined" && id !== "null";
+                    });
+                return Array.from(new Set(ids));
             } catch (error) {
                 return [];
             }
